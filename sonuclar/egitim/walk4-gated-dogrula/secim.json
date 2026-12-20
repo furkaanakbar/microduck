@@ -1,0 +1,36 @@
+{
+  "selection": {
+    "adim_00016384.npz": [
+      7,
+      0,
+      0,
+      0,
+      44.3
+    ],
+    "adim_00032768.npz": [
+      7,
+      0,
+      0,
+      0,
+      44.04
+    ]
+  },
+  "chosen": "adim_00016384.npz",
+  "fit_checkpoint_directory": "walk4-gated",
+  "selection_seed": 412109,
+  "blind": [
+    412141,
+    412149
+  ],
+  "gated": true,
+  "run_selection": [
+    1.08,
+    1.32
+  ],
+  "run_blind": [
+    1.02,
+    1.24,
+    1.47,
+    1.61
+  ]
+}
