@@ -37,3 +37,27 @@ Gerçek Mac Terminal'inde sırasıyla şu komutlarla ekran kanıtını kaydet:
 ```
 
 Normal pencere açılırsa sağ ve sol itme sırasında kırmızı okun kuvvet yönünde çıktığını, kuvvet kesildikten sonra kaybolduğunu ve tam gösterimde 15 bölümün açıldığını gözle. Terminal çıktısı ile kısa ekran kaydını aynı deney notuna ekle. Boş model de açılamazsa ilk hata metnini ve macOS/Python mimarisini kaydet.
+
+## Kullanıcı testi ve Microduck pasif prova yolu
+
+Furkan'ın etkileşimli Mac Terminal testinde MuJoCo 3.17.0 üzerinde `viewer.launch()` çağrısı `RuntimeError: Caught an unknown exception!` ile durdu. Aynı makinede `mjpython`, `viewer.launch_passive(model, data)`, `mj_step()` ve `viewer.sync()` ile kırmızı küre ekranda hareket etti. Bu, en azından pasif görüntülemenin o ekran oturumunda çalıştığını doğrular. Önceki CoreGraphics hatası render bağlamı açılamayan otomasyon sürecinde boş modelle üretildi. Yönetilen `launch()` istisnasının temel nedeni kesinleşmedi. İki hata çıktısı farklı başlatma yollarından geldi.
+
+Microduck girişinde normal sahneler, ayrı süreçteki makro ve mevcut danslar pasif pencere kullanıyor. Yeni `pasif-prova` bölümü aynı başlatıcı ve pencere yoluyla kırmızı küre çalıştırır. Varsayılan 15 bölümün içine eklenmedi. Önceki otomasyon sonucu canlı kabul yerine kullanılamaz.
+
+Etkileşimli Mac Terminal'de proje dizini bu çalışma alanındaysa aşağıdaki bloğu tek seferde kullan. Her komut başarıyla dönerse sıradaki açılır.
+
+```bash
+cd "$HOME/Documents/ChatGPT/Microduck/Microduck-Egitim-Rapor" &&
+./Microduck_Sunum.command --sure 4 pasif-prova &&
+./Microduck_Sunum.command --sure 4 normal &&
+./Microduck_Sunum.command --durus --kontrol durus-adaptif --yon sag itme &&
+./Microduck_Sunum.command --durus --kontrol durus-adaptif --yon sol itme &&
+./Microduck_Sunum.command
+```
+
+1. Kürede hareketi gör. Pasif pencere açılmazsa hata proje sahnesi ve ONNX olmadan aynı başlatıcıda tekrarlanmıştır.
+2. Normal bölümde robotun görülmesini ve ilerlemesini kontrol et. Küre çalışıp burada hata olursa ilk hata metniyle Microduck sahnesi, model yükleme ve çizim yolunu ayırabiliriz.
+3. Duruş testlerinde 4 N sırasında okun görünüp doğru yöne bakmasını ve kuvvet bitince kaybolmasını gözle.
+4. Tam akışta makro bitince pencereyi kapat ve 15 bölümün açılışını kaydet. Terminalin bölüm başlıkları sıra kanıtıdır; pencereyi ve oku doğrulamak için ekrandaki davranışı ayrıca not et.
+
+- [MuJoCo pasif viewer, macOS ve mjpython](https://mujoco.readthedocs.io/en/stable/python.html)
