@@ -19,10 +19,11 @@ from parkur import COURSES, inputs, line, start
 from toparlanma import DIRECTIONS, Gains, CaptureDuck, YanAdim, initial_states, old_parameters, trial
 from microduck_gorsel_deney import DEMOLAR, baglanti, dene
 from moonwalk import moonwalk,thriller_dansi
+from robot_shuffle import robot_shuffle
 from yuru_don_geri import main as walking_macro
 
 SECTIONS=("makro","normal","yavas","hizli","subay","subay-uzanma-deneyi","sener-sen","don","dur","kosma-deneyi",
-          "cizgi","itme","moonwalk","thriller")
+          "cizgi","itme","moonwalk","thriller","robot-shuffle")
 DEFAULT=("makro","normal","yavas","hizli","don","dur","subay","sener-sen","cizgi",
          "zemin:kaygan","zemin:ruzgar","itme","moonwalk","thriller","kosma-deneyi")
 
@@ -155,10 +156,11 @@ def section(name,a):
         sim=source()
         with window(sim,a.headless) as v:
             print(dene(sim,DEMOLAR[name[6:]],1.,v))
-    elif name in ("moonwalk","thriller"):
+    elif name in ("moonwalk","thriller","robot-shuffle"):
         sim=source()
+        dance={"moonwalk":moonwalk,"thriller":thriller_dansi,"robot-shuffle":robot_shuffle}[name]
         with window(sim,a.headless) as v:
-            (moonwalk if name=="moonwalk" else thriller_dansi)(sim,v)
+            dance(sim,v)
         print("son",sim.pose())
     elif name=="itme":
         push(a)

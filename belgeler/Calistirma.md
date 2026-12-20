@@ -35,6 +35,8 @@ Ekranlı başlatıcı macOS'ta mjpython kullanır. Canlı ekran denemesinde otom
 
 - [MuJoCo Python viewer ve macOS notları](https://mujoco.readthedocs.io/en/latest/python.html)
 
+Ekipten gelen Robot Shuffle koreografisi seçmeli gösterim olarak `./Microduck_Sunum.command robot-shuffle` ile çağrılabilir. Penceresiz provada en düşük gövde yüksekliği 15,4 cm idi.
+
 ## Deneylerin tekrarı
 
 Komutları depo kökünden, aynı bağımlılıklarla çalıştır.

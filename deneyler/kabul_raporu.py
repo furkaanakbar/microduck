@@ -227,7 +227,7 @@ def main():
                   "- duck_sim.py ham IMU koruması ve dans motor artıklarını uygular. moonwalk.py penceresiz doğrulama sunar.",
                   "- deneyler/ altında dört yönlü itme, temas torku, aynalama, yöne duyarlı arama, duruş araması, stil ve koşma profilleri, çevre motoru, parkur, grafik ve regresyon çalıştırıcıları yer alır.",
                   "- sunum.py ve Microduck_Sunum.command ortak sunum girişidir. Altı otomatik regresyon ve 15 aşamalı penceresiz sunum tamamlandı.",
-                  "- Model ve temel hareket kodları korunarak uzak main'den bir geliştirme dalı ayrıldı. Force push kullanılmadı.",
+                  "- Model ve temel hareket kodları korunarak uzak main'den bir geliştirme dalı ayrıldı. Çalışma sırasında gelen 1dc8b56 ekip değişikliği normal Git merge ile birleştirildi. Robot Shuffle seçmeli gösterime eklendi ve penceresiz çalıştı. Force push kullanılmadı.",
                   "- Canlı GUI sonucu doğrulanmadı. mjpython dönüşü -6; bağımsız Renderer deneyi invalid CoreGraphics connection. Yerel Terminal otomasyonuna erişim kapalı.",
                   "- Dört ana hedefi kapatmak için yürürken 4 N kabulü, kararlı koşma ve stillerin hedef referans doğrulaması açık. Öğrenilen adaylar deney parametresi olarak tutuldu.",
                   "",
