@@ -14,3 +14,10 @@ Kaynak dosyaları ve kamuya açık depo listeleri:
 - [Open Duck Mini v2 LICENSE](https://github.com/apirrone/Open_Duck_Mini/blob/v2/LICENSE)
 - [Open Duck Playground](https://github.com/apirrone/Open_Duck_Playground)
 - [Open Duck reference motion generator](https://github.com/apirrone/Open_Duck_reference_motion_generator)
+
+## İkinci denetim
+
+İki projenin resmî GitHub depoları sığ klonlanıp ağaçları **LICENSE, LICENCE, COPYING, NOTICE** adlarıyla tarandı. Open Duck Playground için `b9be205ac64488c23504ca42e5ec790337adeec3`, referans hareket üreteci için `3d7bc6fd80e6c35587b2a5279314d946cf63456b` incelendi. İki ağaçta da depo düzeyinde lisans dosyası bulunmadı. Playground’da `standing.py`, `base.py`, `joystick.py`, `constants.py` ve `common/randomize.py` kendi başlıklarında Apache 2.0 bildiriyor. Bu bildirimler dosya bazında kaydedildi. Katsayı dosyası ve iki projenin depo düzeyindeki lisans durumu doğrulanmayı bekliyor.
+
+- [Playground incelenen revizyon](https://github.com/apirrone/Open_Duck_Playground/tree/b9be205ac64488c23504ca42e5ec790337adeec3)
+- [Referans hareket üreteci incelenen revizyon](https://github.com/apirrone/Open_Duck_reference_motion_generator/tree/3d7bc6fd80e6c35587b2a5279314d946cf63456b)

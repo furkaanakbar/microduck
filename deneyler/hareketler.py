@@ -96,8 +96,8 @@ def create(style,profile=None):
     return Yuruyus(NORMAL)
 
 
-def measure(style,start,profile=None,heading=1,trace=None):
-    sim=create(style,profile)
+def measure(style,start,profile=None,heading=1,trace=None,simulator=None):
+    sim=simulator if simulator is not None else create(style,profile)
     vx,wz,tempo=setting(style)
     if profile is not None:
         tempo=profile.tempo

@@ -60,3 +60,22 @@ export PYTHONDONTWRITEBYTECODE=1
 ```
 
 Betiğe göre sabit tohumlar eğitim, aday seçimi ve doğrulamayı ayırır. Kayıtlar sonuclar klasörüne yazılır. 50 Hz motor hedefi değişim sınırı ve XML aktüatör tork limitleri tüm yeni hareketlerde korunur. Robot hiçbir deneyde sabitlenmedi. Yerçekimi açıktı.
+
+## İkinci deney paketi
+
+```bash
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/microduck-matplotlib"
+export PYTHONDONTWRITEBYTECODE=1
+~/duck-env/bin/python deneyler/faz_denge.py
+~/duck-env/bin/python deneyler/acil_komut.py
+~/duck-env/bin/python deneyler/destek_incele.py
+~/duck-env/bin/python deneyler/kosma_faz.py
+~/duck-env/bin/python deneyler/imu_dogrula.py
+~/duck-env/bin/python deneyler/imu_zaman_modeli.py
+~/duck-env/bin/python deneyler/stil_karsilastir.py
+~/duck-env/bin/python deneyler/karsilastirma_video.py sonuclar/ikinci/*_karsilastirma.gif
+~/duck-env/bin/python deneyler/ikinci_kabul.py
+```
+
+`faz_denge.py --resume` tamamlanmış yürüyüş CSV’siyle duruş aşamasını tekrar başlatır. Aday ayarları ve ayrık test tohumları `sonuclar/ikinci/` altındaki checkpoint dosyalarındadır. [Canlı Mac prova adımları](Canli_Sunum_Teshisi.md).
