@@ -1,0 +1,46 @@
+# Microduck kurulum ve doğrulama
+
+Önce [MODEL_INVENTORY.md](MODEL_INVENTORY.md) içindeki kaynak sürümlerini ve yetkileri kontrol et. Doğrulanan ortam macOS Apple Silicon, Python 3.12.7, MuJoCo 3.17.0. Ana proje özel olduğu için bağımsız geliştiricinin uygun GitHub erişimi gerekir. Hesap anahtarları proje dosyasına yazılmaz.
+
+## Depolar ve Python
+
+Yeni çalışma makinesinde gereken depolar yoksa:
+
+```bash
+git clone https://github.com/furkaanakbar/microduck.git Microduck-Gelistirme
+cd Microduck-Gelistirme
+git switch --detach 38107d57e2cd281c3bb842174f61890245d845ca
+
+git clone https://github.com/apirrone/Open_Duck_Playground.git "$HOME/Open_Duck_Playground"
+git -C "$HOME/Open_Duck_Playground" switch --detach b9be205ac64488c23504ca42e5ec790337adeec3
+git clone --branch v2 https://github.com/apirrone/Open_Duck_Mini.git "$HOME/Open_Duck_Mini"
+git -C "$HOME/Open_Duck_Mini" switch --detach b23317a485b3cec7d8417f352478778b3475173c
+
+python3.12 -m venv "$HOME/duck-env"
+"$HOME/duck-env/bin/python" -m pip install -r requirements.txt
+"$HOME/duck-env/bin/python" -m pip check
+```
+
+Klasör zaten varsa yeni klon veya branch değişimi yapmadan önce mevcut çalışma ağacının durumunu kontrol et. Proje PyPI paketi olarak kurulmaz. Playground kaynak ağacı doğrudan okunur. Betiklerin çoğu iki kaynak deposunun yukarıdaki ev dizini yollarını bekler. `MICRODUCK_ENV` başlatıcının Python ortamını seçer ve dış kaynak yollarını taşımaz.
+
+```bash
+git -C "$HOME/Open_Duck_Playground" rev-parse HEAD
+git -C "$HOME/Open_Duck_Mini" rev-parse HEAD
+shasum -a 256 "$HOME/Open_Duck_Mini/BEST_WALK_ONNX_2.onnx" \
+  "$HOME/Open_Duck_Playground/playground/open_duck_mini_v2/data/polynomial_coefficients.pkl"
+```
+
+Sonuçları [model envanteri](MODEL_INVENTORY.md) ile eşleştir. Animasyon ve AVI deneyleri Pillow kullanır. Doğrulanan sürüm 13.0.0 ve mevcut matplotlib kurulumu bu ortamda Pillow’u bağımlılık olarak getiriyor. Aynı sürümle görsel çıktıyı yeniden üretmek gerekiyorsa `"$HOME/duck-env/bin/python" -m pip install 'Pillow==13.0.0'` kullanılabilir.
+
+## Hızlı doğrulama ve canlı prova
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+export MPLBACKEND=Agg
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/microduck-matplotlib"
+"$HOME/duck-env/bin/python" deneyler/dogrula.py
+./Microduck_Sunum.command --liste
+./Microduck_Sunum.command --headless
+```
+
+Regresyon sonucu **6 test**. Tam penceresiz gösterimde beklenen **15 bölüm**. Bölümün çalışması, deneysel koşmanın kabul aldığı anlamına gelmez. Canlı provayı giriş yapılmış Mac masaüstü oturumunda [Canli_Sunum_Teshisi.md](belgeler/Canli_Sunum_Teshisi.md) ile gerçekleştir. Yalnız sayısal çalıştırmaya ihtiyaç varsa penceresiz yolu kullan. Yazma yapan deneyler [yalıtılmış çalışma dizininde](HANDOFF.md#deney-çıktıları-ve-inceleme) çalıştırılır. [Tam deney komutları](belgeler/Calistirma.md#deneylerin-tekrarı).
