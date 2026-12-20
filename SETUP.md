@@ -44,3 +44,29 @@ export MPLCONFIGDIR="${TMPDIR:-/tmp}/microduck-matplotlib"
 ```
 
 Regresyon sonucu **6 test**. Tam penceresiz gösterimde beklenen **15 bölüm**. Bölümün çalışması, deneysel koşmanın kabul aldığı anlamına gelmez. Canlı provayı giriş yapılmış Mac masaüstü oturumunda [Canli_Sunum_Teshisi.md](belgeler/Canli_Sunum_Teshisi.md) ile gerçekleştir. Yalnız sayısal çalıştırmaya ihtiyaç varsa penceresiz yolu kullan. Yazma yapan deneyler [yalıtılmış çalışma dizininde](HANDOFF.md#deney-çıktıları-ve-inceleme) çalıştırılır. [Tam deney komutları](belgeler/Calistirma.md#deneylerin-tekrarı).
+
+## Üçüncü deney paketini yeniden çalıştırma
+
+Komutlar `gelistirme/ucuncu-kabul` dalının kökünde, çıktıları yeniden üretebileceğin ayrı çalışma ağacında çalıştırılır. Denetim makinesinde Python 3.12.7 ARM64, MuJoCo 3.17.0 ve NumPy 2.5.4 kullanıldı. `pip check` bağımlılık çakışması bildirmedi. Tamamen yeni bir makinede sıfırdan kurulum bu turda yapılmadı.
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/microduck-matplotlib"
+export OPENBLAS_NUM_THREADS=1
+python="$HOME/duck-env/bin/python"
+"$python" -m pip check
+"$python" deneyler/dogrula.py
+"$python" deneyler/toparlanma_momentum.py
+"$python" deneyler/toparlanma_momentum.py --darbe-suz
+"$python" deneyler/kosma_ucus.py
+"$python" deneyler/kosma_hibrit.py
+"$python" deneyler/stil_ritim.py
+"$python" deneyler/stil_ritim.py --temkinli
+"$python" deneyler/stil_korumali.py
+"$python" deneyler/imu_yenilik.py
+"$python" deneyler/imu_birlesim.py
+"$python" deneyler/sunum_kontrol.py
+"$python" deneyler/ucuncu_kabul.py
+```
+
+IMU birleştirme deneyi, önceki satırda üretilen checkpoint'i kullanır. Denge araması seçilen adayları bağımsız doğrulamadan önce checkpoint'e, her doğrulama tohumu tamamlandığında sonuçları CSV'ye yazar. Mac Terminal üzerinden canlı prova [bu adımlarla](belgeler/Canli_Sunum_Teshisi.md#üçüncü-paket-prova-kaydı) yürütülür.

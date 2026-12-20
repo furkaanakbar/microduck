@@ -21,3 +21,7 @@ Kaynak dosyaları ve kamuya açık depo listeleri:
 
 - [Playground incelenen revizyon](https://github.com/apirrone/Open_Duck_Playground/tree/b9be205ac64488c23504ca42e5ec790337adeec3)
 - [Referans hareket üreteci incelenen revizyon](https://github.com/apirrone/Open_Duck_reference_motion_generator/tree/3d7bc6fd80e6c35587b2a5279314d946cf63456b)
+
+## Üçüncü denetim
+
+Resmî depoların HEAD referansları yine Playground için `b9be205ac64488c23504ca42e5ec790337adeec3`, üreteç için `3d7bc6fd80e6c35587b2a5279314d946cf63456b` olarak alındı. Resmî depo dosya listelerinde genel lisans için yeni bir kanıt bulunamadı. Open Duck Mini v2 ve MuJoCo'nun resmî LICENSE dosyaları Apache 2.0 bildiriyor. Genel lisans veya katsayı dosyasına özgü izin kanıtı doğrulanana kadar Playground ile üretecin durumu kısmi kalıyor.
