@@ -164,7 +164,8 @@ class RotaGosterimi:
 class DurumPaneli:
     """MuJoCo sol ust panelinde anlik dans ve eklem bilgilerini gosterir."""
 
-    def __init__(self):
+    def __init__(self, baslik="MOONWALK"):
+        self.baslik = baslik
         self.faz = "Hazirlik"
         self.aktif_ayak = "-"
 
@@ -183,7 +184,7 @@ class DurumPaneli:
         sapma = 0.0 if rota is None else 100.0 * abs(rota.capraz_hata(sim))
         kafa = sim.head()
         metin = "\n".join((
-            "MOONWALK",
+            self.baslik,
             f"Sure: {sim.time:5.1f} s",
             f"Faz: {self.faz}",
             f"Suruyen ayak: {self.aktif_ayak}",
@@ -204,7 +205,8 @@ class DurumPaneli:
 
 def hareket(sim, seconds, *, pencere=None, vx=0.0, vy=0.0, wz=0.0,
             neck=0.0, head_pitch=0.0, head_yaw=0.0, head_roll=0.0,
-            dance_offsets=None, offset_ramp=0.0, offset_fn=None):
+            dance_offsets=None, offset_ramp=0.0, offset_fn=None,
+            kamera_takip=True):
     """Bir koreografi parcasi calistir.
 
     Bas offset'leri DuckSim tarafindan policy'nin motor hedeflerine eklenir.
@@ -259,9 +261,10 @@ def hareket(sim, seconds, *, pencere=None, vx=0.0, vy=0.0, wz=0.0,
         if pencere is not None:
             if not pencere.is_running():
                 raise SystemExit("pencere kapatildi")
-            with pencere.lock():
-                # Yakin yan kadraj: robotun govdesi ve ayaklari birlikte gorunsun.
-                pencere.cam.lookat[:] = sim.mj.data.qpos[sim._qadr:sim._qadr + 3] + np.array([0.0, 0.0, 0.10])
+            if kamera_takip:
+                with pencere.lock():
+                    # Yakin yan kadraj: robotun govdesi ve ayaklari birlikte gorunsun.
+                    pencere.cam.lookat[:] = sim.mj.data.qpos[sim._qadr:sim._qadr + 3] + np.array([0.0, 0.0, 0.10])
             rota = getattr(sim, "rota_gosterimi", None)
             if rota is not None:
                 rota.guncelle(sim, pencere)
