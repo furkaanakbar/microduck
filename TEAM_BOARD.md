@@ -5,14 +5,14 @@ Bu pano güncel çalışma kaydıdır. [TASKS.md](TASKS.md) teknik kartların ka
 | Kart | İş | Durum | Geçici üstlenme | Dal / PR | Dosya veya özellik kapsamı | Sıradaki adım |
 | --- | --- | --- | --- | --- | --- | --- |
 | MD-MOON | Moonwalk dans hareketi | Devam ediyor | Sıla | Mevcut dal panoya eklenmeyi bekliyor | Moonwalk. Kesin dosya listesi dal belirlenince eklenir. | Sıla'nın kullandığı dalı ve değişen dosyaları kayda geçir. Moonwalk'a dokunan diğer işleri onunla eşleştir. |
-| MD-BAL | 4 N toparlanma | Açık | — | — | Denge adayı ve ilgili deney çıktıları | Dört yönlü eşlenmiş deney kartı |
-| MD-RUN | Gerçek koşma | Açık | — | — | Koşma profili, temas ve uçuş izleri | Koşma kabul kartı |
-| MD-STYLE | Yürüyüş stilleri | Açık | — | — | Stil adayları ve karşılaştırma medyası | Görsel ve fiziksel kabul kartı |
-| MD-LIVE | Canlı simülasyon | Açık | — | — | Başlatıcı ve Mac görüntüleme | Fiziksel ekranda prova |
-| MD-IMU | IMU algılama | Açık | — | — | Algılama, gecikme ve hata ölçümü | Bağımsız ölçümler |
-| MD-QA | Regresyon doğrulaması | Açık | — | — | İncelemeye alınacak aday commit ve test kanıtı | Bir aday PR olduğunda başlat |
-| MD-AUD | 44 ölçüt denetimi | Açık | — | — | Yeni kabul tablosu ve kanıt bağlantıları | Kabul ölçütü yeni kanıtla değişirse başlat |
-| MD-LIC | Dış varlık lisansları | Açık | — | — | Lisans kayıtları ve dış varlık envanteri | Kaynak bazında belgeyi doğrula |
+| MD-BAL | 4 N toparlanma | Dört yön test edildi; kabul açık | — | `gelistirme/4n-yeni` | Kütle merkezi itkisi ve darbe süzgeci | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md#4-n-toparlanma) |
+| MD-RUN | Gerçek koşma | İki profil test edildi; kabul açık | — | `gelistirme/kosma-yeni` | Uçuş ve temastan tetiklenen hibrit profil | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md#koşma) |
+| MD-STYLE | Yürüyüş stilleri | Fizik doğrulandı; görsel onay bekliyor | — | `gelistirme/stil-yeni` | Korumalı subay ve temkinli mizahi aday | [Karşılaştırmalar](belgeler/Ucuncu_Kabul_Denetimi.md#stiller) |
+| MD-LIVE | Canlı simülasyon | 15 penceresiz bölüm doğrulandı; canlı açık | — | `gelistirme/sunum-yeni` | Fizik adımında ok ve CoreGraphics tanısı | [Mac provası](belgeler/Canli_Sunum_Teshisi.md#üçüncü-paket-prova-kaydı) |
+| MD-IMU | IMU algılama | Algılama doğrulandı; entegrasyon açık | — | `gelistirme/imu-yeni` | Nedensel özellikler ve model birleştirme | [IMU kıyası](belgeler/Ucuncu_Kabul_Denetimi.md#imu) |
+| MD-QA | Regresyon doğrulaması | Tamamlandı | — | `gelistirme/ucuncu-kabul` | Regresyon ve 15 bölümün yeniden çalıştırılması | [Kurulum ve tekrar](SETUP.md#üçüncü-deney-paketini-yeniden-çalıştırma) |
+| MD-AUD | 44 ölçüt denetimi | Tamamlandı | — | `gelistirme/ucuncu-kabul` | 35/44 üçüncü denetim kaydı | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md) |
+| MD-LIC | Dış varlık lisansları | Kaynaklar tarandı; genel lisans açık | — | `gelistirme/ucuncu-kabul` | Resmî HEAD ve lisans dosyaları | [Lisans kanıtı](belgeler/06_Lisans.md#üçüncü-denetim) |
 
 ## İş yaşam döngüsü
 

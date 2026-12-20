@@ -41,3 +41,7 @@
 İkinci koşma karşılaştırmasında kör beklemeler 1,04 / 1,22 / 1,36 / 1,48 s. Stil doğrulamasında 1,00 / 1,20 / 1,38 / 1,48 s. Tam aday ayarları ve seçim sıraları [ikinci paket içindeki checkpoint’lerde](sonuclar/ikinci/). Farklı başlangıç kümelerinin sayıları kendi koşullarıyla kıyaslanır.
 
 Yeni bir deneyde tarih, dal ve commit, çalışma ağacı farkı, model özeti, bağımlılıklar, tam çalıştırma komutu, aday ayarı, başlangıç kümesi, metrik, sonuç ve başarısız koşuları sakla. Kabul edilen sonuç tabloları ham çıktıya işaret eder. [Çıktı izolasyonu](HANDOFF.md#deney-çıktıları-ve-inceleme).
+
+## Üçüncü geliştirme paketi
+
+[Üçüncü kabul raporu](belgeler/Ucuncu_Kabul_Denetimi.md) iki 4 N momentum araması ve gerileme testlerini, iki koşma adayını, üç stil aramasını, iki ayrık IMU karşılaştırmasını ve canlı görüntüleme tanısını bir araya getirir. Tohumlar eğitim/arama, seçim ve bağımsız test olarak yeni checkpoint dosyalarında yazılı. Sonuç olarak seçilen adaylar ve tüm bağımsız başarısız koşular `sonuclar/ucuncu/` altında tutulur.
