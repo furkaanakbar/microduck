@@ -4,12 +4,12 @@
 
 ## Depolar ve Python
 
-Yeni çalışma makinesinde gereken depolar yoksa:
+Her geliştirici kendi bilgisayarında ve kendi GitHub hesabıyla ayrı bir klon kullanır. Ortak dalı okuyarak başlama ve kişisel görev dalı açma adımları [devir belgesinde](HANDOFF.md#başlangıç-ve-dal-açma). Repo veya bağımlılıklar mevcutsa ilgili klon adımı atlanır. Yeni çalışma makinesinde:
 
 ```bash
 git clone https://github.com/furkaanakbar/microduck.git Microduck-Gelistirme
 cd Microduck-Gelistirme
-git switch --detach 38107d57e2cd281c3bb842174f61890245d845ca
+git switch --detach origin/dokumantasyon/devir-altyapisi
 
 git clone https://github.com/apirrone/Open_Duck_Playground.git "$HOME/Open_Duck_Playground"
 git -C "$HOME/Open_Duck_Playground" switch --detach b9be205ac64488c23504ca42e5ec790337adeec3

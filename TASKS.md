@@ -1,6 +1,6 @@
 # Birbirinden bağımsız görev kartları
 
-Her kartı ayrı dalda aç. Bir kişi veya araç aktif dalın adını ekiple paylaşır. Kartlar rol üzerinden tanımlıdır. Atama ve görsel onay ekip tarafından yapılır. Temel commit ve test/denetim ayrımı [HANDOFF.md](HANDOFF.md) içinde.
+Furkan ve Sıla her kartı üstlenebilir. Alttaki teknik kartlar bekleyen çalışma kapsamlarını tanımlar. Güncel üstlenme, durum, dosya yolları ve dal bilgisi [görev panosunda](TEAM_BOARD.md) tutulur. Kart tablosundaki dal ve dizin adları örnektir. Fiilî dal ve yerel dizin kişi ve görev adıyla ayrılır. [Git akışı](HANDOFF.md).
 
 | Kart | Dal | Çalışma dizini | Birincil dosya alanı | Çıkış |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Her kartı ayrı dalda aç. Bir kişi veya araç aktif dalın adını ekiple pay
 
 **MD-RUN.** Aynı model ve fizik sınırlarında yeni kalkış, uçuş ve iniş profili üret. Mevcut 7 s, üç uçuş, 20 ms, iki destek değişimi, 0,12 m/s ve 25° sınırını değiştirme. Düşen ve kısa uçuş üreten koşuları kaydet. Akışı başlatıcıdaki varsayılan demoya bağlama işi kabul sonrasına ait.
 
-**MD-STYLE.** Subay ve mizahi adaylarını hazır stillerle paralel geliştir. İleri uzanma, diz, taban, gövde, adım ritmi ve ayakta kalma değerlerini ayrı ölç. Normal/eski/yeni videolar aynı kamera geometrisini kullansın. Görsel kararı Furkan ile kayda geçir.
+**MD-STYLE.** Subay ve mizahi adaylarını hazır stillerle paralel geliştir. İleri uzanma, diz, taban, gövde, adım ritmi ve ayakta kalma değerlerini ayrı ölç. Normal/eski/yeni videolar aynı kamera geometrisini kullansın. Görsel kabul kararını ve dayandığı karşılaştırmayı kayda geçir.
 
 **MD-LIVE.** Aqua oturumlu Mac Terminal’de önce boş viewer, sonra normal, kuvvet oku ve tam sunumu dene. CoreGraphics bağlam hatasını MuJoCo’nun kendi viewer’ı ile ayır. Açılış, 15 bölümlük geçiş ve gerçek pencere kanıtı tut. Penceresiz testleri de koru.
 

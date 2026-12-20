@@ -39,3 +39,5 @@ Bu belge 20 Aralık 2026 anlık görüntüsünü ve `38107d5` kabul dayanağın�
 | 44 | 🟡 | 15 bölümün penceresiz provası var. Canlı pencere CoreGraphics bağlantısında kesiliyor. |
 
 Duruş sağ/sol 54/54 değeri simülasyon sonucudur. Kapsamı ve farklı tohum kümelerinin nasıl kıyaslandığını [deney kaydı](EXPERIMENTS.md) açıklar. Görevler [TASKS.md](TASKS.md) içinde.
+
+Aktif çalışma ve görev devirleri [ortak ekip panosunda](TEAM_BOARD.md) izlenir. Pano durumları simülasyon kabul puanını kendi başına değiştirmez.

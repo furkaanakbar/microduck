@@ -1,6 +1,6 @@
 # Microduck devralma
 
-Başlangıç paketi [bağlam](PROJECT_CONTEXT.md), [güncel durum](CURRENT_STATUS.md), [kurulum](SETUP.md) ve [görev kartları](TASKS.md). 44 kabul satırının son kararı [ikinci kabul raporunda](belgeler/Ikinci_Kabul_Denetimi.md). Politika ve veri özetleri [model envanterinde](MODEL_INVENTORY.md).
+Başlangıç paketi [ortak görev panosu](TEAM_BOARD.md), [bağlam](PROJECT_CONTEXT.md), [güncel durum](CURRENT_STATUS.md), [kurulum](SETUP.md) ve [görev kartları](TASKS.md). 44 kabul satırının son kararı [ikinci kabul raporunda](belgeler/Ikinci_Kabul_Denetimi.md). Politika ve veri özetleri [model envanterinde](MODEL_INVENTORY.md).
 
 ## Yerel proje ve GitHub
 
@@ -18,38 +18,90 @@ Ana çalışma kopyası `Microduck-Gelistirme/`. Üst klasördeki önceki ZIP ve
 
 ## Git dalı ve çalışma dizini
 
-Her geliştirici kişi veya araç bazında kendi dalını ve worktree’sini alır. Aynı görev iki kişi tarafından yürütülüyorsa dal ve dizin sonuna kişiyi belirten kısa bir ek koyun. Geliştirme dalları `38107d5` kabul dayanağından başlar. Belge commit’i ayrıca incelemeye alınabilir. Test dalı adayın incelemeye sunulan **tam commit kimliğine** bağlanır. Denetim dalı bu commit ve bağımsız test kanıtıyla karar kaydını günceller.
+Furkan ve Sıla kendi bilgisayarında, ayrı depo klonunda ve ayrı görev dalında çalışır. Aynı bilgisayarda paralel iş gerekirse her iş için ayrı worktree açılır. Geliştirme, test ve denetim rollerini göreve göre ikisi de üstlenebilir. Çalışılacak başlangıç commit’ini ve dosya kapsamını [TEAM_BOARD.md](TEAM_BOARD.md) üzerinde paylaşın.
 
-Aşağıdaki komutlar **depo kökünde** çalışır. İlk dört komuttan ihtiyacın olan dalı aç. Dallar önceden varsa `-b` ile yeniden oluşturmak yerine doğru dalın nerede açık olduğunu `git worktree list` ile kontrol et.
+### Başlangıç ve dal açma
+
+Yeni klon için:
 
 ```bash
-base=38107d57e2cd281c3bb842174f61890245d845ca
+git clone https://github.com/furkaanakbar/microduck.git Microduck-Gelistirme
+cd Microduck-Gelistirme
+git fetch --prune origin
+git switch --detach origin/dokumantasyon/devir-altyapisi
+```
+
+Bu konum güncel devir belgelerini ve kabul dayanağını içerir. **Yeni bir kart** için aşağıdaki örnekte `kisi` ve `kart` alanlarını değiştir. Zaten çalışan bir dal varsa onun üzerinde kal, önce mevcut commit'i ve çalışma ağacını kontrol et. Örneğin Sıla'nın Moonwalk dalı kendi başlangıç geçmişini korur.
+
+```bash
+git status --short --branch
+git switch -c gelistirme/kisi/kart origin/dokumantasyon/devir-altyapisi
+```
+
+Aynı bilgisayarda başka iş açık kalacaksa, yeni bir `switch` yerine ayrı dizin kullan:
+
+```bash
 worktrees="$(dirname "$PWD")/Microduck-Worktrees"
 mkdir -p "$worktrees"
-
-git worktree add -b gelistirme/4n-toparlanma "$worktrees/denge" "$base"
-git worktree add -b gelistirme/gercek-kosma "$worktrees/kosma" "$base"
-git worktree add -b gelistirme/yuruyus-stilleri "$worktrees/stiller" "$base"
-git worktree add -b gelistirme/canli-sunum "$worktrees/sunum" "$base"
-
+git worktree add -b gelistirme/kisi/kart "$worktrees/kisi-kart" origin/dokumantasyon/devir-altyapisi
 git worktree list
 ```
 
-Bağımsız testçi aşağıdaki komuttaki `aday_commit_kimligi` yerine incelemeye verilen commit’i yazar. Aynı geliştirme dalını eşzamanlı iki worktree’ye açmak yerine test dalı ve test dizini kullanılır. Denetimci, aday ve kanıt commit’leriyle kabul dosyalarını kendi dalında düzenler.
+Bağımsız testçi, incelemeye verilen dalın tam commit'inden ayrı bir worktree açar:
 
 ```bash
-git worktree add -b test/kabul-dogrulama "$worktrees/test" aday_commit_kimligi
-git worktree add -b denetim/44-olcut "$worktrees/denetim" "$base"
+git worktree add --detach "$worktrees/test-kart" aday_commit_kimligi
 ```
 
-Venv ve sabit dış model kopyaları salt okunur kaynaklar gibi paylaşılabilir. Bağımlılık denemesi gerekiyorsa göreve özel venv kullan. Fabrika komutlarının ev dizinindeki model yollarını değiştirme. `git status --short`, `git diff --name-status` ve `git worktree list` ile kapsamı teslimden önce kontrol et.
+Venv ve sabit dış modeller aynı bilgisayarda okunabilir biçimde paylaşılabilir. Bağımlılık denemesinde göreve özel venv kullanılabilir. Kabul dayanağı `38107d5`; güncel kurulumu [SETUP.md](SETUP.md) açıklar. İki geliştiricinin özel depoya kendi hesabıyla erişmesi gerekir.
+
+### GitHub'dan alma ve gönderme
+
+```bash
+git status --short --branch
+git fetch --prune origin
+git log --left-right --oneline HEAD...@{upstream}
+git merge --ff-only '@{upstream}'
+```
+
+Son iki komutu yalnız kendi dalının uzak takibi kurulduktan sonra çalıştır. Hızlı ileri alma mümkün değilse kendi yerel commit'lerin ile gelen uzak commit'leri incele ve dalı paylaşan kişiyle birleştirmeyi kararlaştır. Görev dalının başka bir adayla birleştirilmesi aşağıdaki ayrı entegrasyon akışına aittir.
+
+Değişikliği göndermeden önce dosya listesini ve staged farkı incele. İşe ait dosyaları seçerek ekle, test et, commit oluştur ve kontrol et:
+
+```bash
+git diff --check
+git diff --cached --check
+git status --short --branch
+git push -u origin HEAD
+```
+
+`git push` kendi görev dalında çalıştırılır. `main`e doğrudan gönderim yapılmaz. GitHub'da PR açarken hedef dalı ve taban commit'ini açıkça kontrol et. Görev kapanış kayıtları gerektiğinde belge dalına ayrı bir kısa PR ile teslim edilir. [Ortak görev panosu](TEAM_BOARD.md).
+
+### Çakışma ve birleştirme
+
+- Başlamadan önce panoda aktif dosya ve özellik kapsamını karşılaştır. Örtüşme varsa dosyaları veya test çıktısını ayır. Ayrılamıyorsa aynı dosya için biri değişikliği bitirip commit'i paylaşır, diğeri o commit'in üzerine kendi işini kurar. Ortak bir dalı eşzamanlı yazmak yerine aday dallar ve PR kullan.
+- Özellikle Moonwalk, `duck_sim.py`, `sunum.py`, ortak testler ve sabit çıktı yolları için kapsamı önceden paylaş. Bir dosyanın o an bir işte olması kalıcı dosya sahipliği oluşturmaz.
+- İki aday birlikte denenirken üzerinde anlaşılmış çalışma tabanından **ayrı bir entegrasyon dalı** ve temiz worktree oluştur. Her iki adayın kesin commit kimliğini kaydet. Örnekteki iki yer tutucuyu o commit'lerle değiştir.
+
+```bash
+git fetch --prune origin
+git worktree add -b entegrasyon/kart-a-kart-b "$worktrees/entegrasyon" origin/dokumantasyon/devir-altyapisi
+cd "$worktrees/entegrasyon"
+git merge --no-ff birinci_aday_commit_kimligi
+git merge --no-ff ikinci_aday_commit_kimligi
+git diff --check
+git status --short --branch
+```
+
+- Çakışmada `git status` ile dosyaları bul, her iki değişikliğin amacını birleştir ve çözümü birlikte incele. Çözüm netleşmediyse o birleştirmeyi temiz başlangıçlı entegrasyon ağacında `git merge --abort` ile durdur. Paylaşılan dalları sıfırlama veya force push yapma.
+- Birleşen değişiklikleri temiz aday commit'inde dene. [SETUP.md](SETUP.md) regresyonlarını ve kartın kabul testlerini çalıştır. Her iki işin değişikliği ve kabul kanıtı görünüyorsa önceden kararlaştırılan geliştirme dalına PR aç. Test veya denetim işinde uygulama dalının çalışma ağacına yazma.
 
 ### Deney çıktıları ve inceleme
 
 - Çıktı yolu kabul eden betiğe görev dizini geçir. Örnek: `~/duck-env/bin/python deneyler/toparlanma.py --output /tmp/microduck-denge-run1`. Grafikleri ve komut satırını aynı kayıtla ilişkilendir.
 - Bazı betikler `sonuclar/` veya `sonuclar/ikinci/` altına sabit adla yazar. Bu betikleri yalnız ilgili worktree’de çalıştır. Paralel iki koşu ayrı worktree kullanır. Başlangıç raporlarına yazan yeniden üretim adımlarını da ayrı çalıştır. Ham dosyaları görev adı ve koşu kimliğiyle arşivle. Varsayılan çıktıların taşıma veya Git’e ekleme işini hangi kanıtın kabul için gerektiğine bakarak yap.
-- Birini eski çıktıya karşı şaşırtmamak için PR’da önceki/yeni model, parametre, commit, tohum, test, sonuç ve açık sorun birlikte yer alsın. Ortak çalışma zamanına (`duck_sim.py`), başlatıcıya (`sunum.py`) veya iki çalışmanın ortak veri dizinine dokunulacaksa görev sahipleri önce değişikliği koordine eder. MD-LIVE olağan başlatıcı sahibidir. Kontrol ve stil deneyleri kendi çalıştırıcılarında kalır.
-- Testçi aday commit’ini temiz durumda doğrular. Denetimci kanıtı aynı 44 ölçüte bağlar. Ekip onayından sonra entegrasyon dalında normal Git birleştirmesi yapılır. Başkasının dalını yeniden yazma veya force push uygulama. Deney çıktıları ve checkpoint’ler teslimde korunur.
+- Birini eski çıktıya karşı şaşırtmamak için PR’da önceki/yeni model, parametre, commit, tohum, test, sonuç ve açık sorun birlikte yer alsın. Ortak çalışma zamanına (`duck_sim.py`), başlatıcıya (`sunum.py`) veya iki çalışmanın ortak veri dizinine dokunulacaksa o anda ilgili kartlar üzerinde çalışanlar önce değişikliği koordine eder. Kontrol ve stil deneyleri kendi çalıştırıcılarında kalır.
+- Testi üstlenen kişi aday commit’ini temiz durumda doğrular. Denetimi üstlenen kişi kanıtı aynı 44 ölçüte bağlar. Tamamlanan her işten sonra [pano ve ortak belgeler](TEAM_BOARD.md#kapatma-kontrolü) güncellenir. Deney çıktıları ve checkpoint’ler teslimde korunur.
 
 ## Bir oturumu devret
 
@@ -59,4 +111,4 @@ Venv ve sabit dış model kopyaları salt okunur kaynaklar gibi paylaşılabilir
 4. Karşılaştırma sayıları, başarısız deneme, doğrulanamayan adım ve sıradaki bağımsız test.
 5. Gerçek ekran veya kullanıcı görsel kabulü gerekiyorsa kayda alınan durum.
 
-İnsan veya başka bir asistan devir alırken bu dosyayı, durum tablosunu ve ilgili kartı aynı commit üzerinden okuyabilir. İlk alınacak karar hangi bağımsız görev dalından devam edileceğidir.
+İnsan, Codex veya Claude devir alırken aynı yerel depo ve görev dalındaki bu dosyayı, panoyu, son commit’i ve varsa kaydedilmemiş farkı birlikte okur. Asistan değiştirmeden önce mevcut dalı, son denenen komutu ve kaldığın adımı panoya veya ilgili PR’a yaz. Yeni asistan bu kayıt üzerinden işi sürdürür.
