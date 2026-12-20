@@ -42,3 +42,7 @@ Bu belge üçüncü geliştirme denetimini ve `38107d5` kabul dayanağını kayd
 Duruş sağ/sol 54/54 değeri simülasyon sonucudur. Kapsamı ve farklı tohum kümelerinin nasıl kıyaslandığını [deney kaydı](EXPERIMENTS.md) açıklar. Görevler [TASKS.md](TASKS.md) içinde.
 
 Aktif çalışma ve görev devirleri [ortak ekip panosunda](TEAM_BOARD.md) izlenir. Pano durumları simülasyon kabul puanını kendi başına değiştirmez.
+
+## Politika eğitimi ve pasif pencere güncellemesi
+
+CPU PPO eğitimleri ve kör doğrulama [eğitim raporunda](belgeler/Egitim_Dogrulama_Raporu.md). Pilot politikalar varsayılan kontrolcüye alınmadı. Furkan'ın Mac Terminal'deki kırmızı küre testi pasif viewer yolunu doğruladı. Microduck'un tam 15 bölümü ve gerçek ekrandaki kuvvet oku [ayrı doğrulama](belgeler/Canli_Sunum_Teshisi.md#kullanıcı-testi-ve-microduck-pasif-prova-yolu) bekliyor.

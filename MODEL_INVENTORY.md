@@ -21,3 +21,5 @@ Dış ONNX ve PKL Microduck deposunda kopya olarak yer almaz. Open Duck Mini v2 
 Kimlik özetleri ve NPZ anahtarları devir sırasında yerel varlıklardan kontrol edildi. Protokol, tohumlar ve kanıt dosyaları [EXPERIMENTS.md](EXPERIMENTS.md) içinde. Adayı kullanırken snapshot commit’i ve checkpoint yolunu birlikte kaydet.
 
 Üçüncü turda ONNX ve PRM dosyaları korundu. Yeni arama kayıtları [denge](sonuclar/ucuncu/denge_checkpoint.json), [süzgeçli denge](sonuclar/ucuncu/denge_darbe_suz/denge_checkpoint.json), [uçuş](sonuclar/ucuncu/kosma_ucus_checkpoint.json), [hibrit koşma](sonuclar/ucuncu/kosma_hibrit_checkpoint.json), [stil](sonuclar/ucuncu/stil_ritim_checkpoint.json), [IMU ağırlıkları](sonuclar/ucuncu/imu_fit.json) ve [IMU birleşimi](sonuclar/ucuncu/imu_birlesim_checkpoint.json) olarak saklandı. Aday katsayıları deneylere aittir.
+
+Yeni CPU PPO politikaları ve optimizer durumları [eğitim çıktı dizininde](sonuclar/egitim/). Hazır 101 girdili ve 14 çıkışlı ONNX korunur. Eğitim varlıkları [yerel PPO betiği](egitim/ppo_cpu.py), öğrenilmiş bacak artığı ve optimizer durumudur. [Kaynak ve tekrar bilgisi](belgeler/Model_Egitimi.md).

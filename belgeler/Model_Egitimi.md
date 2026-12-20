@@ -8,7 +8,7 @@ Open Duck Playground `b9be205` içinde v2 `runner.py`, joystick ve standing orta
 
 ## MacBook üzerindeki deneyler
 
-- Apple Silicon ARM64, 8 mantıksal CPU, 16 GiB RAM, Python 3.12.7. JAX 0.12.0.1 sistemde `CpuDevice(id=0)` gördü. Basit JIT işlemi doğru sonucu verdi ve MuJoCo 3.17.0 model adımı ilerledi. [Makine probu](../sonuclar/egitim/ortam.json).
+- Apple Silicon ARM64, 8 mantıksal CPU, 16 GiB RAM, Python 3.12.7. JAX 0.12.0.1 sistemde `CpuDevice(id=0)` gördü. Basit JIT işlemi doğru sonucu verdi ve MuJoCo 3.17.0 model adımı ilerledi. MJX CPU'da boş düşüş modelinde 32 adım çalıştı; ilk derleme dahil 6,287 s, sonraki 31 adım 0,058 s. Bu, tam robot MJX eğitimi hızını ölçmez. [Makine probu](../sonuclar/egitim/ortam.json) · [MJX duman testi](../sonuclar/egitim/mjx_duman.json).
 - Upstream runner, değiştirilmemiş geçici kaynak kopyasında TensorFlow importunda durdu. Joystick ortamını doğrudan import etmek de bu kurulumda `mujoco_playground._src.collision` modülü yok diye durdu. Brax, MJX, JAX ve MuJoCo import edilebildi. Bu iki hata simülasyonun veya CPU'nun çalışmadığı anlamına gelmez.
 - Kaynak paketin `pyproject.toml` dosyası `jax[cuda12]` talep ediyor. Mac ARM64 için NVIDIA CUDA arka ucu yok. Apple Metal desteği resmî JAX tablosunda deneysel ve kullanılan JAX/MJX ile çalıştırılmadı. CUDA ve Metal performansı bu raporda ölçülmüş kabul edilmez. Upstream temiz kurulum denemesi bu oturumda paket dizininden setuptools getirilemediği için bağımlılık çözümüne kadar ilerlemedi.
 - **Uygulanan eğitim:** MuJoCo native fizik CPU'da deney çalıştırıyor. JAX/Optax CPU, PPO ile durum-bağımlı 10 bacak çıkışlı MLP öğreniyor. Hazır ONNX öğretmen hedefi sabit ve öğrenilen eylem sınırlı bir artık politika olarak ekleniyor. Eğitilen nesne ayrı bir politika checkpoint'i. Önceki kazanç taraması ve orijinal ONNX'i birebir sürdürme işlemi ayrı yöntemlerdir.
@@ -47,3 +47,5 @@ Tam eğitimler aynı betikte yürüyüş için `walk4 --steps 196608 --envs 4 --
 ```
 
 Seçim, bağımsız kabul setini kullanmadan ayrı tohum ve bekleme sürelerinde yapılır. Koşu ile 4 N sayılarının yorumunda etki süresi ve kabul ölçütleri [önceki deney kaydındaki](../EXPERIMENTS.md) gibidir. Aktif IMU entegrasyonu, algılayıcının bağımsız testte erken hassasiyeti korumasından ve yanlış alarmlardaki değişimin doğrulanmasından sonra ele alınır.
+
+İlk yürüyüş ve karma adaylarında itmesiz doğrulama geriledikten sonra yeni bir `walk4 --gated --steps 32768 --save-every 16384 --seed 41071` eğitimi açıldı. Aktörün katkısı sakin yürüyüşte gövde eğimi ve hızdan sınırlandı. Bu koşu ayrı `walk4-gated` çıktı dizininde yer alır. Değerlendirme için `ppo_dogrula.py walk4 sonuclar/egitim/walk4-gated --selection-seed 412109 --blind-seeds 412141 412149 --out /tmp/microduck-gated-kabul` kullanılır.

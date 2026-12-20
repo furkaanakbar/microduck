@@ -5,11 +5,11 @@ Bu pano güncel çalışma kaydıdır. [TASKS.md](TASKS.md) teknik kartların ka
 | Kart | İş | Durum | Geçici üstlenme | Dal / PR | Dosya veya özellik kapsamı | Sıradaki adım |
 | --- | --- | --- | --- | --- | --- | --- |
 | MD-MOON | Moonwalk dans hareketi | Devam ediyor | Sıla | Mevcut dal panoya eklenmeyi bekliyor | Moonwalk. Kesin dosya listesi dal belirlenince eklenir. | Sıla'nın kullandığı dalı ve değişen dosyaları kayda geçir. Moonwalk'a dokunan diğer işleri onunla eşleştir. |
-| MD-BAL | 4 N toparlanma | Dört yön test edildi; kabul açık | — | `gelistirme/4n-yeni` | Kütle merkezi itkisi ve darbe süzgeci | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md#4-n-toparlanma) |
-| MD-RUN | Gerçek koşma | İki profil test edildi; kabul açık | — | `gelistirme/kosma-yeni` | Uçuş ve temastan tetiklenen hibrit profil | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md#koşma) |
+| MD-BAL | 4 N toparlanma | PPO eğitildi ve doğrulandı; kabul açık | — | gelistirme/egitim-politikasi | CPU PPO yürüyüş ve dört yön toparlanma | [Kör doğrulama](belgeler/Egitim_Dogrulama_Raporu.md) |
+| MD-RUN | Gerçek koşma | PPO eğitildi; uçuş kabulü açık | — | gelistirme/egitim-politikasi | CPU PPO koşma ve uçuş ölçümleri | [Kör doğrulama](belgeler/Egitim_Dogrulama_Raporu.md) |
 | MD-STYLE | Yürüyüş stilleri | Fizik doğrulandı; görsel onay bekliyor | — | `gelistirme/stil-yeni` | Korumalı subay ve temkinli mizahi aday | [Karşılaştırmalar](belgeler/Ucuncu_Kabul_Denetimi.md#stiller) |
-| MD-LIVE | Canlı simülasyon | 15 penceresiz bölüm doğrulandı; canlı açık | — | `gelistirme/sunum-yeni` | Fizik adımında ok ve CoreGraphics tanısı | [Mac provası](belgeler/Canli_Sunum_Teshisi.md#üçüncü-paket-prova-kaydı) |
-| MD-IMU | IMU algılama | Algılama doğrulandı; entegrasyon açık | — | `gelistirme/imu-yeni` | Nedensel özellikler ve model birleştirme | [IMU kıyası](belgeler/Ucuncu_Kabul_Denetimi.md#imu) |
+| MD-LIVE | Canlı simülasyon | Pasif küre canlı; Microduck canlı kabulü açık | — | gelistirme/mac-terminal-tanisi | Pasif prova ve gerçek ekranda kuvvet oku | [Etkileşimli Mac provası](belgeler/Canli_Sunum_Teshisi.md#kullanıcı-testi-ve-microduck-pasif-prova-yolu) |
+| MD-IMU | IMU algılama | Kalibrasyon ve gölge test doğrulandı; aktif entegrasyon açık | — | gelistirme/imu-guvenlik | Zor negatif kalibrasyon ve çevrim içi gölge testi | [Bağımsız IMU testi](belgeler/Egitim_Dogrulama_Raporu.md#imu-emniyet-eşiği) |
 | MD-QA | Regresyon doğrulaması | Tamamlandı | — | `gelistirme/ucuncu-kabul` | Regresyon ve 15 bölümün yeniden çalıştırılması | [Kurulum ve tekrar](SETUP.md#üçüncü-deney-paketini-yeniden-çalıştırma) |
 | MD-AUD | 44 ölçüt denetimi | Tamamlandı | — | `gelistirme/ucuncu-kabul` | 35/44 üçüncü denetim kaydı | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md) |
 | MD-LIC | Dış varlık lisansları | Kaynaklar tarandı; genel lisans açık | — | `gelistirme/ucuncu-kabul` | Resmî HEAD ve lisans dosyaları | [Lisans kanıtı](belgeler/06_Lisans.md#üçüncü-denetim) |
