@@ -38,17 +38,20 @@ def pct(x,n):
     return f"%{100*x/n:.1f}".replace(".",",")
 
 
-def write_graph(a,b):
+def write_graph(a,b,stand):
     fig,axes=plt.subplots(1,2,figsize=(11,4),sharey=True)
     dirs=("on","arka","sag","sol")
     for vx,ax in zip((0.,.15),axes):
         seq=[("Orijinal",matches(a,vx=vx,kontrol="baz")),
              ("Önceki artık",matches(b,vx=vx,kontrol="onceki",kuvvet_N=4.)),
              ("Yöne duyarlı",matches(b,vx=vx,kontrol="yone_duyarli",kuvvet_N=4.))]
+        if vx==0.:
+            seq.append(("Yeni duruş",matches(stand,kontrol="durus_adaptif",kuvvet_N=4.)))
         x=np.arange(4)
+        width=.82/len(seq)
         for i,(label,rows) in enumerate(seq):
             counts=[sum(int(r["toparlandi"]) for r in matches(rows,yon=d)) for d in dirs]
-            bars=ax.bar(x+(i-1)*.25,counts,width=.23,label=label)
+            bars=ax.bar(x+(i-(len(seq)-1)/2)*width,counts,width=.9*width,label=label)
             ax.bar_label(bars,padding=2,fontsize=8)
         ax.set_xticks(x,("Öne","Arkaya","Sağa","Sola"))
         ax.set_ylim(0,60)
@@ -56,7 +59,8 @@ def write_graph(a,b):
         ax.axhline(49,color="#a02c2c",ls="--",alpha=.75)
         ax.grid(axis="y",alpha=.2)
     axes[0].set_ylabel("Toparlanan / 54")
-    axes[0].legend(fontsize=7,loc="upper left")
+    for ax in axes:
+        ax.legend(fontsize=7,loc="upper left")
     fig.suptitle("4 N · 1 saniye · ayrılmış başlangıç koşulları")
     fig.tight_layout()
     fig.savefig(OUT/"toparlanma_karsilastirma.png",dpi=140)
@@ -79,8 +83,6 @@ def main():
     routes=read("parkur_ozet.csv")
     clean=matches(lateral,vx=.15,kontrol="yone_duyarli",kuvvet_N=0.)
     candidate=matches(lateral,kontrol="yone_duyarli",kuvvet_N=4.)
-    success_walk=matches(candidate,vx=.15)
-    success_stand=matches(candidate,vx=0.)
     assert all(len(matches(candidate,vx=vx,yon=d))==54
                for vx in (0.,.15) for d in ("sag","sol","on","arka"))
     assert len(routes)==54 and len(walk)==36
@@ -101,7 +103,7 @@ def main():
         "Ham ve kalibre IMU ayrıldı, iki giriş regresyonla doğrulandı.",
         "Motor isimleri ve aday geri besleme düğümleri belgeli.",
         "6 senaryo × 5 başlangıç. Ölçülen ve hedef açı RMS karşılaştırması.",
-        "Orijinal 300 koşu korundu. 30 faz eşlemeli yeni koşu mevcut.",
+        "Başlangıç denetiminde 300 koşu raporlandı. 30 faz eşlemeli yeni koşunun ham verisi mevcut.",
         "Önceki düşme zarfı ve yeni konum/eğim izleri korundu.",
         "Fizik açık normal yürüyüş 4/4 ve makro provası.",
         "4/4 ayakta. Daha düz diz deneyi ileri uzanma ve taban yüksekliğini azalttı. İnsan referansı kabulü açık.",
@@ -176,6 +178,13 @@ def main():
         ):
             lines.append(f"| {h} | {label} | {directions(z)} |")
     lines.append(f"| Duruş | Ayak açıklığı ve açı geri beslemesi | {directions(matches(stand,kontrol='durus_adaptif',kuvvet_N=4.))} |")
+    lines.extend(["","Yeni duruş kontrolcüsünde medyanlar:"])
+    for d,label in (("sag","Sağa"),("sol","Sola")):
+        group=matches(stand,kontrol="durus_adaptif",kuvvet_N=4.,yon=d)
+        t,angle,disp=[np.median([float(r[k]) for r in group if r[k]])
+                      for k in ("toparlanma_s","egim_tepe_deg","yanal_tepe_m")]
+        lines.append(f"- {label} itmede kararlılık penceresi {t:.2f} s, tepe eğim {angle:.2f}°, "
+                     f"tepe yanal sapma {100*disp:.2f} cm.")
     lines.extend(["","Aynalı ONNX duruşta başarı tarafını ters çevirdi. Bu müdahale, yön farkının "
                   "sabit geometriden tek başına çıkmadığını ve hazır politika ile oluşturduğu "
                   "başlangıç duruşunun etkili olduğunu gösteriyor. Motor başına tekil neden belirlenmedi.",
@@ -224,7 +233,7 @@ def main():
                   "",
                   "[Kurulum](Calistirma.md) · [Algoritmalar ve diyagramlar](Kontrol_ve_Algoritmalar.md) · [Lisans](06_Lisans.md)",""])
     (DOC/"Kabul_Denetimi.md").write_text("\n".join(lines))
-    write_graph(push,lateral)
+    write_graph(push,lateral,stand)
     print(total,"/ 44",pct(total,44))
 
 

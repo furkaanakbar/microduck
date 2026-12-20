@@ -1,6 +1,6 @@
 # Microduck · Geliştirme ve nihai kabul denetimi
 
-Katı tamamlanma puanı %63,6 → **%77,3 (34/44)**. Her satır eşit ağırlıklıdır. Kısmi durumlara tamamlama puanı verilmez. Fiziksel kamera ve OMÜ şablonu kapsam dışı.
+Katı tamamlanma puanı %63,6 → **%79,5 (35/44)**. Her satır eşit ağırlıklıdır. Kısmi durumlara tamamlama puanı verilmez. Fiziksel kamera ve OMÜ şablonu kapsam dışı.
 
 4 N iki yönlü yürüyüş kabulü ve gerçek koşma açık. Adaylar hazır ONNX'i değiştirmedi. GitHub ana dalına deneysel kontrol alınmadı.
 
@@ -12,7 +12,7 @@ Katı tamamlanma puanı %63,6 → **%77,3 (34/44)**. Her satır eşit ağırlık
 | Kontrol | 6/7 | 7/7 |
 | Yürüyüş ve koşma | 6/11 | 7/11 |
 | IMU ve 4 N | 5/10 | 7/10 |
-| Ek gereksinimler | 4/9 | 6/9 |
+| Ek gereksinimler | 4/9 | 7/9 |
 
 ## 44 gereksinim
 
@@ -30,7 +30,7 @@ Katı tamamlanma puanı %63,6 → **%77,3 (34/44)**. Her satır eşit ağırlık
 | 10 | Sensörler, motorlar ve geri besleme | ✅ | ✅ | Ham ve kalibre IMU ayrıldı, iki giriş regresyonla doğrulandı. |
 | 11 | Gerçek motor isimli detaylı diyagram | ✅ | ✅ | Motor isimleri ve aday geri besleme düğümleri belgeli. |
 | 12 | Değişen çevre koşullarında motor hareketleri | 🟡 | ✅ | 6 senaryo × 5 başlangıç. Ölçülen ve hedef açı RMS karşılaştırması. |
-| 13 | Normal, kaygan, rüzgâr ve dış kuvvet deneyleri | ✅ | ✅ | Orijinal 300 koşu korundu. 30 faz eşlemeli yeni koşu mevcut. |
+| 13 | Normal, kaygan, rüzgâr ve dış kuvvet deneyleri | ✅ | ✅ | Başlangıç denetiminde 300 koşu raporlandı. 30 faz eşlemeli yeni koşunun ham verisi mevcut. |
 | 14 | Sapma, denge kaybı ve düşme sınırı | ✅ | ✅ | Önceki düşme zarfı ve yeni konum/eğim izleri korundu. |
 | 15 | Normal yürüyüş | ✅ | ✅ | Fizik açık normal yürüyüş 4/4 ve makro provası. |
 | 16 | Subay yürüyüşü | 🟡 | 🟡 | 4/4 ayakta. Daha düz diz deneyi ileri uzanma ve taban yüksekliğini azalttı. İnsan referansı kabulü açık. |
@@ -60,7 +60,7 @@ Katı tamamlanma puanı %63,6 → **%77,3 (34/44)**. Her satır eşit ağırlık
 | 40 | Yürüyüş çeşitlerinin teknik dokümantasyonu | 🟡 | ✅ | Stil parametreleri, frekans, ayak fazı, adım ve açı karşılaştırmaları belgeli. |
 | 41 | Kontrol sistemi diyagramları | ✅ | ✅ | Makro, kontrol ve itme akışı Mermaid ile belgeli. |
 | 42 | Deney grafikleri ve tablolar | ✅ | ✅ | Faz grafiği, çevre ısı haritası, IMU/parkur grafiği ve deney tabloları. |
-| 43 | GitHub dosyaları ve çalıştırma talimatları | 🟡 | 🟡 | Kod ve çalıştırma tarifi hazır. Uzak klon doğrulaması henüz kayıtlı değil. |
+| 43 | GitHub dosyaları ve çalıştırma talimatları | 🟡 | ✅ | Geliştirme dalı GitHub'a gönderildi. Ayrı uzak klonda regressions ve başlatıcı çalıştı. |
 | 44 | Bütün deneylerin canlı sunum hazırlığı | 🟡 | 🟡 | Tek giriş tüm senaryoları penceresiz koştu. Mac canlı pencere CG bağlantısı yüzünden doğrulanmadı. |
 
 ## 4 N ve gerileme kontrolleri
@@ -84,6 +84,10 @@ Hücreler toparlanan/toplam. Kuvvet yönü uygulama vektörüdür. Her satır 54
 | Yürüyüş | Yön eğitimi · aynı tohumda önceki | 0/54 | 0/54 | 0/54 | 7/54 |
 | Yürüyüş | Yön eğitimi · yeni | 0/54 | 0/54 | 0/54 | 7/54 |
 | Duruş | Ayak açıklığı ve açı geri beslemesi | 0/54 | 0/54 | 54/54 | 54/54 |
+
+Yeni duruş kontrolcüsünde medyanlar:
+- Sağa itmede kararlılık penceresi 1.00 s, tepe eğim 2.08°, tepe yanal sapma 2.58 cm.
+- Sola itmede kararlılık penceresi 1.00 s, tepe eğim 5.67°, tepe yanal sapma 3.77 cm.
 
 Aynalı ONNX duruşta başarı tarafını ters çevirdi. Bu müdahale, yön farkının sabit geometriden tek başına çıkmadığını ve hazır politika ile oluşturduğu başlangıç duruşunun etkili olduğunu gösteriyor. Motor başına tekil neden belirlenmedi.
 
