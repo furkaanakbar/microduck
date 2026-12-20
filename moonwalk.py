@@ -459,9 +459,15 @@ def main():
     parser.add_argument("politika")
     parser.add_argument("--otomatik-kapat", action="store_true")
     parser.add_argument("--dans", choices=("moonwalk", "thriller"), default="moonwalk")
+    parser.add_argument("--headless", action="store_true")
     args = parser.parse_args()
 
     sim = DuckSim(args.playground, args.politika)
+    if args.headless:
+        (moonwalk if args.dans == "moonwalk" else thriller_dansi)(sim)
+        print(sim.pose())
+        return
+
     with mujoco.viewer.launch_passive(
         sim.mj.model, sim.mj.data,
         show_left_ui=False,

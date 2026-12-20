@@ -81,8 +81,15 @@ class DuckSim:
         m.imitation_i = (m.imitation_i + m.phase_frequency_factor) % m.PRM.nb_steps_in_period
         ph = m.imitation_i / m.PRM.nb_steps_in_period * 2 * np.pi
         m.imitation_phase = np.array([np.cos(ph), np.sin(ph)])
-        obs = m.get_obs(m.data, m.commands)
-        action = m.policy.infer(obs)
+        # Upstream applies calibration in place on its MuJoCo sensor view.
+        # Preserve the calibrated inference input and keep raw logging intact.
+        accelerometer = m.get_accelerometer(m.data)
+        raw_acceleration = accelerometer.copy()
+        try:
+            obs = m.get_obs(m.data, m.commands)
+        finally:
+            accelerometer[:] = raw_acceleration
+        action = self.policy_action(obs)
         m.last_last_last_action = m.last_last_action.copy()
         m.last_last_action = m.last_action.copy()
         m.last_action = action.copy()
@@ -98,7 +105,23 @@ class DuckSim:
         if self.head_offsets is not None:
             m.data.ctrl[5:9] = m.motor_targets[5:9] + np.asarray(self.head_offsets)
 
+        if self.dance_offsets is not None:
+            target = m.data.ctrl + np.asarray(self.dance_offsets)
+            previous = self._dance_target
+            if previous is not None:
+                target = np.clip(target, previous - lim, previous + lim)
+            ranges = m.model.actuator_ctrlrange
+            m.data.ctrl[:] = np.clip(target, ranges[:, 0], ranges[:, 1])
+            self._dance_target = m.data.ctrl.copy()
+        else:
+            self._dance_target = m.data.ctrl.copy()
+
+    def policy_action(self, observation):
+        return self.mj.policy.infer(observation)
+
     head_offsets = None
+    dance_offsets = None
+    _dance_target = None
 
     def run(self, seconds, **cmd):
         t_end = self.time + seconds

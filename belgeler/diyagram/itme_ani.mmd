@@ -1,0 +1,10 @@
+flowchart TD
+  F["Gövdeye 1 saniyelik yanal kuvvet"] --> D["Gövde eğimi, açısal hız ve ayak teması değişir"]
+  D --> I["IMU gyro ve ivmeölçer · temas geri beslemesi"]
+  I --> N["Yürüyüş politikası motor hedeflerini günceller"]
+  I --> E["Deneysel yan destek kontrolü"]
+  E --> A["Yana hız, geçici yavaşlama ve ayak konumu"]
+  N --> M["Kalça, diz ve ayak bileği hedefleri"]
+  A --> M
+  M --> T["Destek değişimi ve yeni IMU ölçümü"]
+  T --> I

@@ -1,5 +1,15 @@
 # Microduck
 
+## Geliştirme ve deney paketi
+
+- [Sonuç ve 44 maddelik kabul denetimi](belgeler/Kabul_Denetimi.md)
+- [Kurulum, deneylerin yeniden çalıştırılması ve birleşik sunum](belgeler/Calistirma.md)
+- [Kontrol sistemi, motor verisi, IMU, yürüyüş stilleri ve parkur algoritmaları](belgeler/Kontrol_ve_Algoritmalar.md)
+- [Orijinal teknik denetim](belgeler/Baslangic_Denetimi.md)
+- [Lisans doğrulamaları](belgeler/06_Lisans.md)
+
+Aşağıdaki bölüm, ilk uzak dalın mimari incelemesini korur.
+
 ## İçindekiler
 
 - [Yürüme Sistemi ve Kontrol Mimarisi](#yürüme-sistemi-ve-kontrol-mimarisi)
