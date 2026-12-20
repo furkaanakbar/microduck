@@ -23,7 +23,7 @@ from robot_shuffle import robot_shuffle
 from yuru_don_geri import main as walking_macro
 
 SECTIONS=("makro","normal","yavas","hizli","subay","subay-uzanma-deneyi","sener-sen","don","dur","kosma-deneyi",
-          "cizgi","itme","moonwalk","thriller","robot-shuffle")
+          "cizgi","itme","moonwalk","thriller","robot-shuffle","pasif-prova")
 DEFAULT=("makro","normal","yavas","hizli","don","dur","subay","sener-sen","cizgi",
          "zemin:kaygan","zemin:ruzgar","itme","moonwalk","thriller","kosma-deneyi")
 
@@ -38,11 +38,54 @@ def arrow(scene, center, force):
                  .013,(.95,.10,.12,1.))
 
 
+def passive_window(model,data):
+    from mujoco import viewer
+
+    try:
+        return viewer.launch_passive(model,data,show_left_ui=False,show_right_ui=False)
+    except RuntimeError as error:
+        raise RuntimeError(
+            "Pasif MuJoCo penceresi açılamadı. Etkileşimli Mac Terminal'de "
+            "Microduck_Sunum.command pasif-prova ile ekran bağlamını kontrol et."
+        ) from error
+
+
 def window(sim, headless):
     if headless:
         return nullcontext(None)
-    from mujoco import viewer
-    return viewer.launch_passive(sim.mj.model,sim.mj.data,show_left_ui=False,show_right_ui=False)
+    return passive_window(sim.mj.model,sim.mj.data)
+
+
+def playback_probe(headless,seconds):
+    model=mujoco.MjModel.from_xml_string("""
+    <mujoco model="Pasif pencere provası">
+      <worldbody>
+        <geom type="plane" size="1 1 .1"/>
+        <body pos="0 0 .6">
+          <freejoint/>
+          <geom type="sphere" size=".08" rgba=".9 .08 .10 1"/>
+        </body>
+      </worldbody>
+    </mujoco>
+    """)
+    data=mujoco.MjData(model)
+    ticks=0
+    start=time.monotonic()
+    context=nullcontext(None) if headless else passive_window(model,data)
+    with context as viewer:
+        if viewer:
+            with viewer.lock():
+                viewer.cam.lookat[:]=(0.,0.,.3)
+                viewer.cam.distance=1.8
+        while data.time<seconds:
+            if viewer and not viewer.is_running():
+                break
+            mujoco.mj_step(model,data)
+            ticks+=1
+            if viewer and (ticks%8==0 or data.time>=seconds):
+                viewer.sync()
+                time.sleep(max(0.,start+data.time-time.monotonic()))
+    print(f"pasif-prova adım={ticks} süre={data.time:.3f}s z={data.qpos[2]:.3f}m")
 
 
 def draw(view,sim,start_time,sim_start,label=None,overlay=None):
@@ -152,7 +195,9 @@ def push(a):
 
 def section(name,a):
     print(f"\n--- {name} ---",flush=True)
-    if name.startswith("zemin:"):
+    if name=="pasif-prova":
+        playback_probe(a.headless,a.sure)
+    elif name.startswith("zemin:"):
         sim=source()
         with window(sim,a.headless) as v:
             print(dene(sim,DEMOLAR[name[6:]],1.,v))
