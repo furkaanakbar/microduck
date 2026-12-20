@@ -1,0 +1,8 @@
+{
+  "device": "cpu:0",
+  "steps": 32,
+  "sim_time": 0.06400000303983688,
+  "first_step_with_compilation_s": 6.287,
+  "later_31_steps_s": 0.058,
+  "model": "free sphere without contacts over this interval"
+}

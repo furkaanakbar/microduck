@@ -1,0 +1,48 @@
+{
+  "python": "3.12.7",
+  "arch": "arm64",
+  "logical_cpu": 8,
+  "memory_bytes": 17179869184,
+  "devices": [
+    "cpu:0"
+  ],
+  "jit_result": 10,
+  "mujoco_sim_time": 0.002,
+  "inputs": {
+    "obs": [
+      1,
+      101
+    ]
+  },
+  "outputs": {
+    "continuous_actions": [
+      1,
+      14
+    ]
+  },
+  "custom_metadata_keys": [],
+  "packages": {
+    "numpy": "2.5.4",
+    "mujoco": "3.17.0",
+    "mujoco-mjx": "3.17.0",
+    "playground": "0.2.0",
+    "onnxruntime": "1.31.1",
+    "jax": "0.12.0.1",
+    "jaxlib": "0.12.0.1",
+    "optax": "0.2.8",
+    "flax": "0.12.12",
+    "brax": "0.14.2"
+  },
+  "imports": {
+    "jax": "ok",
+    "optax": "ok",
+    "brax": "ok",
+    "mujoco.mjx": "ok",
+    "mujoco_playground": "ok",
+    "tensorflow": "ModuleNotFoundError: No module named 'tensorflow'",
+    "tf2onnx": "ModuleNotFoundError: No module named 'tf2onnx'",
+    "framesviewer": "ModuleNotFoundError: No module named 'framesviewer'",
+    "playground.open_duck_mini_v2.runner": "ModuleNotFoundError: No module named 'tensorflow'",
+    "playground.open_duck_mini_v2.joystick": "ModuleNotFoundError: No module named 'mujoco_playground._src.collision'"
+  }
+}
