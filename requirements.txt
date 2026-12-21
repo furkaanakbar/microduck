@@ -1,0 +1,17 @@
+mujoco==3.17.0
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+onnxruntime==1.31.1
+# Open Duck Playground cikarimi (duck_sim.py -> MjInfer) icin gerekenler
+mujoco-mjx==3.17.0
+playground==0.2.0
+jax==0.12.0.1
+jaxlib==0.12.0.1
+ml_collections==1.1.0
+etils[epath]==1.15.0
+# egitim/ (CPU PPO ve ortam raporu) icin gerekenler
+optax==0.2.8
+flax==0.12.12
+brax==0.14.2
+psutil==7.2.2

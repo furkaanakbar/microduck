@@ -250,8 +250,8 @@ class DuckSim:
                 self._itme_kalan = 0.0
                 d.xfrc_applied[self._govde_id, :3] = 0.0
                 self._itme_bitis = d.time
-        elif np.any(d.xfrc_applied[self._govde_id, :3]):
-            d.xfrc_applied[self._govde_id, :3] = 0.0
+        # Itme yokken xfrc_applied'a dokunulmaz: deneyler (kalkma, rota, IMU,
+        # toparlanma) govdeye kendi dis kuvvetlerini dogrudan yaziyor.
 
     # ---- adim -----------------------------------------------------------
     def step(self, vx=0.0, vy=0.0, wz=0.0, neck_pitch=0.0, head_pitch=0.0,
@@ -283,8 +283,15 @@ class DuckSim:
             m.imitation_i = (m.imitation_i + m.phase_frequency_factor) % m.PRM.nb_steps_in_period
             ph = m.imitation_i / m.PRM.nb_steps_in_period * 2 * np.pi
             m.imitation_phase = np.array([np.cos(ph), np.sin(ph)])
-        obs = m.get_obs(m.data, m.commands)
-        action = m.policy.infer(obs)
+        # Upstream applies calibration in place on its MuJoCo sensor view.
+        # Preserve the calibrated inference input and keep raw logging intact.
+        accelerometer = m.get_accelerometer(m.data)
+        raw_acceleration = accelerometer.copy()
+        try:
+            obs = m.get_obs(m.data, m.commands)
+        finally:
+            accelerometer[:] = raw_acceleration
+        action = self.policy_action(obs)
         m.last_last_last_action = m.last_last_action.copy()
         m.last_last_action = m.last_action.copy()
         m.last_action = action.copy()
@@ -295,6 +302,10 @@ class DuckSim:
         m.prev_motor_targets = m.motor_targets.copy()
         m.data.ctrl = m.motor_targets.copy()
         self._ofset_uygula()
+
+    def policy_action(self, observation):
+        """Politika cikisi; deneyler (aynalama, PPO) bu kancayi ezer."""
+        return self.mj.policy.infer(observation)
 
     # ---- IMU ile itme korumasi --------------------------------------------
     def _imu_ivme_xy(self):

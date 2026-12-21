@@ -1,0 +1,209 @@
+{
+  "xml": "open_duck_mini_v2.xml",
+  "xml_sha256": "968b18de4e3f55b31252155f52779fa490989f5da92bc9b308e0bb4e81d6bb5c",
+  "motorlar": [
+    {
+      "id": 0,
+      "ad": "left_hip_yaw",
+      "eklem": "left_hip_yaw",
+      "gorev": "Yön ekseninde döndürme",
+      "sinir_rad": [
+        -0.5235987755982979,
+        0.5235987755982997
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 1,
+      "ad": "left_hip_roll",
+      "eklem": "left_hip_roll",
+      "gorev": "Yanal yük aktarımı",
+      "sinir_rad": [
+        -0.4363323129985815,
+        0.43633231299858327
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 2,
+      "ad": "left_hip_pitch",
+      "eklem": "left_hip_pitch",
+      "gorev": "İleri–geri bacak salınımı",
+      "sinir_rad": [
+        -1.2217304763960306,
+        0.5235987755982987
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 3,
+      "ad": "left_knee",
+      "eklem": "left_knee",
+      "gorev": "Diz bükme / salınım",
+      "sinir_rad": [
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 4,
+      "ad": "left_ankle",
+      "eklem": "left_ankle",
+      "gorev": "Taban açısı ve temas",
+      "sinir_rad": [
+        -1.5707963267948957,
+        1.5707963267948974
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 5,
+      "ad": "neck_pitch",
+      "eklem": "neck_pitch",
+      "gorev": "Boynu öne–arkaya eğme",
+      "sinir_rad": [
+        -0.34906585039884375,
+        1.1344640137963364
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 6,
+      "ad": "head_pitch",
+      "eklem": "head_pitch",
+      "gorev": "Başı öne–arkaya eğme",
+      "sinir_rad": [
+        -0.7853981633974483,
+        0.7853981633974483
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 7,
+      "ad": "head_yaw",
+      "eklem": "head_yaw",
+      "gorev": "Başı sağa–sola çevirme",
+      "sinir_rad": [
+        -2.792526803190927,
+        2.792526803190927
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 8,
+      "ad": "head_roll",
+      "eklem": "head_roll",
+      "gorev": "Başı yana eğme",
+      "sinir_rad": [
+        -0.523598775598218,
+        0.5235987755983796
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 9,
+      "ad": "right_hip_yaw",
+      "eklem": "right_hip_yaw",
+      "gorev": "Yön ekseninde döndürme",
+      "sinir_rad": [
+        -0.523598775598297,
+        0.5235987755983006
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 10,
+      "ad": "right_hip_roll",
+      "eklem": "right_hip_roll",
+      "gorev": "Yanal yük aktarımı",
+      "sinir_rad": [
+        -0.4363323129985797,
+        0.43633231299858505
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 11,
+      "ad": "right_hip_pitch",
+      "eklem": "right_hip_pitch",
+      "gorev": "İleri–geri bacak salınımı",
+      "sinir_rad": [
+        -0.5235987755982987,
+        1.2217304763960306
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 12,
+      "ad": "right_knee",
+      "eklem": "right_knee",
+      "gorev": "Diz bükme / salınım",
+      "sinir_rad": [
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    },
+    {
+      "id": 13,
+      "ad": "right_ankle",
+      "eklem": "right_ankle",
+      "gorev": "Taban açısı ve temas",
+      "sinir_rad": [
+        -1.5707963267948957,
+        1.5707963267948974
+      ],
+      "torque_Nm": [
+        -3.23,
+        3.23
+      ]
+    }
+  ],
+  "gozlem": 101,
+  "eylem": 14,
+  "physics_hz": 500,
+  "policy_hz": 50,
+  "kp": 13.37,
+  "scale": 0.25,
+  "hiz_rad_s": 5.24
+}

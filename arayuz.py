@@ -1,4 +1,4 @@
-"""arayuz.py - Gorus (Sila) ile denetleyici (Furkan) arasindaki sozlesme.
+"""arayuz.py - Gorus modulu ile denetleyici arasindaki sozlesme.
 
 Her kamera karesi icin gorus yazilimi bir `Tespit` uretir, durum makinesi onu tuketir.
 

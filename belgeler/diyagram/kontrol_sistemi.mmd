@@ -1,0 +1,17 @@
+flowchart TD
+  H["Hedef hız ve yön"] --> M["Yürüme makrosu · ileri, dur, dön, geri"]
+  M --> C["Durum makinesi · vx, vy, wz ve baş komutları"]
+  C --> O["101 gözlem · IMU, komut, eklem durumu, geçmiş hedef ve eylem, temas, faz"]
+  O --> P["Hazır ONNX · 50 Hz · 14 eylem"]
+  P --> T["Nominal açı + 0,25 × eylem · hedef değişim sınırı 5,24 rad/s"]
+  T --> L["Sol bacak · left_hip_yaw, left_hip_roll, left_hip_pitch, left_knee, left_ankle"]
+  T --> R["Sağ bacak · right_hip_yaw, right_hip_roll, right_hip_pitch, right_knee, right_ankle"]
+  T --> B["Boyun ve baş · neck_pitch, head_pitch, head_yaw, head_roll"]
+  L --> K["XML konum servoları · hedef açı hatasından tork"]
+  R --> K
+  B --> K
+  K --> F["MuJoCo fizik ve temas · 500 Hz"]
+  F --> S["IMU jiroskop ve ivmeölçer · eklem açı/hızları · ayak temasları"]
+  S --> O
+  F --> V["Konum ve yönelim"]
+  V --> M
