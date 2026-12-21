@@ -12,11 +12,17 @@ import mujoco.viewer
 import numpy as np
 
 from duck_sim import DuckSim
-from moonwalk import DurumPaneli, hareket
+from moonwalk import DurumPaneli, hareket, _dans_durumunu_temizle
 
 
 def shuffle_pozu(sol_aktif=True, kuvvet=1.0):
-    """Siradaki ayagi hafif yukselten, kucuk ve dengeli offsetler."""
+    """Siradaki ayagi hafif yukselten, kucuk ve dengeli offsetler.
+
+    Olcum notu: iki ayak da yerdeyken bu offsetler ayagi zeminden KALDIRMIYOR
+    (ayak temasi %100 kaliyor); gorunen etki ayagin yerde kayarak ilerlemesi.
+    Gercek ayak kaldirma icin once govde ayak ustune aktarilmali (ayni isaretli
+    kalca roll) ve politika tek ayak fazini kabul etmeli.
+    """
     offset = np.zeros(14, dtype=float)
     kuvvet = float(np.clip(kuvvet, 0.0, 1.0))
 
@@ -45,14 +51,17 @@ def twerk_pozu(yana=0.0, itis=0.0, bacak=0.0, kuvvet=1.0):
     itis *= kuvvet
     bacak *= kuvvet
 
-    # Kalca roll: iki taraf ters yone giderek sag-sol sallanma olusturur.
+    # Kalca roll: AYNI isaret govdeyi sag-sola kaydirir (olculdu). Ters isaret
+    # ayak araligini acip kapatir, sallanma yapmaz.
     offset[1] = 0.075 * yana
-    offset[10] = -0.075 * yana
-    # Kalca pitch: iki taraf birlikte kisa one-arkaya pelvis itisi yapar.
+    offset[10] = 0.075 * yana
+    # Kalca pitch: eksenler aynali (sol aralik [-1.22, 0.52], sag [-0.52, 1.22]);
+    # iki bacagin ayni yone gitmesi icin isaretler ZIT olmali. Ayni isaret
+    # bir kalcayi one, digerini arkaya iterdi.
     offset[2] = 0.060 * itis
-    offset[11] = 0.060 * itis
-    # Bu modelde diz hedefi ust sinira yakin oldugu icin negatif offset
-    # ayagi gercekten yerden kaldirir. Pozitif offset yerine bunu kullaniyoruz.
+    offset[11] = -0.060 * itis
+    # Negatif diz offseti bacagi uzatir: govde ~9 mm yukselir, ayaklar zeminde
+    # kalir (olculdu). "Kalkip inme" govdenin yukselip alcalmasidir.
     offset[3] = -0.105 * bacak
     offset[12] = -0.105 * bacak
     offset[4] = 0.045 * bacak
@@ -90,6 +99,14 @@ def capraz_pozu(sol_onden=True, kuvvet=1.0):
 
 
 def robot_shuffle(sim, pencere=None):
+    """Robot Shuffle dansi; hata/kapatma durumunda da offsetleri temizler."""
+    try:
+        _robot_shuffle_icerik(sim, pencere)
+    finally:
+        _dans_durumunu_temizle(sim)
+
+
+def _robot_shuffle_icerik(sim, pencere=None):
     """Yaklasik 20 saniyelik, ayak ve kafa odakli Robot Shuffle dansi."""
     print("Robot Shuffle basliyor", flush=True)
 
@@ -190,7 +207,7 @@ def robot_shuffle(sim, pencere=None):
             offset_ramp=0.10,
         )
 
-        # Stomp + freeze: ayak once kalkar, sonra notr pozda kisa donar.
+        # Stomp + freeze: govde kisa yukselir (ayak yerden kalkmaz), sonra notr pozda kisa donar.
         hareket(
             sim, 0.22, pencere=pencere, vx=0.055, head_pitch=-0.10,
             dance_offsets=twerk_pozu(bacak=1.0), offset_ramp=0.10,

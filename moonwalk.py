@@ -7,6 +7,12 @@ bir moonwalk veya tek ayak dengesi uygulamaz.
 
 Mac'te gorsel calistirma:
     PYTHONPATH=. mjpython moonwalk.py <Playground> <policy.onnx>
+
+Olcum notu (simulasyonda, offsetli ve offsetsiz ayni komutlarla karsilastirildi):
+    Politika zaten alcak adimli, surtunmeye yakin bir yuruyus uretiyor (ayaklar
+    ~%80-90 zeminle temasta). Dans offsetleri bu temas oranini ve ayak kaldirmayi
+    anlamli degistirmiyor; gorunen ana fark final one egilme (~16 derece govde egimi).
+    Offsetler DuckSim icinde hiz sinirlanir ve guvenlik denetleyicisinden gecer.
 """
 import argparse
 import time
@@ -26,12 +32,13 @@ def thriller_pozu(*, sway=0.0, crouch=0.0, left_knee=0.0, right_knee=0.0):
     sol bacak, bas, sag bacak. Degerler kucuk tutulur; policy dengeyi korur.
     """
     offsets = np.zeros(14, dtype=float)
-    # Sol ve sag kalca roll'u ters yone alarak agirlik aktarimi hissi verir.
+    # Kalca roll eksenleri: ayni isaret = govde yana kayar (gercek sallanma);
+    # ters isaret = ayak araligi acilir/kapanir (olculdu). Sallanma icin ayni isaret.
     offsets[1] = 0.045 * sway       # left_hip_roll
     offsets[2] = 0.025 * crouch     # left_hip_pitch
     offsets[3] = 0.055 * crouch + left_knee
     offsets[4] = -0.025 * crouch    # left_ankle
-    offsets[10] = -0.045 * sway     # right_hip_roll
+    offsets[10] = 0.045 * sway      # right_hip_roll (ayni isaret: govde yana kayar)
     offsets[11] = 0.025 * crouch    # right_hip_pitch
     offsets[12] = 0.055 * crouch + right_knee
     offsets[13] = -0.025 * crouch   # right_ankle
@@ -76,8 +83,15 @@ def moonwalk_pozu(*, left_dragging, crouch=0.0, phase=0.0):
     return offsets
 
 
+# Final one egilme genligi. Simulasyonda 0.95 ve uzeri derinlikte robot dengeyi kaybedebiliyor
+# (egilme 12 dereceden 20+ dereceye "kirilir" ve geri donuste arkaya devrilir; sonuc baslarin
+# hareket hizi gibi kucuk farklara bagli). 0.90 ve alti her denemede guvenliydi.
+ONE_EGILME_DERINLIK = 0.90
+
+
 def moonwalk_one_egilme(depth=1.0):
-    """Moonwalk icindeki kontrollu one egilme pozu."""
+    """Moonwalk icindeki kontrollu one egilme pozu (ONE_EGILME_DERINLIK ile olceklenir)."""
+    depth = depth * ONE_EGILME_DERINLIK
     offsets = np.zeros(14, dtype=float)
     # Aynali kalca pitch offset'leri govdeyi one tasir; diz/ankle
     # offset'leri agirlik merkezini ayaklarin uzerinde tutmaya yardim eder.
@@ -194,7 +208,8 @@ class DurumPaneli:
             f"Kafa pitch: {np.degrees(kafa['head_pitch']):6.1f}°",
             f"Kafa yaw: {np.degrees(kafa['head_yaw']):6.1f}°",
             f"Yol sapmasi: {sapma:5.1f} cm",
-        ))
+            f"Guvenlik: {sim.guvenlik_durum} (ofset x{sim.dance_scale:.2f})",
+        ) + tuple(getattr(sim, "panel_ek_satirlar", lambda: ())()))
         pencere.set_texts((
             mujoco.mjtFontScale.mjFONTSCALE_150,
             mujoco.mjtGridPos.mjGRID_TOPLEFT,
@@ -257,7 +272,13 @@ def hareket(sim, seconds, *, pencere=None, vx=0.0, vy=0.0, wz=0.0,
             yaw_hatasi = float(target_yaw - sim.yaw_total)
             if abs(yaw_hatasi) > 0.02:
                 command_wz += float(np.clip(1.60 * yaw_hatasi, -0.25, 0.25))
-        sim.step(vx=vx, vy=command_vy, wz=command_wz)
+        if pencere is not None:
+            # Viewer ayni veriyi okudugu icin adim kilit altinda atilir
+            # (iceride ikinci bir lock() acilmaz: kilit yeniden girilebilir olmayabilir).
+            with pencere.lock():
+                sim.step(vx=vx, vy=command_vy, wz=command_wz)
+        else:
+            sim.step(vx=vx, vy=command_vy, wz=command_wz)
         if pencere is not None:
             if not pencere.is_running():
                 raise SystemExit("pencere kapatildi")
@@ -280,8 +301,23 @@ def hareket(sim, seconds, *, pencere=None, vx=0.0, vy=0.0, wz=0.0,
                 time.sleep(kalan)
 
 
+def _dans_durumunu_temizle(sim):
+    """Dans bitince/kesilince offset ve duz-cizgi hedeflerini sifirlar."""
+    sim.head_offsets = np.zeros(4)
+    sim.dance_offsets = np.zeros(14)
+    sim.straight_target_y = None
+    sim.straight_target_yaw = None
+
+
 def thriller_dansi(sim, pencere=None):
     """Yaklasik 15 saniyelik, robota uyarlanmis Thriller koreografisi."""
+    try:
+        _thriller_icerik(sim, pencere)
+    finally:
+        _dans_durumunu_temizle(sim)
+
+
+def _thriller_icerik(sim, pencere=None):
     print("Thriller koreografisi basliyor", flush=True)
     hareket(sim, 1.0, pencere=pencere)  # Policy'nin ayaga kalkip dengeye gelmesi
 
@@ -337,6 +373,14 @@ def thriller_dansi(sim, pencere=None):
 
 
 def moonwalk(sim, pencere=None):
+    """Moonwalk koreografisi; hata/kapatma durumunda da durumu temizler."""
+    try:
+        _moonwalk_icerik(sim, pencere)
+    finally:
+        _dans_durumunu_temizle(sim)
+
+
+def _moonwalk_icerik(sim, pencere=None):
     """Microduck icin agirlik aktarmali, guvenli moonwalk uyarlamasi.
 
     Bu, insan moonwalk'unun birebir kopyasi degildir: mevcut yurume policy'si
@@ -414,16 +458,18 @@ def moonwalk(sim, pencere=None):
         head_pitch=-0.28,
         dance_offsets=moonwalk_one_egilme(1.0), offset_ramp=0.9,
     )
+    # Toparlanma: eski surumde govde bu adimlarda one-arkaya sert salinip dusme siniri
+    # civarina geliyordu (olculdu); rampalar uzatilarak yumusatildi.
     hareket(
-        sim, 0.9, pencere=pencere, vx=0.0,
+        sim, 1.3, pencere=pencere, vx=0.0,
         head_pitch=-0.16,
-        dance_offsets=moonwalk_one_egilme(0.50), offset_ramp=0.7,
+        dance_offsets=moonwalk_one_egilme(0.50), offset_ramp=1.1,
     )
-    # Toparlanma: selamdan once govdeyi notr pozisyona yumusak dondur.
+    # Selamdan once govdeyi notr pozisyona yumusak dondur.
     hareket(
-        sim, 0.6, pencere=pencere, vx=0.0,
+        sim, 1.0, pencere=pencere, vx=0.0,
         head_pitch=-0.08,
-        dance_offsets=moonwalk_one_egilme(0.15), offset_ramp=0.5,
+        dance_offsets=moonwalk_one_egilme(0.15), offset_ramp=0.9,
     )
 
     # Final 2: govdeyi toparla ve kafayla selam ver.
