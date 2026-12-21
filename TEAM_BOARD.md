@@ -13,6 +13,9 @@ Bu pano güncel çalışma kaydıdır. [TASKS.md](TASKS.md) teknik kartların ka
 | MD-QA | Regresyon doğrulaması | Tamamlandı | — | `gelistirme/ucuncu-kabul` | Regresyon ve 15 bölümün yeniden çalıştırılması | [Kurulum ve tekrar](SETUP.md#üçüncü-deney-paketini-yeniden-çalıştırma) |
 | MD-AUD | 44 ölçüt denetimi | %84,1 güncellendi | — | `rapor/hoca-sunumu-2026-12-21` | 37/44, canlı prova ile iki ölçüt tamamlandı | [Kabul tablosu](belgeler/hoca-sunumu/Kabul_Guncellemesi.md) |
 | MD-EXTRA | Düşüşten kalkma ve güzergâha dönüş testi | Deney ve rapor tamamlandı | — | `rapor/hoca-sunumu-2026-12-21` | Ölçüm betiği, 24 kalkma ve 45 güzergâh koşusu | [Protokol](belgeler/hoca-sunumu/Ek_Test_Protokolu.md) · [Sonuçlar](sonuclar/hoca-ek/) |
+| MD-GETUP | Aktif düşüş sonrası kalkma | İki aday denendi, A/B/C açık | — | `gelistirme/kalkma-ve-rota` | Ayrı temas sahnesi ve eklem hedefleri | [32 doğrulama](belgeler/Kalkma_Rota_Gelistirme.md#2-düşüş-sonrası-kalkma) |
+| MD-ROUTE | Dış etkilerde çizgi izleme | 540 koşu tamamlandı. 3–4 N ve canlı ekran açık | — | `gelistirme/kalkma-ve-rota` | Ayrı rota çalıştırıcısı ve aktif arama | [Sonuçlar](belgeler/Kalkma_Rota_Gelistirme.md#3-dış-etkenlerde-çizgi-izleme) |
+| MD-DIAG | 14 motorlu kontrol diyagramı | XML ve ONNX ile doğrulandı | — | `gelistirme/kalkma-ve-rota` | PNG, PDF ve aktüatör doğrulaması | [PDF](belgeler/diyagram/Microduck_Kontrol_Diyagrami.pdf) |
 | MD-LIC | Dış varlık lisansları | Kaynaklar tarandı; genel lisans açık | — | `gelistirme/ucuncu-kabul` | Resmî HEAD ve lisans dosyaları | [Lisans kanıtı](belgeler/06_Lisans.md#üçüncü-denetim) |
 
 ## İş yaşam döngüsü

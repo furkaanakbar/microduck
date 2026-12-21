@@ -67,7 +67,9 @@ Jiroskop, ivmeölçer, eklem konum ve hızları, ayak temasları, faz, komutlar 
 Eşlenmiş ölçülen açı RMS farkında, en yüksek motor-ortalama değerleri kayganda sağ kalça roll ve sol kalça pitch (0,89°), rüzgârda sol diz (1,73°), 2 N’da sol diz (1,04°), 4 N düşme deneyinde sol diz (4,82°) oldu. Kuvvet taramasında normal zeminde 2,5 N’da 0/5 ve 3 N’da 5/5 düşme, kayganda 2,5 N’da 1/5 ve 3 N’da 4/5 düşme raporlandı. [Motor RMS ham tablo](../../sonuclar/cevre_motor_rms.csv) · [Düşme taraması](../Baslangic_Denetimi.md)
 
 ### Grafikler ve görsel kanıtlar
-![Şekil 2. Komuttan fizik motoruna kapalı geri besleme](../../sonuclar/hoca-ek/kontrol_diyagrami.png)
+![Şekil 2. Kapalı kontrol döngüsü ile XML doğrulamalı 14 motorun adları ve görevleri](../diyagram/Microduck_Kontrol_Diyagrami.png)
+
+[Bağımsız diyagram PDF](../diyagram/Microduck_Kontrol_Diyagrami.pdf) · [Aktüatör ve çalışma zamanı doğrulaması](../diyagram/Aktuator_Dogrulamasi.json)
 
 ![Şekil 3. Çevre koşullarında ölçülen motor açılarındaki RMS farkları](../../sonuclar/cevre_motor.png)
 
@@ -306,3 +308,8 @@ Canlı prova kullanıcı gözlemi ve Terminal kaydıyla belgelendi. Ekran videos
 **Eğitim ilerlemesi.** Native CPU PPO’da öğrenme, kayıt, yükleme ve kör değerlendirme hattı çalıştı. Yeni modeller kabulü geçmediği için varsayılan kontrolcüler korundu.
 
 **Sonraki hedefler.** Yürürken dört yönlü itmede ve ön/arka duruşta toparlanma, koşmada tekrarlanan uçuş, güvenli IMU tetikleme ve ayırt edilebilir görsel stil. Düşüş sonrası kalkış ayrı hareket denetimi olarak ele alınabilir. Güzergâha dönüşün farklı başlangıç, kuvvet ve yönlerde doğrulanması ayrı çalışma kalemidir.
+
+
+## Sonraki araştırma eki
+
+Aktif kalkma adaylarını ve dış etkenli rota denetleyicisini kapsayan ayrı çalışma [kalkma ve rota sonuç raporunda](../Kalkma_Rota_Gelistirme.md) yer alır. Bu araştırma başlıkları 44 ölçütlük kabul hesabının dışında tutuldu.

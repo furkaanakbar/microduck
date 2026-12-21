@@ -58,3 +58,11 @@ Temel kod `1d1570d`, koşudan önce ölçüt kaydı `fda47ed`. Aynı ortamda alt
 | Mac canlı prova | 15 bölüm ve kuvvet oku kullanıcı tarafından doğrulandı. Yürüyüşte 4 N ve koşma düştü. İki stil ayakta kaldı, kullanıcı normal yürüyüşten belirgin fark görmedi. | [Terminal özeti ve görsel gözlem](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md) |
 | Robot Shuffle | Penceresiz fizikte tamamlandı. En düşük gövde yüksekliği 15,42 cm, tepe eğim 8,22°. | [Ölçüm](sonuclar/hoca-ek/shuffle_olcum.json) |
 | Kabul | Sadece #32 ve #44 kısmi durumdan tamama geçti. 37/44 (%84,1), 5 kısmi, 2 eksik. Ek yetenek koşuları kabul dışıdır. | [44 satır](belgeler/hoca-sunumu/Kabul_Guncellemesi.md) |
+
+## Aktif kalkma ve dış etkenli rota
+
+Kod ve veri `d261fe1`, taban `b7b254f`. [Metrikler ve koşullar](belgeler/Kalkma_Rota_Gelistirme.md).
+
+- **Kalkma.** Orijinal ve gövde kabukları temaslı sahne. 4 N, en fazla 1 s, dört yön, dört bağımsız faz. Üç pozlu ve dört pozlu adaylar. Son adayın A/B/C sonuçları sırasıyla 0/32; B ve C A geçilmediği için başlatılmadı. [Optimizasyon](sonuclar/kalkma-rota/kalkma_arama.csv) · [Ham tork/IMU](sonuclar/kalkma-rota/kalkma_iz.csv).
+- **Rota.** 540 koşu. Sentetik görüntü + aktif arama, görüş dışında 9/9 çizgiyi buldu, 5/9 koridora döndü. Sola 2 N’da 6/9 geri döndü. 4 N’da tüm denetleyicilerde 36/36 düşüş. [Bağımsız ölçümler](sonuclar/kalkma-rota/rota_ozet.csv) · [Ham iz](sonuclar/kalkma-rota/rota_iz.csv.gz).
+- **Sunum.** Önceki 15 ve yeni 4 örnek penceresiz çalıştı. 6 mevcut + 5 yeni regresyon geçti. Yeni pencerenin görünür ekran provası açık. [Doğrulama](sonuclar/kalkma-rota/Dogrulama.txt).

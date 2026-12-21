@@ -49,3 +49,7 @@ CPU PPO eğitimleri ve kör doğrulama [eğitim raporunda](belgeler/Egitim_Dogru
 ## Ek yetenek testleri
 
 Düşüşten kalkma 0/23. Güzergâh deneyinde sentetik görüntü kontrolü kısa 8 m/s rüzgâr ve 2 N itme sonrasında 3/3’er döndü. 4 N güzergâh koşularında üç yöntemin tamamı düştü (9/9). Ek testler 44 ölçüte dahil değildir. [Teknik rapor ve kanıtlar](belgeler/hoca-sunumu/Microduck_Teknik_Rapor.md)
+
+## Kalkma ve rota araştırma dalı
+
+`gelistirme/kalkma-ve-rota` kod ve ölçüm commit’i `d261fe1`. 14 isimli diyagram XML ve çalışma zamanıyla doğrulandı. İki aktif kalkma adayı ve ayrı kabuk temas sahnesi sınandı. Son 32 koşuda kalkma yok, en iyi eğim 42,22°. Görüntü+arama görüş dışında 9/9 yeniden buldu, 5/9 çizgiye döndü. 3 N yanalda çizgi kontrolcüleri 27/27, 4 N’da dört yöntem 36/36 düştü. Önceki 37/44 (%84,1) kabul kararı geçerli. Araştırma canlı katman testi geçti, ayrı Mac ekran provası açık. [Sonuç raporu](belgeler/Kalkma_Rota_Gelistirme.md)

@@ -18,6 +18,7 @@ flowchart TD
 | Üst düzey davranış | [yuru_don_geri.py](yuru_don_geri.py), [yuru_don_geri_pencere.py](yuru_don_geri_pencere.py), [klavye_pencere.py](klavye_pencere.py) | Hız ve yön komutları. Pencereli makro ayrı süreçte çalışır. |
 | Ortak sunum | [Microduck_Sunum.command](Microduck_Sunum.command), [sunum.py](sunum.py) | Çalıştırıcı seçimi, 15 bölüm, görsel katman, kuvvet oku, ayrı müdahale seçimi ve Robot Shuffle. |
 | Çevre ve parkur | [microduck_gorsel_deney.py](microduck_gorsel_deney.py), [deneyler/cevre_motor.py](deneyler/cevre_motor.py), [deneyler/parkur.py](deneyler/parkur.py) | Zemin ve kuvvet deneyleri, ölçülen/hedef aktüatör izleri, sanal çizgi kontrolü. |
+| Araştırma demoları | [Microduck_Arge_Sunum.command](Microduck_Arge_Sunum.command) | Düşüş/kalkma adayı ve dış etkenli parkur. |
 | Stil adayları | [subay-yuruyusu/](subay-yuruyusu/), [microduck-bitirme/yuruyus_stilleri.py](microduck-bitirme/yuruyus_stilleri.py), [deneyler/stil_karsilastir.py](deneyler/stil_karsilastir.py) | Varsayılan stiller, faza bağlı artık hedefler ve karşılaştırma görüntüleri. |
 | Deney ve denetim | [deneyler/](deneyler/), [sonuclar/](sonuclar/), [belgeler/](belgeler/) | Deney düzenekleri, izler, adaylar ve 44 satırlık karar kayıtları. |
 
@@ -25,4 +26,4 @@ Aktüatörler iki bacakta kalça yaw/roll/pitch, diz ve ayak bileği ile boyun p
 
 Gyro/ivmeölçer verisi ve kuvvet enjeksiyonu iki farklı arayüzdür. `trial()` test kuvvetini gövdeye `xfrc_applied` ile ekler. IMU adayları bu kuvvet etiketini çalışırken kullanmaz. Deney katmanı sonucu kaydeder. ONNX ağına ve varsayılan motor hedeflerine yapılan değişikliklerin etki alanı bütün demolar olduğundan ortak çalışma zamanı [HANDOFF.md](HANDOFF.md) üzerinden eşgüdümlenir.
 
-[Geniş kontrol ve çevre notları](belgeler/Kontrol_ve_Algoritmalar.md) · [Kontrol diyagramı](belgeler/diyagram/kontrol_sistemi.mmd) · [İtme akışı](belgeler/diyagram/itme_ani.mmd)
+[Geniş kontrol ve çevre notları](belgeler/Kontrol_ve_Algoritmalar.md) · [14 motorlu kontrol diyagramı PDF](belgeler/diyagram/Microduck_Kontrol_Diyagrami.pdf) · [Diyagram kaynağı](belgeler/diyagram/kontrol_sistemi.mmd) · [İtme akışı](belgeler/diyagram/itme_ani.mmd)

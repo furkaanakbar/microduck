@@ -14,6 +14,31 @@ Başlangıç paketi [ortak görev panosu](TEAM_BOARD.md), [bağlam](PROJECT_CONT
 PYTHONPATH=. ~/duck-env/bin/python deneyler/hoca_ek_test.py --output /tmp/microduck-hoca-ek-tekrar
 ```
 
+## Kalkma ve rota dalını devralma
+
+Dal `gelistirme/kalkma-ve-rota`, rapor tabanı `b7b254f`, kod ve ölçüm `d261fe1`. Dalı ayrı worktree’de aç. [Araştırma raporu](belgeler/Kalkma_Rota_Gelistirme.md) koşulları ve limitleri, [Dogrulama.txt](sonuclar/kalkma-rota/Dogrulama.txt) gerçekleşen sonuçları, [model notları](sonuclar/kalkma-rota/kalkma_model.json) mekanik sınırları içerir.
+
+```bash
+git fetch origin gelistirme/kalkma-ve-rota
+git worktree add --detach ../Microduck-Kalkma-Rota-Inceleme FETCH_HEAD
+cd ../Microduck-Kalkma-Rota-Inceleme
+export PYTHONPATH=.
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/microduck-matplotlib"
+~/duck-env/bin/python deneyler/kalkma_rota_dogrula.py
+./Microduck_Arge_Sunum.command pasif-prova
+```
+
+Yeniden üretimde çalışma ağacındaki kanıtlara yazmak yerine bağımsız çıktı dizini kullan.
+
+```bash
+arge_out="$(mktemp -d)"
+~/duck-env/bin/python deneyler/kalkma.py --output "$arge_out" --targets sonuclar/kalkma-rota/kalkma_hedefleri.json
+~/duck-env/bin/python deneyler/etkenli_rota.py --output "$arge_out"
+~/duck-env/bin/python deneyler/kalkma_rota_grafikleri.py --output "$arge_out"
+```
+
+Kalkma aramasını tekrarlamak için ilk Python komutunda `--targets` yerine `--search --candidates 56 --iterations 9` kullan. Hazır ONNX ve Playground yolları [SETUP.md](SETUP.md) içindeki gibi. Yeni görev simülasyonunda kuvvet protokolünü, yön sınıflandırmasını ve kalmış sonuçları karşılaştır. Sonraki çalışma, destek ayağı ve kararlı doğrulma. Görsel doğrulamayı mevcut 15 bölümlük kabul kaydından ayrı tut. Moonwalk için aktif ekip kaydı [TEAM_BOARD.md](TEAM_BOARD.md) içinde.
+
 ## Yerel proje ve GitHub
 
 20 Aralık 2026’da `git ls-remote --heads origin` ile GitHub dalları doğrudan kontrol edildi. Sayılar burada belirtilen noktalara göre ve **sola/sağa özgü commit** sayısıdır. Belge dalı, anlık görüntü alındıktan sonra ayrı açıldı.

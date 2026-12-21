@@ -16,19 +16,9 @@ Değişen dosya `yuruyus_olcum.py`. Çıktılar `olcum/v15.csv`, `olcum/yuruyus_
 
 `duck_sim.py` komutları ileri hız, yanal hız, dönüş hızı ve dört baş/boyun girişinden oluşturur. Politikanın gözleminde gyro, ivmeölçer, eklem açıları ve hızları, üç geçmiş eylem, önceki hedef, iki ayak temas bilgisi ve döngü fazının sinüs/kosinüsü bulunur. İncelenen çıkarım kodu ivmeölçerin ilk bileşenine 1,3 ekler ve eklem hızlarını 0,05 ile ölçekler. Varsayılan eklem açısına politikanın 0,25 ile ölçeklenen çıktısı eklenir. Hedef açı değişimi bir 20 ms güncellemede 5,24 rad/s çarpanı ile sınırlanır. XML konum aktüatörleri hedefleri, fizik adımlarındaki kuvvetlere çevirir. Şemadaki motor sırası XML ve çalışma zamanı çıktısından alınmıştır.
 
-```mermaid
-flowchart TD
-  A["Hız, dönüş ve baş komutları"] --> O["Gözlem vektörü"]
-  P["Referans dönemi ve döngü fazı"] --> O
-  S["IMU, eklem durumları, ayak teması"] --> O
-  O --> N["ONNX yürüyüş politikası · 50 Hz"]
-  N --> C["Eklem açı hedefi ve değişim sınırı"]
-  C --> B["Konum aktüatörleri ve MuJoCo · 500 Hz"]
-  B --> S
-  C --> L["left_hip_yaw · left_hip_roll · left_hip_pitch / left_knee · left_ankle"]
-  C --> R["right_hip_yaw · right_hip_roll · right_hip_pitch / right_knee · right_ankle"]
-  C --> H["neck_pitch · head_pitch · head_yaw · head_roll"]
-```
+![Doğrulanan gerçek 14 motorun isimleri ve görevleri ile kapalı çevrim](diyagram/Microduck_Kontrol_Diyagrami.png)
+
+[Diyagram PDF](diyagram/Microduck_Kontrol_Diyagrami.pdf) · [Mermaid kaynağı](diyagram/kontrol_sistemi.mmd) · [XML ve çalışma zamanı doğrulaması](diyagram/Aktuator_Dogrulamasi.json)
 
 ```mermaid
 flowchart TD
