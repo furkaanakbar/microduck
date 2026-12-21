@@ -211,13 +211,13 @@ MuJoCo ve Open Duck Mini v2 depo lisans metinleri Apache 2.0. İncelenen Open Du
 Apple Silicon ARM64, 8 mantıksal CPU, 16 GiB RAM, Python 3.12.7, MuJoCo 3.17.0, NumPy 2.5.4, ONNX Runtime 1.31.1, JAX 0.12.0.1, Optax 0.2.8. Kullanılan hazır model BEST_WALK_ONNX_2.onnx. Ortamda upstream runner TensorFlow ve eski çarpışma API’si uyumsuzluğu nedeniyle doğrudan tamamlanamadı. [Ortam probu](../../sonuclar/egitim/ortam.json)
 
 ### Ölçülen sonuçlar
-Native MuJoCo ve CPU JAX/Optax ile dört PPO koşusunda 557.056 kontrol geçişi işlendi. 21 ağırlık/optimizer dosya çifti kaydedildi. Duman denemesinde 1.024 adımlık checkpoint’ten 1.536 adıma devam edildi. Hazır ONNX ağırlıkları sabit tutuldu, PPO bacak eylemlerine eklenen ayrı bir politika öğrendi. Hazır ONNX’in birebir eğitim checkpoint’i doğrulanamadı. [Model envanteri](../../MODEL_INVENTORY.md) · [Eğitim raporu](../Egitim_Dogrulama_Raporu.md)
+Native MuJoCo ve CPU JAX/Optax ile dört PPO koşusunda 557.056 kontrol geçişi işlendi. 21 ağırlık/optimizer dosya çifti kaydedildi. Duman denemesinde 1.024 adımlık checkpoint’ten 1.536 adıma devam edildi. Hazır ONNX ağırlıkları sabit tutuldu, PPO bacak eylemlerine eklenen ayrı bir politika öğrendi. Hazır ONNX’in birebir eğitim checkpoint’i doğrulanamadı. [Model envanteri](../proje-yonetimi/MODEL_INVENTORY.md) · [Eğitim raporu](../Egitim_Dogrulama_Raporu.md)
 
 ### Grafikler ve görsel kanıtlar
 ![Şekil 7. CPU PPO koşularında eğitim ödülünün kayıtlı hareketli medyanı](../../sonuclar/egitim/ilerleme.png)
 
 ### Teknik değerlendirme
-Checkpoint kaydetme ve yeniden yükleme çalıştı. Eğitim ödülü, kör 4 N veya koşma kabulünün yerine geçmez. Kaynak ve kanıtlar [GitHub kaydı](https://github.com/furkaanakbar/microduck/tree/gelistirme/model-egitimi-raporu), [kurulum](../../SETUP.md) ve [devir belgesi](../../HANDOFF.md) üzerinden paylaşılır.
+Checkpoint kaydetme ve yeniden yükleme çalıştı. Eğitim ödülü, kör 4 N veya koşma kabulünün yerine geçmez. Kaynak ve kanıtlar [GitHub kaydı](https://github.com/furkaanakbar/microduck/tree/gelistirme/model-egitimi-raporu), [kurulum](../../SETUP.md) ve [devir belgesi](../proje-yonetimi/HANDOFF.md) üzerinden paylaşılır.
 
 ### Mevcut sınırlamalar
 GPU/Metal üzerinde tam eğitim ölçülmedi. Donanım gerçek robot deneyleri bu rapora dahil değildir. Teyit edilemeyen dış lisanslar açık kalıyor.

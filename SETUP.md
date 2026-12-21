@@ -1,10 +1,10 @@
 # Microduck kurulum ve doğrulama
 
-Önce [MODEL_INVENTORY.md](MODEL_INVENTORY.md) içindeki kaynak sürümlerini ve yetkileri kontrol et. Doğrulanan ortam macOS Apple Silicon, Python 3.12.7, MuJoCo 3.17.0. Ana proje özel olduğu için bağımsız geliştiricinin uygun GitHub erişimi gerekir. Hesap anahtarları proje dosyasına yazılmaz.
+Önce [MODEL_INVENTORY.md](belgeler/proje-yonetimi/MODEL_INVENTORY.md) içindeki kaynak sürümlerini ve yetkileri kontrol et. Doğrulanan ortam macOS Apple Silicon, Python 3.12.7, MuJoCo 3.17.0. Ana proje özel olduğu için bağımsız geliştiricinin uygun GitHub erişimi gerekir. Hesap anahtarları proje dosyasına yazılmaz.
 
 ## Depolar ve Python
 
-Her geliştirici kendi bilgisayarında ve kendi GitHub hesabıyla ayrı bir klon kullanır. Ortak dalı okuyarak başlama ve kişisel görev dalı açma adımları [devir belgesinde](HANDOFF.md#başlangıç-ve-dal-açma). Repo veya bağımlılıklar mevcutsa ilgili klon adımı atlanır. Yeni çalışma makinesinde:
+Her geliştirici kendi bilgisayarında ve kendi GitHub hesabıyla ayrı bir klon kullanır. Ortak dalı okuyarak başlama ve kişisel görev dalı açma adımları [devir belgesinde](belgeler/proje-yonetimi/HANDOFF.md#başlangıç-ve-dal-açma). Repo veya bağımlılıklar mevcutsa ilgili klon adımı atlanır. Yeni çalışma makinesinde:
 
 ```bash
 git clone https://github.com/furkaanakbar/microduck.git Microduck-Gelistirme
@@ -30,7 +30,7 @@ shasum -a 256 "$HOME/Open_Duck_Mini/BEST_WALK_ONNX_2.onnx" \
   "$HOME/Open_Duck_Playground/playground/open_duck_mini_v2/data/polynomial_coefficients.pkl"
 ```
 
-Sonuçları [model envanteri](MODEL_INVENTORY.md) ile eşleştir. Animasyon ve AVI deneyleri Pillow kullanır. Doğrulanan sürüm 13.0.0 ve mevcut matplotlib kurulumu bu ortamda Pillow’u bağımlılık olarak getiriyor. Aynı sürümle görsel çıktıyı yeniden üretmek gerekiyorsa `"$HOME/duck-env/bin/python" -m pip install 'Pillow==13.0.0'` kullanılabilir.
+Sonuçları [model envanteri](belgeler/proje-yonetimi/MODEL_INVENTORY.md) ile eşleştir. Animasyon ve AVI deneyleri Pillow kullanır. Doğrulanan sürüm 13.0.0 ve mevcut matplotlib kurulumu bu ortamda Pillow’u bağımlılık olarak getiriyor. Aynı sürümle görsel çıktıyı yeniden üretmek gerekiyorsa `"$HOME/duck-env/bin/python" -m pip install 'Pillow==13.0.0'` kullanılabilir.
 
 ## Hızlı doğrulama ve canlı prova
 
@@ -43,7 +43,7 @@ export MPLCONFIGDIR="${TMPDIR:-/tmp}/microduck-matplotlib"
 ./Microduck_Sunum.command --headless
 ```
 
-Regresyon sonucu **6 test**. Tam penceresiz gösterimde beklenen **15 bölüm**. Bölümün çalışması, deneysel koşmanın kabul aldığı anlamına gelmez. Canlı provayı giriş yapılmış Mac masaüstü oturumunda [Canli_Sunum_Teshisi.md](belgeler/Canli_Sunum_Teshisi.md) ile gerçekleştir. Yalnız sayısal çalıştırmaya ihtiyaç varsa penceresiz yolu kullan. Yazma yapan deneyler [yalıtılmış çalışma dizininde](HANDOFF.md#deney-çıktıları-ve-inceleme) çalıştırılır. [Tam deney komutları](belgeler/Calistirma.md#deneylerin-tekrarı).
+Regresyon sonucu **6 test**. Tam penceresiz gösterimde beklenen **15 bölüm**. Bölümün çalışması, deneysel koşmanın kabul aldığı anlamına gelmez. Canlı provayı giriş yapılmış Mac masaüstü oturumunda [Canli_Sunum_Teshisi.md](belgeler/Canli_Sunum_Teshisi.md) ile gerçekleştir. Yalnız sayısal çalıştırmaya ihtiyaç varsa penceresiz yolu kullan. Yazma yapan deneyler [yalıtılmış çalışma dizininde](belgeler/proje-yonetimi/HANDOFF.md#deney-çıktıları-ve-inceleme) çalıştırılır. [Tam deney komutları](belgeler/Calistirma.md#deneylerin-tekrarı).
 
 ## Üçüncü deney paketini yeniden çalıştırma
 

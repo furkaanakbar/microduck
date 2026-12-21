@@ -4,11 +4,11 @@ Bu belge üçüncü geliştirme denetimini izleyen 21 Aralık canlı prova günc
 
 | Denetim | ✅ | 🟡 | ❌ | Tamamlama | Esas kanıt |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Başlangıç | 28 | 14 | 2 | %63,6 | [Başlangıç denetimi](belgeler/Baslangic_Denetimi.md) |
-| İlk geliştirme | 35 | 7 | 2 | %79,5 | [Kabul denetimi](belgeler/Kabul_Denetimi.md), dal ucu `ef4a258` |
-| İkinci geliştirme | 35 | 7 | 2 | %79,5 | [İkinci kabul](belgeler/Ikinci_Kabul_Denetimi.md), `38107d5` |
-| Üçüncü geliştirme | 35 | 7 | 2 | %79,5 | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md), `gelistirme/ucuncu-kabul` |
-| Mac canlı prova | 37 | 5 | 2 | **%84,1** | [44 satırın karşılaştırması](belgeler/hoca-sunumu/Kabul_Guncellemesi.md) |
+| Başlangıç | 28 | 14 | 2 | %63,6 | [Başlangıç denetimi](../Baslangic_Denetimi.md) |
+| İlk geliştirme | 35 | 7 | 2 | %79,5 | [Kabul denetimi](../Kabul_Denetimi.md), dal ucu `ef4a258` |
+| İkinci geliştirme | 35 | 7 | 2 | %79,5 | [İkinci kabul](../Ikinci_Kabul_Denetimi.md), `38107d5` |
+| Üçüncü geliştirme | 35 | 7 | 2 | %79,5 | [Üçüncü kabul](../Ucuncu_Kabul_Denetimi.md), `gelistirme/ucuncu-kabul` |
+| Mac canlı prova | 37 | 5 | 2 | **%84,1** | [44 satırın karşılaştırması](../hoca-sunumu/Kabul_Guncellemesi.md) |
 
 | Alan | Başlangıç | İlk geliştirme | İkinci geliştirme | Üçüncü geliştirme | Mac canlı prova |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -44,12 +44,12 @@ Aktif çalışma ve görev devirleri [ortak ekip panosunda](TEAM_BOARD.md) izlen
 
 ## Politika eğitimi ve pasif pencere güncellemesi
 
-CPU PPO eğitimleri ve kör doğrulama [eğitim raporunda](belgeler/Egitim_Dogrulama_Raporu.md). Pilot politikalar varsayılan kontrolcüye alınmadı. Furkan'ın Mac Terminal'deki kırmızı küre testi pasif viewer yolunu doğruladı. Microduck’un 15 bölümü ve kuvvet oku [canlı provada](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md) doğrulandı. Yürürken 4 N ve koşma pilotları kabulü geçmedi.
+CPU PPO eğitimleri ve kör doğrulama [eğitim raporunda](../Egitim_Dogrulama_Raporu.md). Pilot politikalar varsayılan kontrolcüye alınmadı. Furkan'ın Mac Terminal'deki kırmızı küre testi pasif viewer yolunu doğruladı. Microduck’un 15 bölümü ve kuvvet oku [canlı provada](../hoca-sunumu/Canli_Prova_Kaniti.md) doğrulandı. Yürürken 4 N ve koşma pilotları kabulü geçmedi.
 
 ## Ek yetenek testleri
 
-Düşüşten kalkma 0/23. Güzergâh deneyinde sentetik görüntü kontrolü kısa 8 m/s rüzgâr ve 2 N itme sonrasında 3/3’er döndü. 4 N güzergâh koşularında üç yöntemin tamamı düştü (9/9). Ek testler 44 ölçüte dahil değildir. [Teknik rapor ve kanıtlar](belgeler/hoca-sunumu/Microduck_Teknik_Rapor.md)
+Düşüşten kalkma 0/23. Güzergâh deneyinde sentetik görüntü kontrolü kısa 8 m/s rüzgâr ve 2 N itme sonrasında 3/3’er döndü. 4 N güzergâh koşularında üç yöntemin tamamı düştü (9/9). Ek testler 44 ölçüte dahil değildir. [Teknik rapor ve kanıtlar](../hoca-sunumu/Microduck_Teknik_Rapor.md)
 
 ## Kalkma ve rota araştırma dalı
 
-`gelistirme/kalkma-ve-rota` kod ve ölçüm commit’i `d261fe1`. 14 isimli diyagram XML ve çalışma zamanıyla doğrulandı. İki aktif kalkma adayı ve ayrı kabuk temas sahnesi sınandı. Son 32 koşuda kalkma yok, en iyi eğim 42,22°. Görüntü+arama görüş dışında 9/9 yeniden buldu, 5/9 çizgiye döndü. 3 N yanalda çizgi kontrolcüleri 27/27, 4 N’da dört yöntem 36/36 düştü. Önceki 37/44 (%84,1) kabul kararı geçerli. Araştırma canlı katman testi geçti, ayrı Mac ekran provası açık. [Sonuç raporu](belgeler/Kalkma_Rota_Gelistirme.md)
+`gelistirme/kalkma-ve-rota` kod ve ölçüm commit’i `d261fe1`. 14 isimli diyagram XML ve çalışma zamanıyla doğrulandı. İki aktif kalkma adayı ve ayrı kabuk temas sahnesi sınandı. Son 32 koşuda kalkma yok, en iyi eğim 42,22°. Görüntü+arama görüş dışında 9/9 yeniden buldu, 5/9 çizgiye döndü. 3 N yanalda çizgi kontrolcüleri 27/27, 4 N’da dört yöntem 36/36 düştü. Önceki 37/44 (%84,1) kabul kararı geçerli. Araştırma canlı katman testi geçti, ayrı Mac ekran provası açık. [Sonuç raporu](../Kalkma_Rota_Gelistirme.md)

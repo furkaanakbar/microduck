@@ -1,13 +1,13 @@
 # Microduck devralma
 
-Başlangıç paketi [ortak görev panosu](TEAM_BOARD.md), [bağlam](PROJECT_CONTEXT.md), [güncel durum](CURRENT_STATUS.md), [kurulum](SETUP.md) ve [görev kartları](TASKS.md). 44 kabul satırının son kararı [Mac canlı prova güncellemesinde](belgeler/hoca-sunumu/Kabul_Guncellemesi.md). Politika ve veri özetleri [model envanterinde](MODEL_INVENTORY.md).
+Başlangıç paketi [ortak görev panosu](TEAM_BOARD.md), [bağlam](PROJECT_CONTEXT.md), [güncel durum](CURRENT_STATUS.md), [kurulum](../../SETUP.md) ve [görev kartları](TASKS.md). 44 kabul satırının son kararı [Mac canlı prova güncellemesinde](../hoca-sunumu/Kabul_Guncellemesi.md). Politika ve veri özetleri [model envanterinde](MODEL_INVENTORY.md).
 
 ## 21 Aralık hoca sunumu paketi
 
 `rapor/hoca-sunumu-2026-12-21` dalı model eğitimi raporunun `1d1570d` commit’inden ayrıldı. Deney öncesi protokol `fda47ed` commit’inde kayıtlı. Bu dal teknik raporu, yeni test düzeneğini ve ölçümleri içerir. Mevcut yürüme, dans, toparlanma ve sunum algoritmaları önceki çalışma tabanından gelir. Moonwalk için ayrı ekip kaydı [panoda](TEAM_BOARD.md).
 
-- [Teknik rapor](belgeler/hoca-sunumu/Microduck_Teknik_Rapor.md) · [Kısa konuşma](belgeler/hoca-sunumu/Microduck_Sunum_Konusmasi.md) · [Canlı prova ve görsel kullanıcı kararı](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md).
-- [Ek deney protokolü](belgeler/hoca-sunumu/Ek_Test_Protokolu.md) · [Ham veri ve grafikler](sonuclar/hoca-ek/). Düşüşten kalkma 0/23. Kesintili dış etkilerde güzergâh sonucu kontrol moduna bağlı.
+- [Teknik rapor](../hoca-sunumu/Microduck_Teknik_Rapor.md) · [Kısa konuşma](../hoca-sunumu/Microduck_Sunum_Konusmasi.md) · [Canlı prova ve görsel kullanıcı kararı](../hoca-sunumu/Canli_Prova_Kaniti.md).
+- [Ek deney protokolü](../hoca-sunumu/Ek_Test_Protokolu.md) · [Ham veri ve grafikler](../../sonuclar/hoca-ek). Düşüşten kalkma 0/23. Kesintili dış etkilerde güzergâh sonucu kontrol moduna bağlı.
 - Canlı prova ve kuvvet oku maddeleri tamamlandı. Stillerin görsel kabulü açık. Kabul 37/44. Ek yetenek testleri kabul paydasını değiştirmedi.
 
 ```bash
@@ -16,7 +16,7 @@ PYTHONPATH=. ~/duck-env/bin/python deneyler/hoca_ek_test.py --output /tmp/microd
 
 ## Kalkma ve rota dalını devralma
 
-Dal `gelistirme/kalkma-ve-rota`, rapor tabanı `b7b254f`, kod ve ölçüm `d261fe1`. Dalı ayrı worktree’de aç. [Araştırma raporu](belgeler/Kalkma_Rota_Gelistirme.md) koşulları ve limitleri, [Dogrulama.txt](sonuclar/kalkma-rota/Dogrulama.txt) gerçekleşen sonuçları, [model notları](sonuclar/kalkma-rota/kalkma_model.json) mekanik sınırları içerir.
+Dal `gelistirme/kalkma-ve-rota`, rapor tabanı `b7b254f`, kod ve ölçüm `d261fe1`. Dalı ayrı worktree’de aç. [Araştırma raporu](../Kalkma_Rota_Gelistirme.md) koşulları ve limitleri, [Dogrulama.txt](../../sonuclar/kalkma-rota/Dogrulama.txt) gerçekleşen sonuçları, [model notları](../../sonuclar/kalkma-rota/kalkma_model.json) mekanik sınırları içerir.
 
 ```bash
 git fetch origin gelistirme/kalkma-ve-rota
@@ -37,7 +37,7 @@ arge_out="$(mktemp -d)"
 ~/duck-env/bin/python deneyler/kalkma_rota_grafikleri.py --output "$arge_out"
 ```
 
-Kalkma aramasını tekrarlamak için ilk Python komutunda `--targets` yerine `--search --candidates 56 --iterations 9` kullan. Hazır ONNX ve Playground yolları [SETUP.md](SETUP.md) içindeki gibi. Yeni görev simülasyonunda kuvvet protokolünü, yön sınıflandırmasını ve kalmış sonuçları karşılaştır. Sonraki çalışma, destek ayağı ve kararlı doğrulma. Görsel doğrulamayı mevcut 15 bölümlük kabul kaydından ayrı tut. Moonwalk için aktif ekip kaydı [TEAM_BOARD.md](TEAM_BOARD.md) içinde.
+Kalkma aramasını tekrarlamak için ilk Python komutunda `--targets` yerine `--search --candidates 56 --iterations 9` kullan. Hazır ONNX ve Playground yolları [SETUP.md](../../SETUP.md) içindeki gibi. Yeni görev simülasyonunda kuvvet protokolünü, yön sınıflandırmasını ve kalmış sonuçları karşılaştır. Sonraki çalışma, destek ayağı ve kararlı doğrulma. Görsel doğrulamayı mevcut 15 bölümlük kabul kaydından ayrı tut. Moonwalk için aktif ekip kaydı [TEAM_BOARD.md](TEAM_BOARD.md) içinde.
 
 ## Yerel proje ve GitHub
 
@@ -90,7 +90,7 @@ Bağımsız testçi, incelemeye verilen dalın tam commit'inden ayrı bir worktr
 git worktree add --detach "$worktrees/test-kart" aday_commit_kimligi
 ```
 
-Venv ve sabit dış modeller aynı bilgisayarda okunabilir biçimde paylaşılabilir. Bağımlılık denemesinde göreve özel venv kullanılabilir. Kabul dayanağı `38107d5`; güncel kurulumu [SETUP.md](SETUP.md) açıklar. İki geliştiricinin özel depoya kendi hesabıyla erişmesi gerekir.
+Venv ve sabit dış modeller aynı bilgisayarda okunabilir biçimde paylaşılabilir. Bağımlılık denemesinde göreve özel venv kullanılabilir. Kabul dayanağı `38107d5`; güncel kurulumu [SETUP.md](../../SETUP.md) açıklar. İki geliştiricinin özel depoya kendi hesabıyla erişmesi gerekir.
 
 ### GitHub'dan alma ve gönderme
 
@@ -131,7 +131,7 @@ git status --short --branch
 ```
 
 - Çakışmada `git status` ile dosyaları bul, her iki değişikliğin amacını birleştir ve çözümü birlikte incele. Çözüm netleşmediyse o birleştirmeyi temiz başlangıçlı entegrasyon ağacında `git merge --abort` ile durdur. Paylaşılan dalları sıfırlama veya force push yapma.
-- Birleşen değişiklikleri temiz aday commit'inde dene. [SETUP.md](SETUP.md) regresyonlarını ve kartın kabul testlerini çalıştır. Her iki işin değişikliği ve kabul kanıtı görünüyorsa önceden kararlaştırılan geliştirme dalına PR aç. Test veya denetim işinde uygulama dalının çalışma ağacına yazma.
+- Birleşen değişiklikleri temiz aday commit'inde dene. [SETUP.md](../../SETUP.md) regresyonlarını ve kartın kabul testlerini çalıştır. Her iki işin değişikliği ve kabul kanıtı görünüyorsa önceden kararlaştırılan geliştirme dalına PR aç. Test veya denetim işinde uygulama dalının çalışma ağacına yazma.
 
 ### Deney çıktıları ve inceleme
 

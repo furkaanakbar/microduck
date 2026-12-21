@@ -25,7 +25,7 @@ Resmî kaynaklar:
 
 ## Tekrar çalıştırma
 
-Eğitim ve değerlendirme, ayrı çalışma ağacından yapılır. Model/PRM yolları [SETUP.md](../SETUP.md) ve [envanterde](../MODEL_INVENTORY.md). Checkpoint kayıtlarına yazılmasını istemiyorsan farklı bir çıktı dizini seç.
+Eğitim ve değerlendirme, ayrı çalışma ağacından yapılır. Model/PRM yolları [SETUP.md](../SETUP.md) ve [envanterde](proje-yonetimi/MODEL_INVENTORY.md). Checkpoint kayıtlarına yazılmasını istemiyorsan farklı bir çıktı dizini seç.
 
 ```bash
 export JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -46,6 +46,6 @@ Tam eğitimler aynı betikte yürüyüş için `walk4 --steps 196608 --envs 4 --
 "$python" egitim/ppo_dogrula.py run sonuclar/egitim/run --out /tmp/microduck-run-kabul
 ```
 
-Seçim, bağımsız kabul setini kullanmadan ayrı tohum ve bekleme sürelerinde yapılır. Koşu ile 4 N sayılarının yorumunda etki süresi ve kabul ölçütleri [önceki deney kaydındaki](../EXPERIMENTS.md) gibidir. Aktif IMU entegrasyonu, algılayıcının bağımsız testte erken hassasiyeti korumasından ve yanlış alarmlardaki değişimin doğrulanmasından sonra ele alınır.
+Seçim, bağımsız kabul setini kullanmadan ayrı tohum ve bekleme sürelerinde yapılır. Koşu ile 4 N sayılarının yorumunda etki süresi ve kabul ölçütleri [önceki deney kaydındaki](proje-yonetimi/EXPERIMENTS.md) gibidir. Aktif IMU entegrasyonu, algılayıcının bağımsız testte erken hassasiyeti korumasından ve yanlış alarmlardaki değişimin doğrulanmasından sonra ele alınır.
 
 İlk yürüyüş ve karma adaylarında itmesiz doğrulama geriledikten sonra yeni bir `walk4 --gated --steps 32768 --save-every 16384 --seed 41071` eğitimi açıldı. Aktörün katkısı sakin yürüyüşte gövde eğimi ve hızdan sınırlandı. Bu koşu ayrı `walk4-gated` çıktı dizininde yer alır. Değerlendirme için `ppo_dogrula.py walk4 sonuclar/egitim/walk4-gated --selection-seed 412109 --blind-seeds 412141 412149 --out /tmp/microduck-gated-kabul` kullanılır.
