@@ -1,6 +1,18 @@
 # Microduck devralma
 
-Başlangıç paketi [ortak görev panosu](TEAM_BOARD.md), [bağlam](PROJECT_CONTEXT.md), [güncel durum](CURRENT_STATUS.md), [kurulum](SETUP.md) ve [görev kartları](TASKS.md). 44 kabul satırının son kararı [ikinci kabul raporunda](belgeler/Ikinci_Kabul_Denetimi.md). Politika ve veri özetleri [model envanterinde](MODEL_INVENTORY.md).
+Başlangıç paketi [ortak görev panosu](TEAM_BOARD.md), [bağlam](PROJECT_CONTEXT.md), [güncel durum](CURRENT_STATUS.md), [kurulum](SETUP.md) ve [görev kartları](TASKS.md). 44 kabul satırının son kararı [Mac canlı prova güncellemesinde](belgeler/hoca-sunumu/Kabul_Guncellemesi.md). Politika ve veri özetleri [model envanterinde](MODEL_INVENTORY.md).
+
+## 21 Aralık hoca sunumu paketi
+
+`rapor/hoca-sunumu-2026-12-21` dalı model eğitimi raporunun `1d1570d` commit’inden ayrıldı. Deney öncesi protokol `fda47ed` commit’inde kayıtlı. Bu dal teknik raporu, yeni test düzeneğini ve ölçümleri içerir. Mevcut yürüme, dans, toparlanma ve sunum algoritmaları önceki çalışma tabanından gelir. Moonwalk için ayrı ekip kaydı [panoda](TEAM_BOARD.md).
+
+- [Teknik rapor](belgeler/hoca-sunumu/Microduck_Teknik_Rapor.md) · [Kısa konuşma](belgeler/hoca-sunumu/Microduck_Sunum_Konusmasi.md) · [Canlı prova ve görsel kullanıcı kararı](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md).
+- [Ek deney protokolü](belgeler/hoca-sunumu/Ek_Test_Protokolu.md) · [Ham veri ve grafikler](sonuclar/hoca-ek/). Düşüşten kalkma 0/23. Kesintili dış etkilerde güzergâh sonucu kontrol moduna bağlı.
+- Canlı prova ve kuvvet oku maddeleri tamamlandı. Stillerin görsel kabulü açık. Kabul 37/44. Ek yetenek testleri kabul paydasını değiştirmedi.
+
+```bash
+PYTHONPATH=. ~/duck-env/bin/python deneyler/hoca_ek_test.py --output /tmp/microduck-hoca-ek-tekrar
+```
 
 ## Yerel proje ve GitHub
 

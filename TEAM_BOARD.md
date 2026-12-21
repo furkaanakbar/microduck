@@ -7,11 +7,12 @@ Bu pano güncel çalışma kaydıdır. [TASKS.md](TASKS.md) teknik kartların ka
 | MD-MOON | Moonwalk dans hareketi | Devam ediyor | Sıla | Mevcut dal panoya eklenmeyi bekliyor | Moonwalk. Kesin dosya listesi dal belirlenince eklenir. | Sıla'nın kullandığı dalı ve değişen dosyaları kayda geçir. Moonwalk'a dokunan diğer işleri onunla eşleştir. |
 | MD-BAL | 4 N toparlanma | PPO eğitildi ve doğrulandı; kabul açık | — | gelistirme/egitim-politikasi | CPU PPO yürüyüş ve dört yön toparlanma | [Kör doğrulama](belgeler/Egitim_Dogrulama_Raporu.md) |
 | MD-RUN | Gerçek koşma | PPO eğitildi; uçuş kabulü açık | — | gelistirme/egitim-politikasi | CPU PPO koşma ve uçuş ölçümleri | [Kör doğrulama](belgeler/Egitim_Dogrulama_Raporu.md) |
-| MD-STYLE | Yürüyüş stilleri | Fizik doğrulandı; görsel onay bekliyor | — | `gelistirme/stil-yeni` | Korumalı subay ve temkinli mizahi aday | [Karşılaştırmalar](belgeler/Ucuncu_Kabul_Denetimi.md#stiller) |
-| MD-LIVE | Canlı simülasyon | Pasif küre canlı; Microduck canlı kabulü açık | — | gelistirme/mac-terminal-tanisi | Pasif prova ve gerçek ekranda kuvvet oku | [Etkileşimli Mac provası](belgeler/Canli_Sunum_Teshisi.md#kullanıcı-testi-ve-microduck-pasif-prova-yolu) |
+| MD-STYLE | Yürüyüş stilleri | Fizik doğrulandı. Görsel kabul açık | — | `gelistirme/stil-yeni` | Korumalı subay ve temkinli mizahi aday | [Canlı geri bildirim](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md). Kullanıcı normal yürüyüşten belirgin fark görmedi. |
+| MD-LIVE | Canlı simülasyon | Tamamlandı | — | `rapor/hoca-sunumu-2026-12-21` | Pasif 15 bölüm ve kuvvet oku | [Terminal ve kullanıcı gözlemi](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md) |
 | MD-IMU | IMU algılama | Kalibrasyon ve gölge test doğrulandı; aktif entegrasyon açık | — | gelistirme/imu-guvenlik | Zor negatif kalibrasyon ve çevrim içi gölge testi | [Bağımsız IMU testi](belgeler/Egitim_Dogrulama_Raporu.md#imu-emniyet-eşiği) |
 | MD-QA | Regresyon doğrulaması | Tamamlandı | — | `gelistirme/ucuncu-kabul` | Regresyon ve 15 bölümün yeniden çalıştırılması | [Kurulum ve tekrar](SETUP.md#üçüncü-deney-paketini-yeniden-çalıştırma) |
-| MD-AUD | 44 ölçüt denetimi | Tamamlandı | — | `gelistirme/ucuncu-kabul` | 35/44 üçüncü denetim kaydı | [Üçüncü kabul](belgeler/Ucuncu_Kabul_Denetimi.md) |
+| MD-AUD | 44 ölçüt denetimi | %84,1 güncellendi | — | `rapor/hoca-sunumu-2026-12-21` | 37/44, canlı prova ile iki ölçüt tamamlandı | [Kabul tablosu](belgeler/hoca-sunumu/Kabul_Guncellemesi.md) |
+| MD-EXTRA | Düşüşten kalkma ve güzergâha dönüş testi | Deney ve rapor tamamlandı | — | `rapor/hoca-sunumu-2026-12-21` | Ölçüm betiği, 24 kalkma ve 45 güzergâh koşusu | [Protokol](belgeler/hoca-sunumu/Ek_Test_Protokolu.md) · [Sonuçlar](sonuclar/hoca-ek/) |
 | MD-LIC | Dış varlık lisansları | Kaynaklar tarandı; genel lisans açık | — | `gelistirme/ucuncu-kabul` | Resmî HEAD ve lisans dosyaları | [Lisans kanıtı](belgeler/06_Lisans.md#üçüncü-denetim) |
 
 ## İş yaşam döngüsü

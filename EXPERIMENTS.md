@@ -25,7 +25,7 @@
 | Subay ve mizahi adaylar | Her ikisi 4/4 ayakta. Subay ileri erişimi 18,7/16,7 mm’den 22,3/19,6 mm’ye çıktı. Taban yüksekliği düştü. Mizahi baş/gövde ritmi değişti. Görsel kabul açık. | [Stil ölçümü](sonuclar/ikinci/stil_test.csv), [motorlar](sonuclar/ikinci/stil_motor.png), [subay](sonuclar/ikinci/subay_karsilastirma.gif), [mizahi](sonuclar/ikinci/sener-sen_karsilastirma.gif). |
 | IMU faz artığı ve zaman penceresi | 4 N erken tespit 85/288 → 209/288, kaçan 203 → 79. Yanlış alarm 3/72 → 2/72. Erken tespit medyanı 200 → 120 ms. | [Eski model deneyi](sonuclar/ikinci/imu_test.csv), [yeni test](sonuclar/ikinci/imu_zaman_test.csv), [zaman eşlemesi](sonuclar/ikinci/imu_zaman_modeli.png). |
 | Çizgi izleme | Sentetik görüntü 27/27, konum 27/27, grupların RMS ortalamaları 2,47–3,63 cm. | [Parkur](deneyler/parkur.py), [ölçüm](sonuclar/parkur_ozet.csv). |
-| Sunum | Penceresiz 15 bölüm tamamlandı. Kuvvet oku dört yönde geometri testi geçti. Canlı CoreGraphics bağlantısı açık. | [Sunum](sunum.py), [otomatik regresyon](deneyler/dogrula.py), [canlı prova](belgeler/Canli_Sunum_Teshisi.md). |
+| Sunum | Penceresiz 15 bölüm ve dört yön ok geometrisi doğrulandı. Son Mac canlı provası ve kuvvet oku aşağıda ayrı kaydedildi. | [Sunum](sunum.py), [otomatik regresyon](deneyler/dogrula.py), [canlı prova](belgeler/Canli_Sunum_Teshisi.md). |
 
 ## Tohumlar ve karşılaştırma
 
@@ -45,3 +45,16 @@ Yeni bir deneyde tarih, dal ve commit, çalışma ağacı farkı, model özeti, 
 ## Üçüncü geliştirme paketi
 
 [Üçüncü kabul raporu](belgeler/Ucuncu_Kabul_Denetimi.md) iki 4 N momentum araması ve gerileme testlerini, iki koşma adayını, üç stil aramasını, iki ayrık IMU karşılaştırmasını ve canlı görüntüleme tanısını bir araya getirir. Tohumlar eğitim/arama, seçim ve bağımsız test olarak yeni checkpoint dosyalarında yazılı. Sonuç olarak seçilen adaylar ve tüm bağımsız başarısız koşular `sonuclar/ucuncu/` altında tutulur.
+
+
+## 21 Aralık hoca sunumu ve ek deneyler
+
+Temel kod `1d1570d`, koşudan önce ölçüt kaydı `fda47ed`. Aynı ortamda altı regresyon tekrar geçti. [Sabit protokol](belgeler/hoca-sunumu/Ek_Test_Protokolu.md) ve [çalıştırıcı](deneyler/hoca_ek_test.py).
+
+| Deney | Sonuç | Kanıt |
+| --- | --- | --- |
+| Düşüş sonrası kalkma | İki kontrolcü × dört yön × üç başlangıç. 23 düşüş, 0 kalkma ve 0 yeniden yürüyüş. Düşüşten sonra fizik 8 s devam etti. | [Özet](sonuclar/hoca-ek/kalkma_ozet.csv) · [İz](sonuclar/hoca-ek/kalkma_iz.csv) · [Grafik](sonuclar/hoca-ek/kalkma.png) |
+| Güzergâha dönüş | 45 koşu. Sentetik görüntü modu kısa 8 m/s rüzgâr ve 2 N itmede 3/3’er geri döndü. 4 N’da bütün modlarda düşüş (9/9). | [Özet](sonuclar/hoca-ek/guzergah_ozet.csv) · [İz](sonuclar/hoca-ek/guzergah_iz.csv) · [Grafik](sonuclar/hoca-ek/guzergah.png) |
+| Mac canlı prova | 15 bölüm ve kuvvet oku kullanıcı tarafından doğrulandı. Yürüyüşte 4 N ve koşma düştü. İki stil ayakta kaldı, kullanıcı normal yürüyüşten belirgin fark görmedi. | [Terminal özeti ve görsel gözlem](belgeler/hoca-sunumu/Canli_Prova_Kaniti.md) |
+| Robot Shuffle | Penceresiz fizikte tamamlandı. En düşük gövde yüksekliği 15,42 cm, tepe eğim 8,22°. | [Ölçüm](sonuclar/hoca-ek/shuffle_olcum.json) |
+| Kabul | Sadece #32 ve #44 kısmi durumdan tamama geçti. 37/44 (%84,1), 5 kısmi, 2 eksik. Ek yetenek koşuları kabul dışıdır. | [44 satır](belgeler/hoca-sunumu/Kabul_Guncellemesi.md) |

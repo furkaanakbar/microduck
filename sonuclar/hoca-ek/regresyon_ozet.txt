@@ -1,0 +1,13 @@
+21 Aralık 2026 · deneyler/dogrula.py · 1d1570d tabanlı rapor dalı
+DANS KANITI sütunları: işlev, kontrol adımı, en düşük z (m), tepe eğim (°), tepe mutlak bacak ofseti (rad)
+
+test_aynalama_iki_kez_ayni
+test_dans_tam_fizik
+test_geometrik_kontrol_kamera_girdisine_gerek_duymaz
+test_imu_kalibrasyonu_ve_ham_veri
+test_kuvvet_oku_ve_sinirlar
+test_toparlanma_sureklilik_kosulu
+DANS KANITI moonwalk 1071 0.14639848526560223 16.96613986351891 0.14
+Ran 6 tests in 2.097s
+OK
+DANS KANITI thriller_dansi 679 0.15217546327511292 7.33946455994097 0.06075000000000008
