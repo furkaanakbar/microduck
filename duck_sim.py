@@ -250,8 +250,8 @@ class DuckSim:
                 self._itme_kalan = 0.0
                 d.xfrc_applied[self._govde_id, :3] = 0.0
                 self._itme_bitis = d.time
-        elif np.any(d.xfrc_applied[self._govde_id, :3]):
-            d.xfrc_applied[self._govde_id, :3] = 0.0
+        # Itme yokken xfrc_applied'a dokunulmaz: deneyler (kalkma, rota, IMU,
+        # toparlanma) govdeye kendi dis kuvvetlerini dogrudan yaziyor.
 
     # ---- adim -----------------------------------------------------------
     def step(self, vx=0.0, vy=0.0, wz=0.0, neck_pitch=0.0, head_pitch=0.0,
