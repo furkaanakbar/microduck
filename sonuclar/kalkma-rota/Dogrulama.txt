@@ -1,0 +1,11 @@
+21 Aralık 2026 · ARM64 · Python 3.12.7 · MuJoCo 3.17.0
+Başlangıç b7b254f · Playground b9be205
+Ham veri: 325452 rota zaman örneği, 540 rota koşusu, 32 kalkma koşusu.
+Canlı pasif prova: agent oturumunda çıkış kodu 134. Görünür pencere doğrulanmadı.
+MjvScene katman ve ok doğrulaması: geçti. Mevcut sunum penceresiz 15 başlık: geçti.
+Mevcut regresyon: Ran 6 tests · OK
+Yeni deney regresyonu: Ran 5 tests · OK
+rota-basari: {"dustu": 0, "dondu": 1, "donus_s": 5.7, "ilk_bulma_s": null, "takip_basari": 1}
+rota-dusme: {"dustu": 1, "dondu": 0, "donus_s": null, "ilk_bulma_s": null, "takip_basari": 0}
+rota-kayip: {"dustu": 0, "dondu": 1, "donus_s": 5.6, "ilk_bulma_s": 0.4, "takip_basari": 0}
+kalkma: {"dustu": 1, "duruma_dondu": 0, "dengede": 0, "yurudu": 0}
