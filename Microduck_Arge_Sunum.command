@@ -13,6 +13,7 @@ if [[ ! -x "$environment/bin/$runtime" ]]; then
     exit 1
 fi
 cd "$base"
+export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$base${PYTHONPATH:+:$PYTHONPATH}"
 export MPLCONFIGDIR="${MPLCONFIGDIR:-${TMPDIR:-/tmp}/microduck-matplotlib}"
 export MPLBACKEND=Agg

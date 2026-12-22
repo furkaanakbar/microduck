@@ -29,9 +29,12 @@ Tüm sonuçlar simülasyona aittir. Gerçek robot ve fiziksel kamera üzerinde d
 
 ## Kurulum
 
-Doğrulanan ortam: macOS Apple Silicon, Python 3.12, MuJoCo 3.17.0. Komutları depo kökünde çalıştırın. Dış depolar mevcutsa yeniden klonlamak yerine belirtilen sürümleri kontrol edin.
+Doğrulanan ortam: macOS Apple Silicon, Python 3.12, MuJoCo 3.17.0. İlk kurulum için depoyu klonlayın. Dış depolar mevcutsa yeniden klonlamak yerine belirtilen sürümleri kontrol edin.
 
 ```bash
+git clone https://github.com/furkaanakbar/microduck.git
+cd microduck
+
 git clone https://github.com/apirrone/Open_Duck_Playground.git ~/Open_Duck_Playground
 git -C ~/Open_Duck_Playground switch --detach b9be205ac64488c23504ca42e5ec790337adeec3
 git clone --branch v2 https://github.com/apirrone/Open_Duck_Mini.git ~/Open_Duck_Mini
@@ -59,7 +62,12 @@ Hazır modelin `~/Open_Duck_Mini/BEST_WALK_ONNX_2.onnx`, referans katsayıların
 ./Microduck_Arge_Sunum.command kalkma --yon sag
 ```
 
-macOS üzerinde canlı pencere `mjpython` ile çalışır. Pencere açılmayan ortamlarda `--headless` kullanılarak fizik ve sayısal sonuçlar doğrulanabilir.
+macOS üzerinde canlı pencere `mjpython` ile çalışır. Kullanılabilir seçenekler `-h` ile listelenir. Pencere açılmayan ortamlarda aşağıdaki komutlarla fizik ve sayısal sonuçlar doğrulanabilir.
+
+```bash
+./Microduck_Sunum.command --headless normal
+./Microduck_Arge_Sunum.command --headless rota-basari
+```
 
 ## Depo yapısı
 

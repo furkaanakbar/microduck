@@ -4,7 +4,7 @@ base="$(cd -- "$(dirname -- "$0")" && pwd)"
 environment="${MICRODUCK_ENV:-$HOME/duck-env}"
 runtime=mjpython
 for arg in "$@"; do
-    if [[ "$arg" == "--headless" || "$arg" == "--liste" || "$arg" == "--help" ]]; then
+    if [[ "$arg" == "--headless" || "$arg" == "--liste" || "$arg" == "--help" || "$arg" == "-h" ]]; then
         runtime=python
     fi
 done
