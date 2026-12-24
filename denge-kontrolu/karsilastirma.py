@@ -427,7 +427,7 @@ def pencere(ekran):
 def ayarlar(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--yon", choices=list(YON_AD), default="sag")
-    p.add_argument("--kuvvet", type=float, default=5.)
+    p.add_argument("--kuvvet", type=float, default=6.)
     p.add_argument("--nokta", choices=("govde", "eski"), default="govde")
     p.add_argument("--tohum", type=int, default=990101)
     p.add_argument("--kosu", type=int, default=0, help="0-26: başlangıç durumu (yürüyüş fazı)")
