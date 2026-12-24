@@ -1,7 +1,7 @@
 """İki kontrol sistemi için ortak itme deneyi, başlangıç durumları ve başarı ölçütleri.
 
 Yön, kuvvetin gittiği taraftır. Bütün başlangıç durumları orijinal robotla üretilir ve
-iki robota aynen yüklenir; itme anına kadar robotlar 0,5 s birlikte yürür.
+iki robota aynen yüklenir; itmeden önce her robot 2 s kendi denetimiyle yürür.
 """
 import contextlib
 import io
@@ -17,7 +17,7 @@ from microduck_4N_toparlanma import Toparlanma
 DT = .02
 YONLER = {"on": (1., 0.), "arka": (-1., 0.), "sol": (0., 1.), "sag": (0., -1.)}
 VX = .15
-ON_YURUYUS, ITME, TOPARLANMA, DEVAM = .5, 1., 3., 3.
+ON_YURUYUS, ITME, TOPARLANMA, DEVAM = 2., 1., 3., 3.
 # Düşme ve kararlılık eşikleri önceki deneylerle (deneyler/toparlanma.py) aynıdır.
 MIN_YUKSEKLIK, DUSME_EGIM = .10, 60.
 KARARLI_EGIM, KARARLI_YANAL = 10.5, .08

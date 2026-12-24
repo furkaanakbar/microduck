@@ -5,6 +5,9 @@ import numpy as np
 from deney import DT, ON_YURUYUS, kararli
 
 
+ALGI_ESIGI = .7   # N, itmesiz yürüyüşte görülen en büyük kestirimin üstünde
+
+
 def destek_poligonu(sim, eksen):
     """Yerdeki temas noktalarının dışbükey örtüsü (ileri, sol) ve düşey temas kuvvetleri."""
     m, d = sim.mj.model, sim.mj.data
@@ -66,7 +69,7 @@ class Telemetri:
                  sapma_yanal=float(konum[1]), govde_z=o["z"], km_z=float(km[2]),
                  sol_temas=int(temas[0]), sag_temas=int(temas[1]), faz=int(sim.mj.imitation_i),
                  yakalama_payi_m=poligon_payi(yn, pol),
-                 kapi=float(getattr(sim, "kapi", 0.)) if hasattr(sim, "duzeltme") else 0.,
+                 algi=int(np.hypot(kes[0], kes[1]) > ALGI_ESIGI),
                  kestirilen_F_ileri=float(kes[0]), kestirilen_F_sol=float(kes[1]))
         for i, ad in enumerate(self.motorlar):
             r |= {f"{ad}_hedef": float(d.ctrl[i]), f"{ad}_aci": float(d.qpos[self.qa[i]]),
@@ -84,16 +87,14 @@ class Telemetri:
             return "DÜŞTÜ"
         w = np.asarray(k.olcum[-50:])
         sakin = len(w) == 50 and k.t > k.n1 * DT - ON_YURUYUS and kararli(w, k.vx)
-        gelismis = hasattr(k.sim, "duzeltme")
-        if gelismis and k.sim.kapili:
-            if r["kapi"] > 0:
-                acik = [x["kapi"] > 0 for x in self.satirlar]
-                yeni = len(acik) - (max((i for i, a in enumerate(acik) if not a), default=-1) + 1)
-                if yeni <= 8:
-                    return "DIŞ KUVVET ALGILANDI"
-                return "DENGE KONTROLÜ AKTİF" if np.hypot(r["kestirilen_F_ileri"], r["kestirilen_F_sol"]) > 1. else "TOPARLANIYOR"
+        if hasattr(k.sim, "kestirim"):
+            # Gözleyicinin kestirdiği kuvvet eşiği aşınca itme "algılandı" sayılır (0,2 s tutulur).
+            son = [x["algi"] for x in self.satirlar]
+            if any(son[-10:]):
+                ilk = max((i for i in range(len(son)) if not any(son[max(0, i - 9):i + 1])), default=-1) + 1
+                return "DIŞ KUVVET ALGILANDI" if len(son) - ilk <= 12 else "DENGE KONTROLÜ AKTİF"
         elif r["F"] > 0:
-            return "DENGE KONTROLÜ AKTİF" if gelismis else ("DENGE BOZULUYOR" if r["egim"] > 15 else "DIŞ KUVVET ETKİSİNDE")
+            return "DENGE BOZULUYOR" if r["egim"] > 15 else "DIŞ KUVVET ETKİSİNDE"
         if k.i <= k.n0 or k.kuvvet == 0:
             return "NORMAL YÜRÜYÜŞ"
         return "KARARLI YÜRÜYÜŞE DÖNDÜ" if sakin else "TOPARLANIYOR" if r["egim"] <= 15 else "DENGE BOZULUYOR"

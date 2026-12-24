@@ -1,6 +1,6 @@
 // Çok iş parçacıklı MuJoCo adımlayıcı: N robotu aynı anda 50 Hz kontrol adımı ilerletir.
 // Fizik modeli değişmez; yalnızca eğitimde sürtünme ve kp çevresinde küçük rastgeleleştirme
-// yapılabilsin diye her robotun kendi model kopyası vardır.
+// yapılabilsin diye `kopya_bas` ve sonrasındaki robotların kendi model kopyası vardır.
 #include <mujoco/mujoco.h>
 #include <atomic>
 #include <condition_variable>
@@ -59,6 +59,7 @@ struct Havuz {
 };
 
 struct Ortam {
+  mjModel* ana = nullptr;
   std::vector<mjModel*> m;
   std::vector<mjData*> d;
   Havuz havuz;
@@ -85,7 +86,8 @@ static void yaz(Ortam* o, int i, double* qpos, double* qvel, double* sensor, dou
 }
 
 extern "C" {
-Ortam* olustur(const char* mjb, int n, int is_parcacigi, int zemin, int sol, int sag) {
+Ortam* olustur(const char* mjb, int n, int is_parcacigi, int zemin, int sol, int sag,
+               int kopya_bas) {
   mjModel* ana = mj_loadModel(mjb, nullptr);
   if (!ana) return nullptr;
   auto* o = new Ortam(n, is_parcacigi);
@@ -93,14 +95,15 @@ Ortam* olustur(const char* mjb, int n, int is_parcacigi, int zemin, int sol, int
   o->ayak[0] = sol;
   o->ayak[1] = sag;
   for (int i = 0; i < n; i++) {
-    o->m.push_back(mj_copyModel(nullptr, ana));
+    o->m.push_back(i < kopya_bas ? ana : mj_copyModel(nullptr, ana));
     o->d.push_back(mj_makeData(ana));
   }
-  mj_deleteModel(ana);
+  o->ana = ana;
   return o;
 }
 void sil(Ortam* o) {
-  for (int i = 0; i < o->n; i++) { mj_deleteData(o->d[i]); mj_deleteModel(o->m[i]); }
+  for (int i = 0; i < o->n; i++) { mj_deleteData(o->d[i]); if (o->m[i] != o->ana) mj_deleteModel(o->m[i]); }
+  mj_deleteModel(o->ana);
   delete o;
 }
 int durum_boyu(Ortam* o) { return mj_stateSize(o->m[0], mjSTATE_INTEGRATION); }

@@ -68,10 +68,11 @@ class Baz(nn.Module):
 
 
 class Ortam:
-    def __init__(self, n, tohum, kapi=False, rastgele=True):
+    def __init__(self, n, tohum, kapi=False, rastgele=True, dogallik=.1):
         self.f, self.n, self.kapi = Fizik(n), n, kapi
         self.rng = np.random.default_rng(tohum)
         self.baz = Baz()
+        self.dogallik = dogallik   # itme yokken hazır yürüyüşten sapmanın cezası
         m = self.f.m
         self.vars = self.f.sim.mj.default_actuator.copy()
         self.lo, self.hi = m.actuator_ctrlrange.T
@@ -165,7 +166,7 @@ class Ortam:
         self.kapi_acik[idx] = self.kapi_kalan[idx] = 0
         self.tazele[idx] = True
         for ad, v in dict(
-                bas=r.integers(5, 45, k), sure=np.where(r.random(k) < .8, 50, r.integers(10, 70, k)),
+                bas=r.integers(5, 70, k), sure=np.where(r.random(k) < .8, 50, r.integers(10, 70, k)),
                 hucre_y=r.integers(4, size=k), hucre_n=r.integers(2, size=k)).items():
             if not hasattr(self, ad):
                 setattr(self, ad, np.zeros(self.n, int))
@@ -247,10 +248,10 @@ class Ortam:
         ev = ((self.vf - self.komut[:, :2] * [HIZ_ORANI, 1]) ** 2).sum(1)
         odul = (.5 + np.exp(-ev / np.where(aktif, .008, .003)) + np.exp(-(self.egim / 11) ** 2) + .5 * np.exp(-(yh / .35) ** 2)
                 - .3 * np.minimum(np.abs(vr[:, 1]) / .15, 3) * ~aktif
-                - (.02 + .10 * sakin) * (artik ** 2).mean(1) - .10 * ((artik - self.art_onceki) ** 2).mean(1)
+                - (.02 + self.dogallik * sakin) * (artik ** 2).mean(1) - .10 * ((artik - self.art_onceki) ** 2).mean(1)
                 - .02 * (self.f.tork ** 2).mean(1)) * .1 - 2. * dustu
         self.art_onceki = artik
-        bitti = self.t >= self.bas + self.sure + 160
+        bitti = self.t >= self.bas + self.sure + 190
         son = dustu | bitti
         zorlu = son & (self.guc > .85 * self.fmax[self.hucre_y, self.hucre_n]) & (self.sure >= 50)
         iyi = bitti & ~dustu & (np.linalg.norm(self.vf - self.komut[:, :2] * [HIZ_ORANI, 1], axis=1) < .07)
@@ -280,18 +281,21 @@ def main():
     p.add_argument("--dakika", type=float, default=30)
     p.add_argument("--tohum", type=int, default=5101)
     p.add_argument("--kapi", action="store_true", help="düzeltme yalnızca itme algılanınca etkin")
+    p.add_argument("--entropi", type=float, default=.002, help="keşif ödülü; son aşamada 0")
+    p.add_argument("--dogallik", type=float, default=.1, help="itme yokken düzeltme cezası")
+    p.add_argument("--kuvvet-orani", type=float, default=1., help="devam ederken kuvvet sınırlarını ölçekler")
     p.add_argument("--devam", type=Path)
     p.add_argument("--cikti", type=Path, required=True)
     a = p.parse_args()
     torch.manual_seed(a.tohum)
-    o = Ortam(a.n, a.tohum, a.kapi)
+    o = Ortam(a.n, a.tohum, a.kapi, dogallik=a.dogallik)
     ajan = Ajan()
     opt = torch.optim.Adam(ajan.parameters(), 1e-3)
     lr, adim, gecen0 = 1e-3, 0, 0.
     if a.devam:
         k = torch.load(a.devam, weights_only=False)
         ajan.load_state_dict(k["ajan"]); opt.load_state_dict(k["opt"])
-        o.fmax, adim, lr, gecen0 = k["fmax"], k["adim"], k["lr"], k["gecen"]
+        o.fmax, adim, lr, gecen0 = k["fmax"] * a.kuvvet_orani, k["adim"], k["lr"], k["gecen"]
     a.cikti.mkdir(parents=True, exist_ok=True)
     o.sifirla(np.arange(a.n))
     o.yenile(np.arange(a.n))
@@ -340,7 +344,7 @@ def main():
                 for q in opt.param_groups: q["lr"] = lr
                 v = ajan.kritik(torch.cat((X[i], A[i]), 1))[:, 0]
                 loss = (-torch.min(oran * adv[i], oran.clamp(.8, 1.2) * adv[i]).mean() + .5 * ((don[i] - v) ** 2).mean()
-                        - .002 * ajan.logstd.sum() + ((ajan.gozleyici(X[i]) - G[i]) ** 2).mean())
+                        - a.entropi * ajan.logstd.sum() + ((ajan.gozleyici(X[i]) - G[i]) ** 2).mean())
                 opt.zero_grad(); loss.backward()
                 nn.utils.clip_grad_norm_(ajan.parameters(), 1.); opt.step()
                 ajan.logstd.data.clamp_(-2.5, 0.)

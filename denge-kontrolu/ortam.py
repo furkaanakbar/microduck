@@ -52,7 +52,7 @@ class Fizik:
             self.lib = derle()
             self.lib.olustur.restype = ctypes.c_void_p
             self.o = ctypes.c_void_p(self.lib.olustur(f.name.encode(), n, is_parcacigi, m.geom("floor").id,
-                m.geom("left_foot_bottom_tpu").id, m.geom("right_foot_bottom_tpu").id))
+                m.geom("left_foot_bottom_tpu").id, m.geom("right_foot_bottom_tpu").id, n // 2))
         self.qpos, self.qvel = np.zeros((n, m.nq)), np.zeros((n, m.nv))
         self.sensor, self.tork = np.zeros((n, m.nsensordata)), np.zeros((n, m.nu))
         self.govde, self.temas = np.zeros((n, 12)), np.zeros((n, 2), np.uint8)
