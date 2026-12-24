@@ -17,7 +17,9 @@ def robot(ad):
         return sessiz(OrijinalRobot)
     if ad == "onceki":       # önceki çalışmanın en iyi yürüyüş adayı (yöne duyarlı ayar)
         return sessiz(onceki_aday)
-    from kontrolcu import GelismisRobot
+    from kontrolcu import GelismisRobot, GeriBeslemesiz
+    if ad == "geri-beslemesiz":
+        return sessiz(GeriBeslemesiz, baslangiclar(robot("orijinal"), 1, 1)[0])
     return sessiz(GelismisRobot, *([ad] if ad != "gelismis" else []))
 
 

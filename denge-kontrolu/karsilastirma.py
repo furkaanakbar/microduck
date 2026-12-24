@@ -85,7 +85,7 @@ class Taraf:
         self.govdeler = {m.jnt_bodyid[m.actuator_trnid[i, 0]]: i for i in self.bacak}
 
     def basla(self, durum, yon, kuvvet, nokta):
-        self.kosu = Kosu(self.sim, durum, yon, kuvvet, nokta)
+        self.kosu, self.yon = Kosu(self.sim, durum, yon, kuvvet, nokta), yon
         self.tel = Telemetri(self.kosu)
         self.bak = self.sim.mj.data.xpos[self.sim.govde].copy()
         self.son = self.tel.oku()
@@ -98,8 +98,8 @@ class Taraf:
     def goruntu(self):
         d, k = self.sim.mj.data, self.kosu
         self.kam.lookat[:] = (*self.bak[:2], .20)
-        # Kamera açısı başlangıç yönüne sabittir; iki tarafta aynıdır.
-        self.kam.azimuth = 152 + np.degrees(np.arctan2(k.eksen[0, 1], k.eksen[0, 0]))
+        # Kamera açısı başlangıç yönüne sabittir; iki tarafta aynıdır. Ön/arka itme yandan izlenir.
+        self.kam.azimuth = (112 if self.yon in ("on", "arka") else 152) + np.degrees(np.arctan2(k.eksen[0, 1], k.eksen[0, 0]))
         s = self.ciz.scene
         self.ciz.update_scene(d, self.kam)
         duz = getattr(self.sim, "duzeltme", None)
@@ -115,11 +115,11 @@ class Taraf:
         F = k.aktif_F
         if np.linalg.norm(F) > 0:
             p = d.xipos[k.uygulanan_govde]
-            uc = p + F / np.linalg.norm(F) * (.10 + .035 * k.kuvvet)
+            uc = p + F / np.linalg.norm(F) * (.10 + .022 * k.kuvvet)
             g = s.geoms[s.ngeom]
             mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_ARROW, np.zeros(3), np.zeros(3), np.eye(3).ravel(),
                                 np.array([.93, .16, .22, 1.], np.float32))
-            mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_ARROW, .011, p, uc)
+            mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_ARROW, .013, p, 2 * uc - p)   # MuJoCo oku verilen boyun yarısı kadar çizer
             g.emission = .4
             s.ngeom += 1
             self.ok_ucu = self.izdusum(s, uc)

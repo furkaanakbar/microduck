@@ -7,14 +7,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import FuncFormatter
 
 A, B = "#d9662b", "#2a78d6"
 MUREKKEP, SOLUK, IZGARA = "#1f2933", "#5d6b7a", "#e3e7ec"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#aab4bf",
                      "axes.labelcolor": SOLUK, "xtick.color": SOLUK, "ytick.color": SOLUK, "text.color": MUREKKEP,
                      "axes.grid": True, "grid.color": IZGARA, "grid.linewidth": .8, "axes.axisbelow": True,
-                     "axes.titlelocation": "left", "axes.titlesize": 11, "axes.titleweight": "bold", "savefig.dpi": 170,
-                     "axes.formatter.use_locale": False})
+                     "axes.titlelocation": "left", "axes.titlesize": 11, "axes.titleweight": "bold", "savefig.dpi": 170})
 YON_AD = {"on": "öne", "arka": "arkaya", "sol": "sola", "sag": "sağa"}
 MOTORLAR = (("hip_roll", "kalça yan"), ("hip_pitch", "kalça ön-arka"), ("knee", "diz"), ("ankle", "bilek"))
 
@@ -29,7 +29,13 @@ def iz(satirlar, robot):
     return {k: np.array([float(r[k]) for r in s]) for k in s[0] if k not in ("robot", "durum")}, [r["durum"] for r in s]
 
 
+def virgul(ax):
+    for e in (ax.xaxis, ax.yaxis):
+        e.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.6g}".replace(".", ",").replace("-", "−")))
+
+
 def itme_bandi(ax):
+    virgul(ax)
     ax.axvspan(0, 1, color="#f6dfe1", lw=0, zorder=0)
     for t in (0, 1):
         ax.axvline(t, color="#c23a48", lw=1, zorder=1)
@@ -43,7 +49,7 @@ def zaman_grafigi(satirlar, baslik, yol):
             ("Pitch açısı (°)", lambda r: r["pitch"]), ("Açısal hız (rad/s)", lambda r: r["acisal_hiz"]),
             ("İleri hız, 0,54 s ortalama (m/s)", lambda r: ort(r["hiz_ileri"])), ("Dış kuvvet (N)", lambda r: r["F"]),
             ("Kütle merkezi yüksekliği (cm)", lambda r: 100 * r["km_z"]),
-            ("Güzergâhtan yana sapma (cm)", lambda r: 100 * r["sapma_yanal"]))
+            ("İtme anındaki rotadan yana sapma (cm)", lambda r: np.where(r["t"] > 0, 100 * r["sapma_yanal"], np.nan)))
     fig, axs = plt.subplots(4, 2, figsize=(12, 12.2), sharex=True, constrained_layout=True)
     for ax, (ad, f) in zip(axs.flat, seri):
         itme_bandi(ax)
@@ -104,6 +110,7 @@ def basari_grafigi(satirlar, nokta, baslik, yol):
             alt, ust = wilson(k, n)
             ax.fill_between(x, 100 * alt, 100 * ust, color=renk, alpha=.14, lw=0)
             ax.plot(x, 100 * k / n, color=renk, lw=2, marker=isaret, ms=5.5, mec="white", mew=.8, label=isim)
+        virgul(ax)
         ax.set_title(ad)
         ax.set(ylim=(-3, 104), xlabel="kuvvet (N), 1 s")
     for ax in axs[:, 0]:

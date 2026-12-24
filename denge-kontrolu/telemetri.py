@@ -5,7 +5,13 @@ import numpy as np
 from deney import DT, ON_YURUYUS, kararli
 
 
-ALGI_ESIGI = .7   # N, itmesiz yürüyüşte görülen en büyük kestirimin üstünde
+ALGI_ESIGI, ALGI_ADIM = .7, 3   # kestirim 0,7 N'yi art arda 3 ölçümde (60 ms) aşarsa itme algılandı sayılır
+
+
+def itme_algilandi(kestirimler):
+    """Yalnızca gösterim ve ölçüm içindir; denge katmanı bu karardan bağımsız, sürekli çalışır."""
+    son = np.asarray(kestirimler[-ALGI_ADIM:])
+    return len(son) == ALGI_ADIM and bool((np.hypot(son[:, 0], son[:, 1]) > ALGI_ESIGI).all())
 
 
 def destek_poligonu(sim, eksen):
@@ -41,7 +47,7 @@ def poligon_payi(nokta, p):
 
 class Telemetri:
     def __init__(self, kosu):
-        self.k, self.satirlar, self.durum_kodu = kosu, [], "NORMAL YÜRÜYÜŞ"
+        self.k, self.satirlar, self.kestirimler = kosu, [], []
         self.motorlar = kosu.sim.mj.actuator_names
         m = kosu.sim.mj.model
         self.qa = m.jnt_qposadr[m.actuator_trnid[:, 0]]
@@ -60,6 +66,7 @@ class Telemetri:
         konum = k.eksen @ (d.xpos[sim.govde] - k.k0)
         duz = getattr(sim, "duzeltme", np.zeros(14))
         kes = getattr(sim, "kestirim", np.full(4, np.nan))
+        self.kestirimler.append(kes[:2].copy())
         r = dict(t=round(k.t, 4), F=float(np.linalg.norm(k.aktif_F)), roll=o["roll"], pitch=o["pitch"],
                  yaw=float(np.degrees(sim.yaw_total - k.yaw0)), egim=o["egim"],
                  **{f"gyro_{a}": float(v) for a, v in zip("xyz", d.sensor("gyro").data)},
@@ -69,7 +76,7 @@ class Telemetri:
                  sapma_yanal=float(konum[1]), govde_z=o["z"], km_z=float(km[2]),
                  sol_temas=int(temas[0]), sag_temas=int(temas[1]), faz=int(sim.mj.imitation_i),
                  yakalama_payi_m=poligon_payi(yn, pol),
-                 algi=int(np.hypot(kes[0], kes[1]) > ALGI_ESIGI),
+                 algi=int(itme_algilandi(self.kestirimler)),
                  kestirilen_F_ileri=float(kes[0]), kestirilen_F_sol=float(kes[1]))
         for i, ad in enumerate(self.motorlar):
             r |= {f"{ad}_hedef": float(d.ctrl[i]), f"{ad}_aci": float(d.qpos[self.qa[i]]),

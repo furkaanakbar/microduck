@@ -88,3 +88,27 @@ class GelismisRobot(OrijinalRobot):
         eylem = baz.copy()
         eylem[BACAK] += artik
         return eylem
+
+
+class GeriBeslemesiz(GelismisRobot):
+    """Katkı ayrıştırma deneyi: katmanın itmesiz yürüyüşteki düzeltmeleri faza göre ortalanır ve ezberden
+    oynatılır. Yeni yürüyüş biçimi korunur, ölçümlere tepki kalkar."""
+    ad = "geri-beslemesiz"
+
+    def __init__(self, durum):
+        super().__init__()
+        self.tablo = None
+        topla = np.zeros((27, 14))
+        self.yukle(durum)
+        self.yeni_kosu()
+        for i in range(27 * 25):
+            self.step(vx=.15, seconds=DT)
+            if i >= 27 * 5:
+                topla[int(self.mj.imitation_i) % 27] += self.duzeltme / 20
+        self.tablo = topla
+
+    def policy_action(self, gozlem):
+        if self.tablo is None:
+            return super().policy_action(gozlem)
+        self.duzeltme = self.tablo[int(self.mj.imitation_i) % 27].copy()
+        return np.asarray(OrijinalRobot.policy_action(self, gozlem), float) + self.duzeltme / self.mj.action_scale
