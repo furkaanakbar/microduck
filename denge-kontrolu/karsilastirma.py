@@ -4,7 +4,7 @@
 ilerler. Ekrandaki bütün değerler o anki simülasyon durumundan okunur.
 
     python karsilastirma.py                       canlı pencere
-    python karsilastirma.py --yon sag --kuvvet 5  başka bir deney
+    python karsilastirma.py --yon on --kuvvet 4   başka bir deney
     python karsilastirma.py --kaydet video.mp4    aynı ekranı 1080p/50 fps kaydeder
 
 Pencere tuşları: Boşluk duraklat, R baştan, ←→↑↓ itme yönü, +/- kuvvet, N sonraki başlangıç, Esc çıkış.
@@ -429,7 +429,7 @@ def ayarlar(argv=None):
     p.add_argument("--yon", choices=list(YON_AD), default="sag")
     p.add_argument("--kuvvet", type=float, default=5.)
     p.add_argument("--nokta", choices=("govde", "eski"), default="govde")
-    p.add_argument("--tohum", type=int, default=880101)
+    p.add_argument("--tohum", type=int, default=990101)
     p.add_argument("--kosu", type=int, default=0, help="0-26: başlangıç durumu (yürüyüş fazı)")
     p.add_argument("--model", type=Path)
     p.add_argument("--kaydet", type=Path, help="pencere yerine MP4 üretir")
