@@ -419,6 +419,8 @@ def pencere(ekran):
         w, h = glfw.get_framebuffer_size(p)
         o = min(w / G, h / Y)
         mujoco.mjr_blitBuffer(tam, mujoco.MjrRect(int((w - o * G) / 2), int((h - o * Y) / 2), int(o * G), int(o * Y)), 1, 0, con)
+        # macOS: ekran dışı tampon bağlıyken swap yapılırsa pencere siyah kalır.
+        mujoco.mjr_setBuffer(mujoco.mjtFramebuffer.mjFB_WINDOW, con)
         glfw.swap_buffers(p)
         glfw.poll_events()
     glfw.terminate()
@@ -448,6 +450,7 @@ def main():
         v.kapat()
         print(json.dumps({T.sim.ad: T.kosu.sonuc() for T in e.taraf}, ensure_ascii=False, indent=1))
     else:
+        print("Pencere açılıyor. Boşluk: duraklat, R: baştan, oklar: itme yönü, +/-: kuvvet, Esc: çıkış", flush=True)
         pencere(e)
     if a.csv:
         e.csv_yaz(a.csv)
