@@ -38,13 +38,45 @@ Bu pencere `mjpython` gerektirmez. Ham koşular ve grafikler `sonuclar/denge/` a
 
 [Teknik rapor: itme dayanımı (PDF)](belgeler/Itme_Dayanimi_Raporu.pdf)
 
+## Yürüyüş stilleri
+
+Manken, subay ve mizahi yürüyüş, hazır politikanın üzerine açı eklemek yerine kendi referans hareketini izler. Ayak ve gövde yolu elle tasarlanır, ters kinematikle motor açılarına çevrilir; her stil için PPO ile sıfırdan eğitilen bir ağ 10 bacak motorunun hedefini düzeltir. Stil açıkken hazır ONNX politikası çalışmaz.
+
+| Ölçüm (54 koşunun ortalaması) | Normal | Subay | Mizahi | Manken |
+| --- | --- | --- | --- | --- |
+| Ayakta kalan koşu | 54/54 | 54/54 | 54/54 | 54/54 |
+| Ayak açıklığı | 15,6 cm | 14,4 cm | 16,6 cm | 9,3 cm |
+| En düz diz açısı (0° = düz) | 73° | 33° | 74° | 44° |
+| Ayak kaldırma | 7,6 mm | 34,5 mm | 19,5 mm | 13,4 mm |
+| Gövdenin yana yatma aralığı | 6,9° | 7,3° | 17,8° | 15,6° |
+| Sağa 1 s itme: 1 / 2 / 4 N (54 koşuda) | – / 54 / 50 | 54 / 23 / 0 | – / 54 / 53 | 54 / 1 / 0 |
+
+Manken ve subay yürüyüşü itmeye normal yürüyüşten daha az dayanır. Politika kapatılırsa ikisi de 0/54 ayakta kalır; mizahi yürüyüş 54/54 ayakta kalır. Subayda basan ayak kısa bir ikinci temas yapar. Stiller sabit hızda düz yürür. Eski subay ve mizahi prototipleri değiştirilmemiştir.
+
+![Yürüyüş biçimlerinin karşılaştırması](sonuclar/stil/bicim_karsilastirma.png)
+
+![Stil yürüyüşünün denetimi](belgeler/diyagram/Stil_Kontrol_Diyagrami.png)
+
+```bash
+./Microduck_Stiller.command normal manken                      # yan yana canlı pencere
+./Microduck_Stiller.command normal subay mizahi manken         # dört yürüyüş
+./Microduck_Stiller.command normal manken --kaydet manken.mp4  # 1080p, 50 kare/s
+
+cd yuruyus-stilleri
+~/duck-env/bin/python olcum.py --stil normal manken subay mizahi  # 54 koşuluk doğrulama
+~/duck-env/bin/python olcum.py --stil manken --kuvvet 2           # itme; --surtunme, --tork, --acik-cevrim
+~/duck-env/bin/python egitim.py --stil manken --dakika 14 --cikti /tmp/manken
+```
+
+Ham koşular, eğitim kayıtları ve ayarları `sonuclar/stil/` altındadır.
+
 ## Deney sonuçları
 
 | Çalışma | Sonuç |
 | --- | --- |
 | Yürü-dön-geri | Başlangıç noktasına 7 cm uzaklıkta tamamlandı. |
 | Çevresel etkiler | Kaygan zemin, rüzgâr ve itme altında motor açıları ve sapma ölçüldü. |
-| Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; subay ve mizahi stil prototiplerinin görsel ayrımı yetersiz. |
+| Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; ilk subay ve mizahi prototiplerinin görsel ayrımı yetersiz, yeni stiller yukarıdadır. |
 | 4 N itme (ilk ayarlar) | Duruşta sağ ve sol ayrı ayrı 54/54; ön ve arka 0/54. Yürürken güvenilir toparlanma sağlanamadı; güncel sonuç yukarıdadır. |
 | Koşma | Kararlı, tekrarlanan uçuş doğrulanamadı. |
 | Çizgi izleme | Temel parkurlarda 54/54; dış etkenli 540 ek koşuda dönüş başarısı koşula bağlı. |
@@ -104,6 +136,8 @@ macOS üzerinde canlı pencere `mjpython` ile çalışır. Kullanılabilir seçe
 | `duck_sim.py`, `sunum.py` | Simülasyon ve gösterim altyapısı |
 | `deneyler/` | Kontrol, IMU, hareket, çizgi izleme ve doğrulama deneyleri |
 | `denge-kontrolu/` | Öğrenilmiş denge katmanı, eğitimi ve itme karşılaştırması |
+| `yuruyus-stilleri/` | Manken, subay ve mizahi yürüyüş: referans hareket, eğitim, ölçüm ve gösterim |
+| `gosterimler/` | Ortak gösterim menüsünün hareket tanımları |
 | `egitim/` | CPU PPO eğitim ve değerlendirme kodu |
 | `itme-toparlama/` | Denge denetleyicileri |
 | `microduck-bitirme/`, `subay-yuruyusu/` | Hareket ve parkur çalışmaları |
