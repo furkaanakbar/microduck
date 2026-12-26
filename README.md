@@ -36,6 +36,36 @@ cd denge-kontrolu
 
 Bu pencere `mjpython` gerektirmez. Ham koşular ve grafikler `sonuclar/denge/` altındadır. Yeniden eğitim (`egitim.py`) ayrıca `torch`, `onnx` ve bir C++ derleyicisi ister; hazır model `denge-kontrolu/model/` içindedir.
 
+### Normal yürüyüşü koruyan sürümler
+
+Yukarıdaki geliştirilmiş kontrol (B) ayaklarını yaklaşık 26 cm açarak yürür. C1 ve C2 hazır yürüyüşün 16 cm'lik açıklığını, adım sıklığını ve ayak kaldırmasını korur. C1 itmede geçici geniş adım atabilir; C2 açıklığı itme sırasında da korur.
+
+| 54/54 dayanılan en büyük kuvvet | A: hazır politika | B: geniş adımlı | C1 | C2 |
+| --- | --- | --- | --- | --- |
+| Sağa / sola | 3,75 / 4 N | 10,5 / 9,5 N | 5,75 / 6,5 N | 6 / 5,25 N |
+| Öne / arkaya | 2,25 / 1,75 N | 7,5 / 6,5 N | 5,5 / 4,75 N | 4,75 / 4,25 N |
+| Ayak açıklığı, itme yokken | 16,0 cm | 26,3 cm | 16,3 cm | 16,0 cm |
+| Sağa 6 N'de ayakta | 0/54 | 54/54 | 53/54 | 54/54 |
+| Sağa 6 N'den sonra doğal yürüyüş | 0/54 | 0/54 | 49/54 | 53/54 |
+
+Doğal yürüyüş; açıklık, eklem açıları, adım sıklığı, hız ve ayak kaldırmanın hazır yürüyüşten ölçülen sınırlarda kalmasıdır (`denge-kontrolu/olcut.py`). Hazır politikanın kendisi itmesiz koşuda bu ölçütü 51/54 geçer. C2 yaklaşık %10 daha yavaş yürür.
+
+![Aynı itmede dört kontrol](sonuclar/dogal/grafik/zaman_sag6.png)
+
+![Normal yürüyüşü koruyan denge kontrolü](belgeler/diyagram/Dogal_Yuruyus_Kontrol_Diyagrami.png)
+
+```bash
+./Microduck_Gosterim.command            # bütün gösterimlerin menüsü
+./Microduck_Gosterim.command hepsi      # hepsini sırayla oynatır
+./Microduck_Gosterim.command kaydet 4   # 4 numarayı MP4 olarak kaydeder
+./Microduck_Itme_Karsilastirma.command --sag c2 --yon sag --kuvvet 6
+
+cd denge-kontrolu
+~/duck-env/bin/python kabul_dogal.py --kontrol orijinal c2 --yon sag --kuvvet 6 --tohum 990101 990102
+```
+
+Ham koşular `sonuclar/dogal/` altındadır. Eğitim betiği `egitim_dogal.py`'dir.
+
 [Teknik rapor: itme dayanımı (PDF)](belgeler/Itme_Dayanimi_Raporu.pdf)
 
 ## Deney sonuçları

@@ -1,0 +1,7 @@
+{
+ "ad": "İtme: orijinal ve C1 (itmede geçici geniş adım)",
+ "komut": ["denge-kontrolu/karsilastirma.py", "--sag", "c1"],
+ "gerekli": ["denge-kontrolu/model/dogal_c1.npz"],
+ "tek": ["--bir-kez"],
+ "kaydet": ["--kaydet", "{cikti}"]
+}

@@ -1,0 +1,20 @@
+{
+ "ad": "Doğal yürüyüşü koruyan denge kontrolü, itmesiz (solda orijinal)",
+ "komut": [
+  "denge-kontrolu/karsilastirma.py",
+  "--sag",
+  "c2",
+  "--kuvvet",
+  "0"
+ ],
+ "gerekli": [
+  "denge-kontrolu/model/dogal_c2.npz"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

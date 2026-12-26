@@ -1,0 +1,16 @@
+{
+ "ad": "İtme: orijinal ve geniş adımlı kontrol",
+ "komut": [
+  "denge-kontrolu/karsilastirma.py",
+  "--sag",
+  "gelismis"
+ ],
+ "gerekli": [],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

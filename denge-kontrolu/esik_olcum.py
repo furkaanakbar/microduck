@@ -17,10 +17,19 @@ def robot(ad):
         return sessiz(OrijinalRobot)
     if ad == "onceki":       # önceki çalışmanın en iyi yürüyüş adayı (yöne duyarlı ayar)
         return sessiz(onceki_aday)
-    from kontrolcu import GelismisRobot, GeriBeslemesiz
+    from kontrolcu import GelismisRobot, GeriBeslemesiz, VARSAYILAN
     if ad == "geri-beslemesiz":
         return sessiz(GeriBeslemesiz, baslangiclar(robot("orijinal"), 1, 1)[0])
-    return sessiz(GelismisRobot, *([ad] if ad != "gelismis" else []))
+    ad, _, eksik = ad.partition(":")      # "c2:geri-beslemesiz", "c2:gozleyicisiz": katkı ayrıştırma
+    model = {"gelismis": VARSAYILAN, "c1": VARSAYILAN.with_name("dogal_c1.npz"),
+             "c2": VARSAYILAN.with_name("dogal_c2.npz")}.get(ad, ad)
+    if eksik == "geri-beslemesiz":
+        return sessiz(GeriBeslemesiz, baslangiclar(robot("orijinal"), 1, 1)[0], model)
+    r = sessiz(GelismisRobot, model)
+    if eksik:
+        assert eksik == "gozleyicisiz", eksik
+        r.gozleyici_acik = False
+    return r
 
 
 def onceki_aday():

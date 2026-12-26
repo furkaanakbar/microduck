@@ -53,10 +53,11 @@ def main():
     p.add_argument("--on-arka", type=float, required=True)
     p.add_argument("--tohum", type=int, default=990201)
     p.add_argument("--cikti", type=Path, default=Path(__file__).resolve().parents[1] / "sonuclar/denge")
+    p.add_argument("--kontrol", nargs="+", default=["orijinal", "gelismis"])
     a = p.parse_args()
     F, S = a.kuvvet, a.on_arka
     g = []
-    for ad in ("orijinal", "gelismis"):
+    for ad in a.kontrol:
         g += [("sure", ad, f"{s:g} s", y, F, s, .6, a.tohum) for s, y in product((.25, .5, 2.), ("sag", "sol"))]
         g += [("capraz", ad, k, v, S, 1., .6, a.tohum) for k, v in CAPRAZ.items()]
         g += [("surtunme", ad, f"mu={m:g}", y, F, 1., m, a.tohum) for m, y in product((.4, .5, .8, 1.), ("sag", "sol"))]
@@ -64,7 +65,7 @@ def main():
         g += [("tork", ad, "1.91 Nm", y, f, 1., .6, a.tohum, 1.91) for y, f in (("yok", 0.), ("sag", F), ("sol", F), ("on", S), ("arka", S))]
     with get_context("spawn").Pool(4) as h:
         s = [r for x in h.imap(gorev_yap, g) for r in x]
-        u = [r for x in h.imap(uzun_yuruyus, product(("orijinal", "gelismis"), (a.tohum, a.tohum + 1))) for r in x]
+        u = [r for x in h.imap(uzun_yuruyus, product(a.kontrol, (a.tohum, a.tohum + 1))) for r in x]
     yaz(a.cikti / "ek_deneyler.csv", s)
     yaz(a.cikti / "uzun_yuruyus.csv", u)
     oz = {}

@@ -1,0 +1,18 @@
+{
+ "ad": "Geniş adımlı denge kontrolü, itmesiz (solda orijinal)",
+ "komut": [
+  "denge-kontrolu/karsilastirma.py",
+  "--sag",
+  "gelismis",
+  "--kuvvet",
+  "0"
+ ],
+ "gerekli": [],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

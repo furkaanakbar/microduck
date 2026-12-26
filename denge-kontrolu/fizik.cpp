@@ -133,6 +133,13 @@ void adim(Ortam* o, int alt_adim, const double* ctrl, const double* kuvvet, doub
     yaz(o, i, qpos, qvel, sensor, tork, govde, temas);
   });
 }
+// Verilen iki geometrinin dünya konumları (robot başına 6 sayı)
+void geom_konum(Ortam* o, int a, int b, double* x) {
+  for (int i = 0; i < o->n; i++) {
+    mju_copy3(x + 6 * i, o->d[i]->geom_xpos + 3 * a);
+    mju_copy3(x + 6 * i + 3, o->d[i]->geom_xpos + 3 * b);
+  }
+}
 void oku(Ortam* o, const int* idx, int k, double* qpos, double* qvel, double* sensor, double* tork,
          double* govde, unsigned char* temas) {
   for (int j = 0; j < k; j++) yaz(o, idx[j], qpos, qvel, sensor, tork, govde, temas);
