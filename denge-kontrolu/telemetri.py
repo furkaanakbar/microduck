@@ -116,4 +116,6 @@ class Telemetri:
             return "DENGE BOZULUYOR" if r["egim"] > 15 else "DIŞ KUVVET ETKİSİNDE"
         if k.i <= k.n0 or k.kuvvet == 0:
             return "NORMAL YÜRÜYÜŞ"
+        if r["F"] > 0:      # itme başladı, gözleyici henüz fark etmedi
+            return "DIŞ KUVVET ETKİSİNDE"
         return "KARARLI YÜRÜYÜŞE DÖNDÜ" if sakin else "TOPARLANIYOR" if r["egim"] <= 15 else "DENGE BOZULUYOR"
