@@ -43,6 +43,7 @@ class GelismisRobot(OrijinalRobot):
         with np.load(model, allow_pickle=False) as z:
             self.gozleyici, self.aktor = Ag(z, "gozleyici"), Ag(z, "aktor")
             ayar = json.loads(str(z["ayar"]))
+        self.gozleyici_acik = True          # kapatma yalnızca katkı ayrıştırma deneyi içindir
         self.kapili = bool(ayar["kapi"])
         self.olu = ayar.get("olu", 0.)      # bundan küçük düzeltme sıfır sayılır (ONNX eylem birimi)
         m = self.mj.model
@@ -74,7 +75,7 @@ class GelismisRobot(OrijinalRobot):
         x = np.concatenate((self.gecmis[list(GECIKME)].ravel(), .1 * d.qvel[self._va][BACAK], baz[BACAK],
                             2 * (mj.prev_motor_targets - v0)[BACAK], mj.imitation_phase,
                             np.asarray(mj.commands[:3]) * [6.67, 5, 1], [2 * yaw_h])).clip(-8, 8)
-        k = self.gozleyici(x)
+        k = self.gozleyici(x) * self.gozleyici_acik
         self.kestirim = k * [4, 4, 1 / 3, 1 / 3]
         artik = np.clip(OLCEK * self.aktor(np.concatenate((x, k))), -SINIR, SINIR)
         artik = np.sign(artik) * np.maximum(np.abs(artik) - self.olu, 0.)
@@ -98,8 +99,8 @@ class GeriBeslemesiz(GelismisRobot):
     oynatılır. Yeni yürüyüş biçimi korunur, ölçümlere tepki kalkar."""
     ad = "geri-beslemesiz"
 
-    def __init__(self, durum):
-        super().__init__()
+    def __init__(self, durum, model=VARSAYILAN):
+        super().__init__(model)
         self.tablo = None
         topla = np.zeros((27, 14))
         self.yukle(durum)
