@@ -1,0 +1,15 @@
+{
+ "ad": "Manken yürüyüşü (normalle yan yana)",
+ "komut": [
+  "yuruyus-stilleri/gosterim.py",
+  "normal",
+  "manken"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "ad": "Normal, subay, mizahi ve manken yürüyüşü",
+ "komut": [
+  "yuruyus-stilleri/gosterim.py",
+  "normal",
+  "subay",
+  "mizahi",
+  "manken"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}
