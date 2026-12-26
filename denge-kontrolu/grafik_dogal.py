@@ -48,7 +48,7 @@ def zaman(izler, baslik, yol):
 
 
 def faz(yol):
-    s = oku(KOK / "yuruyus_faz.csv")
+    s = oku(KOK / "yuruyus_kabul/yuruyus_faz.csv")
     fig, axs = plt.subplots(1, 2, figsize=(12, 4.4), constrained_layout=True)
     for ax, (k, ad) in zip(axs, (("aciklik", "Ayak açıklığı (cm)"), ("sol_z", "Sol ayak yüksekliği (cm)"))):
         virgul(ax)

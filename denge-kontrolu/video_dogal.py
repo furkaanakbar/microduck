@@ -41,7 +41,7 @@ def tablo(s, robotlar, deneyler, notlar):
     for i, yn in enumerate(("sag", "sol", "on", "arka")):
         satir(250 + 66 * i, f"{YON_AD[yn].capitalize()} itme", [f"{tr(guvenilir(s, r, 'govde', yn))} N" for r in robotlar])
     y = 545
-    ort = lambda r: [float(x["once_ort"]) for x in s if x["kontrol"] == r and x["once_ort"]]
+    ort = lambda r: [float(x["sonra_ort"]) for x in s if x["kontrol"] == r and float(x["kuvvet_N"]) == 0]
     satir(y, "Normal yürüyüşte ayak açıklığı", [f"{tr(np.mean(ort(r)), '.1f')} cm" for r in robotlar])
     for i, (yn, f) in enumerate(deneyler[:3]):
         satir(y + 66 * (i + 1), f"{tr(f)} N {YON_AD[yn]}: dayandı / doğal kaldı",

@@ -127,14 +127,15 @@ class Taraf:
         ileri = np.cross(self.tel.yan, (0, 0, 1))
         o = np.r_[self.tel.orta[:2], .004] + .11 * ileri
         y = self.son["aciklik_cm"] / 200 * self.tel.yan
-        for p, q in ((o - y, o + y), (o - y - .02 * ileri, o - y + .02 * ileri), (o + y - .02 * ileri, o + y + .02 * ileri)):
+        dustu = self.son["durum"] == "DÜŞTÜ"      # düşen robotta ayak açıklığı anlamsızdır
+        for p, q in () if dustu else ((o - y, o + y), (o - y - .02 * ileri, o - y + .02 * ileri), (o + y - .02 * ileri, o + y + .02 * ileri)):
             g = s.geoms[s.ngeom]
             mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_CAPSULE, np.zeros(3), np.zeros(3), np.eye(3).ravel(),
                                 np.array([.98, .82, .12, 1.], np.float32))
             mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, .0035, p, q)
             g.emission = .6
             s.ngeom += 1
-        self.olcu = self.izdusum(s, o)
+        self.olcu = None if dustu else self.izdusum(s, o)
         F = k.aktif_F
         if np.linalg.norm(F) > 0:
             p = d.xipos[k.uygulanan_govde]
@@ -210,7 +211,7 @@ class Ekran:
             ad, alt = ROBOTLAR[tur][:2]
             x = i * G // 2
             c.rectangle((x + 24, 18, x + 31, 66), fill=T.renk)
-            c.text((x + 46, 14), ad, font=yazi(25, True), fill=YAZI)
+            c.text((x + 46, 15), ad, font=yazi(25 if len(ad) < 45 else 23, True), fill=YAZI)
             c.text((x + 46, 47), alt, font=yazi(17), fill=SOLUK)
             y = BAS + SAHNE
             c.rectangle((x, y, x + G // 2, y + PANEL), fill=KART)
@@ -268,11 +269,12 @@ class Ekran:
                 w = c.textlength(s, font=yazi(24, True)) / 2 + 10
                 c.rounded_rectangle((px - w, py - 19, px + w, py + 19), 6, fill=KUVVET)
                 c.text((px, py), s, font=yazi(24, True), fill=(255, 255, 255), anchor="mm")
-            s = f"{r['aciklik_cm']:.1f} cm".replace(".", ",")
-            px, py = np.clip(T.olcu[0], 80, G // 2 - 80) + x, min(T.olcu[1] + 30, SAHNE - 18) + BAS
-            w = c.textlength(s, font=yazi(20, True)) / 2 + 9
-            c.rounded_rectangle((px - w, py - 15, px + w, py + 15), 5, fill=(250, 210, 40))
-            c.text((px, py), s, font=yazi(20, True), fill=(20, 20, 20), anchor="mm")
+            if T.olcu is not None:
+                s = f"{r['aciklik_cm']:.1f} cm".replace(".", ",")
+                px, py = np.clip(T.olcu[0], 80, G // 2 - 80) + x, min(T.olcu[1] + 30, SAHNE - 18) + BAS
+                w = c.textlength(s, font=yazi(20, True)) / 2 + 9
+                c.rounded_rectangle((px - w, py - 15, px + w, py + 15), 5, fill=(250, 210, 40))
+                c.text((px, py), s, font=yazi(20, True), fill=(20, 20, 20), anchor="mm")
             self._panel(c, T, x, y)
         c.line((G // 2, 0, G // 2, BAS + SAHNE + PANEL), fill=CIZGI, width=2)
         # orta bilgi
@@ -303,7 +305,7 @@ class Ekran:
         for q, a_ in enumerate("xyz"):
             c.text((x + 156 + 52 * q, y + 38 + 24 * 5), v(f"{r['gyro_' + a_]:.1f}"), font=yazi(14, True), fill=YAZI, anchor="ra")
             c.text((x + 156 + 52 * q, y + 38 + 24 * 6), v(f"{r['ivme_' + a_]:.1f}"), font=yazi(14, True), fill=YAZI, anchor="ra")
-        satir(290, 0, "Ayak açıklığı", f"{r['aciklik_cm']:.1f} cm", 280, (250, 210, 40))
+        satir(290, 0, "Ayak açıklığı", "-" if r["durum"] == "DÜŞTÜ" else f"{r['aciklik_cm']:.1f} cm", 280, (250, 210, 40))
         satir(290, 1, "Hız: komut / ölçülen", f"{T.kosu.vx:.2f} / {r['hiz_ort']:.2f}", 280)
         satir(290, 2, "Yürüyüş fazı", f"{r['faz'] + 1}/27", 280)
         satir(290, 3, "Dış kuvvet", f"{r['F']:.1f} N", 280, (255, 120, 130) if r["F"] else YAZI)
