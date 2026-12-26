@@ -170,7 +170,7 @@ class Ortam:
             for i in range(n):
                 self.surtunme[i] = r.uniform(.6 - .15 * (1 + z_) / 2, .75 + .2 * z_)
                 self.f.degistir(i, self.surtunme[i], r.uniform(1 - .08 - .04 * z_, 1 + .08 + .04 * z_, 14),
-                                3.23 * r.uniform(1 - .15 * z_, 1.), r.uniform(1 - .1 * z_, 1 + .15 * z_))
+                                3.23 * r.uniform(1 - .4 * z_, 1.), r.uniform(1 - .1 * z_, 1 + .15 * z_))
             self.gecikme = r.random(n) < .5 * z_     # yarım robotta 20 ms komut gecikmesi
         self.gurultu = 1. if rastgele else 0.
         self.sifirla(np.arange(n))
@@ -258,7 +258,7 @@ class Ortam:
         itme = np.zeros((self.n, 2))
         if self.zorluk:
             m = self.rng.random(self.n) < DT / 2.5
-            itme[m] = self.rng.uniform(-.25, .25, (m.sum(), 2)) * self.zorluk
+            itme[m] = self.rng.uniform(-.35, .35, (m.sum(), 2)) * self.zorluk
         self.faz = (self.faz + DT / self.T) % 1.
         f.adim(self.uygulanan, itme)
         self.olc()
