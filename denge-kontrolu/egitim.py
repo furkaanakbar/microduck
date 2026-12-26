@@ -68,6 +68,8 @@ class Baz(nn.Module):
 
 
 class Ortam:
+    kuvvet_alt = .35     # koşunun kuvveti, sınırın en az bu oranı kadardır
+
     def __init__(self, n, tohum, kapi=False, rastgele=True, dogallik=.1):
         self.f, self.n, self.kapi = Fizik(n), n, kapi
         self.rng = np.random.default_rng(tohum)
@@ -107,6 +109,10 @@ class Ortam:
     def ek_odul(self, artik, sakin, aktif):
         """(ek ödül, ihlal nedeniyle biten koşular)"""
         return 0., np.zeros(self.n, bool)
+
+    def hucre_sec(self, n, k):
+        """İtme yönü (n=4) ya da uygulama noktası (n=2) seçimi."""
+        return self.rng.integers(n, size=k)
 
     def bicim_uygun(self):
         return np.ones(self.n, bool)
@@ -178,11 +184,11 @@ class Ortam:
         self.tazele[idx] = True
         for ad, v in dict(
                 bas=r.integers(5, 70, k), sure=np.where(r.random(k) < .8, 50, r.integers(10, 70, k)),
-                hucre_y=r.integers(4, size=k), hucre_n=r.integers(2, size=k)).items():
+                hucre_y=self.hucre_sec(4, k), hucre_n=self.hucre_sec(2, k)).items():
             if not hasattr(self, ad):
                 setattr(self, ad, np.zeros(self.n, int))
             getattr(self, ad)[idx] = v
-        kuvvet = self.fmax[self.hucre_y[idx], self.hucre_n[idx]] * r.uniform(.35, 1., k)
+        kuvvet = self.fmax[self.hucre_y[idx], self.hucre_n[idx]] * r.uniform(self.kuvvet_alt, 1., k)
         yon = YON4[self.hucre_y[idx]].copy()
         egik = r.random(k) < .3
         aci = r.uniform(-np.pi / 4, np.pi / 4, k) * egik
