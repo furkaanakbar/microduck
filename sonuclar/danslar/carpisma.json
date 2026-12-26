@@ -1,0 +1,62 @@
+{
+ "salsa": {
+  "sol_bacak_sag_bacak": {
+   "en_az_mm": 66.1,
+   "an_s": 6.24,
+   "baslangic_mm": 74.1
+  },
+  "bas_govde": {
+   "en_az_mm": 55.5,
+   "an_s": 1.36,
+   "baslangic_mm": 63.8
+  }
+ },
+ "vals": {
+  "sol_bacak_sag_bacak": {
+   "en_az_mm": 73.7,
+   "an_s": 0.24,
+   "baslangic_mm": 74.1
+  },
+  "bas_govde": {
+   "en_az_mm": 53.9,
+   "an_s": 11.44,
+   "baslangic_mm": 63.8
+  }
+ },
+ "carliston": {
+  "sol_bacak_sag_bacak": {
+   "en_az_mm": 61.8,
+   "an_s": 4.88,
+   "baslangic_mm": 74.1
+  },
+  "bas_govde": {
+   "en_az_mm": 45.3,
+   "an_s": 2.08,
+   "baslangic_mm": 63.8
+  }
+ },
+ "hiphop": {
+  "sol_bacak_sag_bacak": {
+   "en_az_mm": 68.7,
+   "an_s": 14.8,
+   "baslangic_mm": 74.1
+  },
+  "bas_govde": {
+   "en_az_mm": 11.0,
+   "an_s": 6.640000000000001,
+   "baslangic_mm": 63.8
+  }
+ },
+ "robot": {
+  "sol_bacak_sag_bacak": {
+   "en_az_mm": 66.3,
+   "an_s": 5.04,
+   "baslangic_mm": 74.1
+  },
+  "bas_govde": {
+   "en_az_mm": 25.9,
+   "an_s": 6.8,
+   "baslangic_mm": 63.8
+  }
+ }
+}
