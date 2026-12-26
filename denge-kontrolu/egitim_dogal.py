@@ -24,12 +24,13 @@ def ayak_referansi():
     with (CIKTI / "yuruyus_faz.csv").open() as f:
         for r in csv.DictReader(f):
             if r["kontrol"] == "orijinal" and r["olcum"] in ("sol_z", "sag_z"):
-                z[int(r["faz"]), r["olcum"] == "sag_z"] = float(r["ort"])
-    return z
+                z[int(r["faz"]), int(r["olcum"] == "sag_z")] = float(r["ort"])
+    # Eğitim ortamındaki faz sayacı ölçümdekinden yarım adım öndedir.
+    return (z + np.roll(z, -1, 0)) / 2
 
 
 class DogalOrtam(Ortam):
-    def __init__(self, *a, tur="c2", olu=.1, sakin_ceza=1., ayak_ceza=1., **k):
+    def __init__(self, *a, tur="c2", olu=.1, sakin_ceza=1., ayak_ceza=3., **k):
         self.tur, self.olu, self.sakin_ceza = tur, olu, sakin_ceza
         self.ayak_ceza, self.z_ref = ayak_ceza, ayak_referansi()
         self.ist = np.zeros(5)
@@ -51,10 +52,13 @@ class DogalOrtam(Ortam):
         duz = (self.komut[:, 1] == 0) & (self.komut[:, 2] == 0)
         dis = lambda b: np.maximum(np.maximum(b[0] - a, a - b[1]), 0.)
         ihlal = np.where(normal, dis(SAKIN_BANT), dis(ITME_BANT) if self.tur == "c2" else 0.) * duz
-        biten = self.rng.random(self.n) < np.clip(.06 * ihlal, 0, .25)
         ceza = .4 * np.minimum(ihlal, 5.) + normal * self.sakin_ceza * np.abs(artik).mean(1)
-        z_fark = np.abs(self.ayak_z - self.z_ref[self.faz.astype(int) % PERIYOT]).mean(1)
-        ceza += normal * duz * (self.komut[:, 0] == .15) * self.ayak_ceza * np.maximum(z_fark - .05, 0.)
+        # Salınan ayak hazır yürüyüşteki kadar kalkmalı: eksik kalan yükseklik (cm) cezalandırılır.
+        z = self.z_ref[self.faz.astype(int) % PERIYOT]
+        z_fark = (np.maximum(z - .08 - self.ayak_z, 0.) * (z > .9)).sum(1)
+        eksik = normal * duz * (self.komut[:, 0] == .15) * z_fark
+        ceza += self.ayak_ceza * eksik
+        biten = self.rng.random(self.n) < np.clip(.06 * ihlal, 0, .25)
         if normal.any():
             self.ist += .01 * (np.array([np.abs(artik[normal]).mean(), a[normal].mean(), a[~normal].max(initial=0),
                                          (ihlal > 0).mean(), z_fark[normal & (self.komut[:, 0] == .15)].mean()]) - self.ist)
@@ -71,7 +75,7 @@ def secenekler(p):
     p.add_argument("--tur", choices=("c1", "c2"), required=True)
     p.add_argument("--olu", type=float, default=.1, help="düzeltmenin ölü bölgesi (ONNX eylem birimi)")
     p.add_argument("--sakin-ceza", type=float, default=1., help="itme yokken düzeltme cezası")
-    p.add_argument("--ayak-ceza", type=float, default=1., help="itme yokken ayak yüksekliği sapması cezası (1/cm)")
+    p.add_argument("--ayak-ceza", type=float, default=3., help="itme yokken ayak yüksekliği sapması cezası (1/cm)")
 
 
 if __name__ == "__main__":

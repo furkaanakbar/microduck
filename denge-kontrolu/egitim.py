@@ -298,6 +298,7 @@ def main(ortam=Ortam, secenekler=lambda p: None, kur=lambda a: {}):
     p.add_argument("--entropi", type=float, default=.002, help="keşif ödülü; son aşamada 0")
     p.add_argument("--dogallik", type=float, default=.1, help="itme yokken düzeltme cezası")
     p.add_argument("--kuvvet-orani", type=float, default=1., help="devam ederken kuvvet sınırlarını ölçekler")
+    p.add_argument("--std", type=float, help="devam ederken keşif gürültüsünü bu değere ayarlar")
     p.add_argument("--devam", type=Path)
     p.add_argument("--cikti", type=Path, required=True)
     secenekler(p)
@@ -312,6 +313,8 @@ def main(ortam=Ortam, secenekler=lambda p: None, kur=lambda a: {}):
         k = torch.load(a.devam, weights_only=False)
         ajan.load_state_dict(k["ajan"]); opt.load_state_dict(k["opt"])
         o.fmax, adim, lr, gecen0 = k["fmax"] * a.kuvvet_orani, k["adim"], k["lr"], k["gecen"]
+    if a.std:
+        ajan.logstd.data.fill_(np.log(a.std))
     a.cikti.mkdir(parents=True, exist_ok=True)
     o.sifirla(np.arange(a.n))
     o.yenile(np.arange(a.n))
