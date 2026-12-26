@@ -18,21 +18,23 @@ ITME_BANT = (13.0, 17.2)       # cm; hazır robot dayanabildiği itmelerde 12,8-
 DONUS = 100                    # itmenin bitiminden sonra normal yürüyüşe dönüş süresi (adım)
 
 
-def ayak_referansi():
-    """Hazır yürüyüşte her fazdaki sol ve sağ ayak yüksekliği (cm)."""
+def ayak_referansi(olcum="z"):
+    """Hazır yürüyüşte her fazdaki sol ve sağ ayak yüksekliği (cm) ya da teması (0-1)."""
     z = np.zeros((PERIYOT, 2))
     with (CIKTI / "yuruyus_faz.csv").open() as f:
         for r in csv.DictReader(f):
-            if r["kontrol"] == "orijinal" and r["olcum"] in ("sol_z", "sag_z"):
-                z[int(r["faz"]), int(r["olcum"] == "sag_z")] = float(r["ort"])
+            if r["kontrol"] == "orijinal" and r["olcum"] in (f"sol_{olcum}", f"sag_{olcum}"):
+                z[int(r["faz"]), int(r["olcum"] == f"sag_{olcum}")] = float(r["ort"])
     # Eğitim ortamındaki faz sayacı ölçümdekinden yarım adım öndedir.
     return (z + np.roll(z, -1, 0)) / 2
 
 
 class DogalOrtam(Ortam):
-    def __init__(self, *a, tur="c2", olu=.1, sakin_ceza=1., ayak_ceza=3., **k):
+    def __init__(self, *a, tur="c2", olu=.1, sakin_ceza=1., ayak_ceza=3., temas_ceza=1., **k):
         self.tur, self.olu, self.sakin_ceza = tur, olu, sakin_ceza
         self.ayak_ceza, self.z_ref = ayak_ceza, ayak_referansi()
+        self.temas_ceza, t = temas_ceza, ayak_referansi("temas")
+        self.temas_ref, self.temas_kesin = t > .5, (t < .02) | (t > .98)
         self.ist = np.zeros(5)
         super().__init__(*a, **k)
 
@@ -58,6 +60,10 @@ class DogalOrtam(Ortam):
         z_fark = (np.maximum(z - .08 - self.ayak_z, 0.) * (z > .9)).sum(1)
         eksik = normal * duz * (self.komut[:, 0] == .15) * z_fark
         ceza += self.ayak_ceza * eksik
+        # Fazladan basış ya da erken kalkış, adım sıklığını bozar.
+        i = self.faz.astype(int) % PERIYOT
+        uyumsuz = ((self.f.temas > .5) != self.temas_ref[i]) & self.temas_kesin[i]
+        ceza += normal * duz * (self.komut[:, 0] == .15) * self.temas_ceza * uyumsuz.sum(1)
         biten = self.rng.random(self.n) < np.clip(.06 * ihlal, 0, .25)
         if normal.any():
             self.ist += .01 * (np.array([np.abs(artik[normal]).mean(), a[normal].mean(), a[~normal].max(initial=0),
@@ -76,7 +82,8 @@ def secenekler(p):
     p.add_argument("--olu", type=float, default=.1, help="düzeltmenin ölü bölgesi (ONNX eylem birimi)")
     p.add_argument("--sakin-ceza", type=float, default=1., help="itme yokken düzeltme cezası")
     p.add_argument("--ayak-ceza", type=float, default=3., help="itme yokken ayak yüksekliği sapması cezası (1/cm)")
+    p.add_argument("--temas-ceza", type=float, default=1., help="itme yokken hazır temas düzeninden sapma cezası")
 
 
 if __name__ == "__main__":
-    main(DogalOrtam, secenekler, lambda a: dict(tur=a.tur, olu=a.olu, sakin_ceza=a.sakin_ceza, ayak_ceza=a.ayak_ceza))
+    main(DogalOrtam, secenekler, lambda a: dict(tur=a.tur, olu=a.olu, sakin_ceza=a.sakin_ceza, ayak_ceza=a.ayak_ceza, temas_ceza=a.temas_ceza))

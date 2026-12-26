@@ -9,7 +9,7 @@ from grafikler import MUREKKEP, SOLUK, itme_bandi, oku, virgul, wilson
 from olcut import C2_USTU, SAKIN_ANLIK
 
 KOK = Path(__file__).resolve().parents[1] / "sonuclar/dogal"
-RENK = {"orijinal": "#d9662b", "gelismis": "#2a78d6", "c1": "#8a4fbf", "c2": "#1d8a55"}
+RENK = {"orijinal": "#d9662b", "gelismis": "#2a78d6", "c1": "#d1478f", "c2": "#1baf7a"}
 AD = {"orijinal": "A: orijinal", "gelismis": "B: geniş adımlı", "c1": "C1: geçici geniş adım", "c2": "C2: açıklığı koruyan"}
 YON = (("sag", "Sağa itme"), ("sol", "Sola itme"), ("on", "Öne itme"), ("arka", "Arkaya itme"))
 

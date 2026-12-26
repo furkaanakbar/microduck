@@ -159,7 +159,7 @@ def main():
         oz = [ozetle(y) for y in ys]
         satir += [dict(kontrol=k, kosu=i, **o) for i, o in enumerate(oz)]
         print(k, json.dumps({q: [round(float(np.mean([o[q] for o in oz])), 3), round(float(np.std([o[q] for o in oz])), 3)] for q in oz[0]}))
-        for alan in ("aciklik", "ileri_fark", "sol_z", "sag_z", "km_z", "roll", "pitch", *(f"{b}_aci" for b in BACAK_AD)):
+        for alan in ("aciklik", "ileri_fark", "sol_z", "sag_z", "sol_temas", "sag_temas", "km_z", "roll", "pitch", *(f"{b}_aci" for b in BACAK_AD)):
             faz += [dict(kontrol=k, olcum=alan, faz=f, ort=round(o, 3), std=round(s, 3), min=round(lo, 3), maks=round(hi, 3))
                     for f, (o, s, lo, hi) in enumerate(faz_ortalamasi(ys, alan))]
     for ad, s in (("yuruyus_ozet", satir), ("yuruyus_faz", faz)):
