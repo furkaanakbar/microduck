@@ -100,6 +100,17 @@ class Ortam:
         self.gurultu = .7 if rastgele else 0.
         self._banka()
 
+    # --- türetilen eğitimlerin değiştirebildiği noktalar --------------------------
+    def suz(self, artik):
+        return artik
+
+    def ek_odul(self, artik, sakin, aktif):
+        """(ek ödül, ihlal nedeniyle biten koşular)"""
+        return 0., np.zeros(self.n, bool)
+
+    def bicim_uygun(self):
+        return np.ones(self.n, bool)
+
     # --- hazır politika ---------------------------------------------------------
     def olc(self):
         f = self.f
@@ -224,7 +235,7 @@ class Ortam:
         self.kapi_acik += np.clip((self.kapi_kalan > 0) - self.kapi_acik, -.04, .5)
 
     def adim(self, artik, kestirim):
-        artik = np.clip(artik * OLCEK, -SINIR, SINIR)
+        artik = self.suz(np.clip(artik * OLCEK, -SINIR, SINIR))
         if self.kapi:
             self.kapi_guncelle(kestirim)
             artik = artik * self.kapi_acik[:, None]
@@ -249,12 +260,15 @@ class Ortam:
         odul = (.5 + np.exp(-ev / np.where(aktif, .008, .003)) + np.exp(-(self.egim / 11) ** 2) + .5 * np.exp(-(yh / .35) ** 2)
                 - .3 * np.minimum(np.abs(vr[:, 1]) / .15, 3) * ~aktif
                 - (.02 + self.dogallik * sakin) * (artik ** 2).mean(1) - .10 * ((artik - self.art_onceki) ** 2).mean(1)
-                - .02 * (self.f.tork ** 2).mean(1)) * .1 - 2. * dustu
+                - .02 * (self.f.tork ** 2).mean(1))
+        ek, ihlal = self.ek_odul(artik, sakin, aktif)
+        dustu = dustu | ihlal
+        odul = (odul + ek) * .1 - 2. * dustu
         self.art_onceki = artik
         bitti = self.t >= self.bas + self.sure + 190
         son = dustu | bitti
         zorlu = son & (self.guc > .85 * self.fmax[self.hucre_y, self.hucre_n]) & (self.sure >= 50)
-        iyi = bitti & ~dustu & (np.linalg.norm(self.vf - self.komut[:, :2] * [HIZ_ORANI, 1], axis=1) < .07)
+        iyi = bitti & ~dustu & (np.linalg.norm(self.vf - self.komut[:, :2] * [HIZ_ORANI, 1], axis=1) < .07) & self.bicim_uygun()
         for i in np.flatnonzero(zorlu):
             y, k = self.hucre_y[i], self.hucre_n[i]
             self.oran[y, k] += .04 * (iyi[i] - self.oran[y, k])
@@ -274,7 +288,7 @@ def kaydet(yol, ajan, ek):
     np.savez_compressed(yol, **d, ayar=json.dumps(ek))
 
 
-def main():
+def main(ortam=Ortam, secenekler=lambda p: None, kur=lambda a: {}):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--n", type=int, default=768)
     p.add_argument("--ufuk", type=int, default=24)
@@ -286,9 +300,11 @@ def main():
     p.add_argument("--kuvvet-orani", type=float, default=1., help="devam ederken kuvvet sınırlarını ölçekler")
     p.add_argument("--devam", type=Path)
     p.add_argument("--cikti", type=Path, required=True)
+    secenekler(p)
     a = p.parse_args()
+    ek = kur(a)
     torch.manual_seed(a.tohum)
-    o = Ortam(a.n, a.tohum, a.kapi, dogallik=a.dogallik)
+    o = ortam(a.n, a.tohum, a.kapi, dogallik=a.dogallik, **ek)
     ajan = Ajan()
     opt = torch.optim.Adam(ajan.parameters(), 1e-3)
     lr, adim, gecen0 = 1e-3, 0, 0.
@@ -354,12 +370,12 @@ def main():
             kay = dict(adim=adim, sn=round(gecen0 + time.time() - t0), odul=round(torch.stack(R).mean().item(), 4),
                        dusme=round(float(dusen / max(1, biten)), 3), std=round(ajan.logstd.exp().mean().item(), 3), lr=round(lr, 6),
                        fmax=o.fmax.round(1).tolist(), oran=o.oran.round(2).tolist(),
-                       kestirim_N=round(float(4 * gz[:2].mean()), 2), kestirim_v=round(float(gz[2:].mean() / 3), 3))
+                       kestirim_N=round(float(4 * gz[:2].mean()), 2), kestirim_v=round(float(gz[2:].mean() / 3), 3), **getattr(o, "izle", dict)())
             with (a.cikti / "ilerleme.jsonl").open("a") as f:
                 f.write(json.dumps(kay) + "\n")
         if time.time() - son_kayit > 240 or time.time() - t0 >= a.dakika * 60:
             son_kayit = time.time()
-            kaydet(a.cikti / f"adim_{adim:010d}.npz", ajan, dict(adim=adim, kapi=a.kapi, fmax=o.fmax.tolist()))
+            kaydet(a.cikti / f"adim_{adim:010d}.npz", ajan, dict(adim=adim, kapi=a.kapi, fmax=o.fmax.tolist(), **ek))
             torch.save(dict(ajan=ajan.state_dict(), opt=opt.state_dict(), fmax=o.fmax, adim=adim, lr=lr,
                             gecen=gecen0 + time.time() - t0), a.cikti / "son.pt")
 

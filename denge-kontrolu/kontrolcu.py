@@ -42,7 +42,9 @@ class GelismisRobot(OrijinalRobot):
         super().__init__()
         with np.load(model, allow_pickle=False) as z:
             self.gozleyici, self.aktor = Ag(z, "gozleyici"), Ag(z, "aktor")
-            self.kapili = bool(json.loads(str(z["ayar"]))["kapi"])
+            ayar = json.loads(str(z["ayar"]))
+        self.kapili = bool(ayar["kapi"])
+        self.olu = ayar.get("olu", 0.)      # bundan küçük düzeltme sıfır sayılır (ONNX eylem birimi)
         m = self.mj.model
         self._qa = m.jnt_qposadr[m.actuator_trnid[:, 0]]
         self._va = m.jnt_dofadr[m.actuator_trnid[:, 0]]
@@ -75,6 +77,7 @@ class GelismisRobot(OrijinalRobot):
         k = self.gozleyici(x)
         self.kestirim = k * [4, 4, 1 / 3, 1 / 3]
         artik = np.clip(OLCEK * self.aktor(np.concatenate((x, k))), -SINIR, SINIR)
+        artik = np.sign(artik) * np.maximum(np.abs(artik) - self.olu, 0.)
         if self.kapili:
             F = np.linalg.norm(self.kestirim[:2])
             if F > KAPI_AC or (F > KAPI_KAPA and self.kapi_kalan > 0):
