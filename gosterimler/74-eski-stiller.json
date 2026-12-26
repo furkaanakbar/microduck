@@ -1,0 +1,16 @@
+{
+ "ad": "Eski stil denemeleri (karşılaştırma için)",
+ "komut": [
+  "yuruyus-stilleri/gosterim.py",
+  "normal",
+  "subay-eski",
+  "mizahi-eski"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}
