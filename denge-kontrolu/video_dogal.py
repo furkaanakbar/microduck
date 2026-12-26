@@ -44,7 +44,7 @@ def tablo(s, robotlar, deneyler, notlar):
     ort = lambda r: [float(x["sonra_ort"]) for x in s if x["kontrol"] == r and float(x["kuvvet_N"]) == 0]
     satir(y, "Normal yürüyüşte ayak açıklığı", [f"{tr(np.mean(ort(r)), '.1f')} cm" for r in robotlar])
     for i, (yn, f) in enumerate(deneyler[:3]):
-        satir(y + 66 * (i + 1), f"{tr(f)} N {YON_AD[yn]}: dayandı / doğal kaldı",
+        satir(y + 66 * (i + 1), f"{tr(f)} N {YON_AD[yn]}: dayandı / doğala döndü",
               [f"{say(s, r, yn, f, 'basari')} / {say(s, r, yn, f, 'kabul_c1')}" for r in robotlar], 26)
     for i, n in enumerate(notlar):
         c.text((120, 860 + 36 * i), n, font=yazi(22), fill=SOLUK)
@@ -77,7 +77,7 @@ def main():
     if a.tablo:
         f.dur(tablo(s, a.tablo, [d for d in deneyler if d[1]], [
             ornek, "Dayandı: düşmeme, 3 s içinde kararlı yürüyüşe dönme ve 3 s daha yürüme.",
-            "Doğal kaldı: ayrıca açıklık ±%5, adım sıklığı, ayak kaldırma, hız ve eklem açıları hazır yürüyüşün sınırlarında.",
+            "Doğala döndü: itmeden önce ve sonra açıklık ±%5, adım sıklığı, ayak kaldırma, hız ve eklem açıları ölçüt sınırlarında.",
             "Robot modeli, motor sınırları, kütle ve sürtünme bütün sistemlerde aynıdır. Sonuçlar simülasyona aittir."]), 8)
     f.v.kapat()
 
