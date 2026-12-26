@@ -2,13 +2,7 @@
 from referans import Stil
 
 MANKEN = Stil(
-    ad="manken", baslik="MANKEN YÜRÜYÜŞÜ", periyot=.80, hiz=.18, aciklik=.075, destek=.54,
-    salinim=((.35, -.02, .022, .022, -.10), (.62, .03, .024, .022, 0.), (.85, .062, .012, .004, .06)),
-    yukselme=.024, one_egim=-.02, yanal=.016, yatma=.14, donme=.17, ziplama=.002,
-    boyun=(-.10, 0., 0.), bas_on=(.05, 0., 0.), bas_donme=(0., .16, 1.57), bas_yatma=(0., 0., 0.))
-
-MANKEN2 = Stil(
-    ad="manken2", baslik="MANKEN YÜRÜYÜŞÜ", periyot=.84, hiz=.20, aciklik=.050, destek=.54,
+    ad="manken", baslik="MANKEN YÜRÜYÜŞÜ", periyot=.84, hiz=.20, aciklik=.050, destek=.54,
     salinim=((.35, -.02, .022, .030, -.10), (.62, .03, .024, .028, 0.), (.85, .072, .012, .004, .06)),
     yukselme=.025, one_egim=-.02, yanal=.012, yatma=.18, donme=.19, ziplama=.002,
     boyun=(-.10, 0., 0.), bas_on=(.05, 0., 0.), bas_donme=(0., .19, 1.57), bas_yatma=(0., -.10, 0.))
@@ -25,4 +19,4 @@ MIZAHI = Stil(
     yukselme=-.010, one_egim=.08, yanal=.028, yatma=.16, donme=.10, ziplama=.006,
     boyun=(.25, .16, 0.), bas_on=(-.25, .16, 1.0), bas_donme=(0., .30, 0.), bas_yatma=(0., .25, 1.57))
 
-STILLER = {s.ad: s for s in (MANKEN, MANKEN2, SUBAY, MIZAHI)}
+STILLER = {s.ad: s for s in (MANKEN, SUBAY, MIZAHI)}

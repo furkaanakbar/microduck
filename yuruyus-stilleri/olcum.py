@@ -1,6 +1,6 @@
 """Yürüyüş biçiminin ölçümü ve bağımsız doğrulama.
 
-    python olcum.py --stil normal manken --tohum 880101 880102 --cikti ../sonuclar/stil/kabul.csv
+    python olcum.py --stil normal manken --tohum 880301 880302 --cikti ../sonuclar/stil/kabul.csv
 
 Her koşu: hazır politikayla yürürken alınmış başlangıç durumu (27 farklı faz), 1,5 s durma, stile
 geçiş, 12 s yürüyüş, 2,5 s duruş. Biçim ölçümleri geçişten 2 s sonra başlar. Temaslar 500 Hz okunur.
@@ -134,6 +134,8 @@ class Bicim:
             return r
         b = [basma(0), basma(1)]
         sira = sorted([(j, 0) for j in b[0]] + [(j, 1) for j in b[1]])
+        # aynı ayağın üst üste basması yeni adım değildir; ayrıca raporlanır
+        yeni = sum(i != i2 for (_, i), (_, i2) in zip(sira[1:], sira)) + bool(sira)
         acik, boy = [], []
         for (j, i), (_, i2) in zip(sira[1:], sira):
             if i == i2:
@@ -152,7 +154,7 @@ class Bicim:
         diz = [q[:, ij[f"{t}_knee"]][~temas[:, i]] for i, t in enumerate(("left", "right"))]
         return dict(hiz_m_s=float(np.linalg.norm(yol) / T), aciklik_cm=100 * ort(acik),
                     aciklik_ss_cm=100 * float(np.std(acik)) if acik else np.nan, adim_boyu_cm=100 * ort(boy),
-                    adim_sikligi_Hz=len(sira) / T, destek_orani=float(temas.mean()),
+                    adim_sikligi_Hz=yeni / T, ikinci_basma_orani=1 - yeni / max(len(sira), 1), destek_orani=float(temas.mean()),
                     cift_destek=float(temas.all(1).mean()), ucus=float((~temas.any(1)).mean()),
                     ayak_kalkma_mm=1000 * ort([np.percentile(a[:, 9 + i], 98) for i in range(2)]),
                     ileri_uzanma_cm=100 * ort([np.percentile(u, 97.5) if len(u) else np.nan for u in uz]),
@@ -220,7 +222,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--stil", nargs="+", default=["normal", *STILLER], choices=["normal", *STILLER, *ESKI])
     p.add_argument("--model", type=Path, help="tek stil için denenecek ağırlık dosyası")
-    p.add_argument("--tohum", type=int, nargs="+", default=[880101, 880102])
+    p.add_argument("--tohum", type=int, nargs="+", default=[880301, 880302])
     p.add_argument("--adet", type=int, default=27)
     p.add_argument("--is", dest="isp", type=int, default=4)
     p.add_argument("--cikti", type=Path)
