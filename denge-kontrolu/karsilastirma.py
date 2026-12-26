@@ -1,10 +1,12 @@
-"""Yan yana canlı MuJoCo karşılaştırması: orijinal ve geliştirilmiş robot.
+"""Yan yana canlı MuJoCo karşılaştırması: aynı itme altında iki kontrol sistemi.
 
 İki bağımsız fizik simülasyonu aynı başlangıç durumundan, aynı kuvvetle ve kilitli adımla
 ilerler. Ekrandaki bütün değerler o anki simülasyon durumundan okunur.
 
     python karsilastirma.py                       canlı pencere
     python karsilastirma.py --yon on --kuvvet 4   başka bir deney
+    python karsilastirma.py --sag c2              doğal yürüyüşü koruyan kontrol
+    python karsilastirma.py --sol gelismis --sag c2   geniş ve doğal yürüyüş
     python karsilastirma.py --kaydet video.mp4    aynı ekranı 1080p/50 fps kaydeder
 
 Pencere tuşları: Boşluk duraklat, R baştan, ←→↑↓ itme yönü, +/- kuvvet, N sonraki başlangıç, Esc çıkış.
@@ -30,7 +32,15 @@ G, Y = 1920, 1080
 BAS, SAHNE, PANEL = 84, 556, 236           # başlık, 3B görüntü, sayısal panel yüksekliği
 ZEMIN, KART, CIZGI = (17, 21, 28), (26, 32, 42), (52, 62, 78)
 YAZI, SOLUK = (236, 240, 246), (150, 162, 178)
-RENK = ((240, 146, 74), (72, 178, 232))    # orijinal, geliştirilmiş
+_M = Path(__file__).resolve().parent / "model"
+# ad: başlık, alt başlık, grafik adı, renk, model dosyası
+ROBOTLAR = {
+    "orijinal": ("ORİJİNAL YÜRÜYÜŞ POLİTİKASI", "Hazır ONNX modeli, ek denge kontrolü yok", "orijinal", (240, 146, 74), None),
+    "gelismis": ("GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Aynı ONNX modeli + öğrenilmiş denge katmanı", "geliştirilmiş", (72, 178, 232), _M / "denge_politikasi.npz"),
+    "c1": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "C1: aynı ONNX modeli + denge katmanı, itmede geçici geniş adım atabilir", "C1", (95, 196, 138), _M / "dogal_c1.npz"),
+    "c2": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "C2: aynı ONNX modeli + denge katmanı, ayak açıklığını itmede de korur", "C2", (95, 196, 138), _M / "dogal_c2.npz"),
+}
+RENK = tuple(ROBOTLAR[k][3] for k in ("orijinal", "gelismis"))
 KUVVET = (236, 72, 84)
 DURUM_RENK = {"NORMAL YÜRÜYÜŞ": (84, 98, 118), "KARARLI YÜRÜYÜŞE DÖNDÜ": (36, 140, 88), "DÜŞTÜ": (196, 40, 52),
               "DENGE BOZULUYOR": (200, 96, 24), "DIŞ KUVVET ETKİSİNDE": (150, 60, 92),
@@ -73,8 +83,9 @@ def govde_carpismasi(sim):
 class Taraf:
     """Bir robot: koşusu, ölçümleri ve kamerası."""
 
-    def __init__(self, sim, sira):
-        self.sim, self.sira = sim, sira
+    def __init__(self, sim, tur):
+        self.sim, self.renk = sim, ROBOTLAR[tur][3]
+        self.egri = ROBOTLAR[tur][2]
         m = sim.mj.model
         m.vis.global_.offwidth, m.vis.global_.offheight = G // 2, SAHNE
         m.vis.rgba.haze[:] = (.86, .89, .93, 1.)
@@ -112,6 +123,18 @@ class Taraf:
                         g.matid = -1
                         g.rgba[:] = (.35 + .1 * o, .60 + .1 * o, .82 + .18 * o, 1.)
                         g.emission = .25 * o
+        # Ayak açıklığı ölçüsü: gövde yönüne dik eksende, ayakların 11 cm önünde, zeminde.
+        ileri = np.cross(self.tel.yan, (0, 0, 1))
+        o = np.r_[self.tel.orta[:2], .004] + .11 * ileri
+        y = self.son["aciklik_cm"] / 200 * self.tel.yan
+        for p, q in ((o - y, o + y), (o - y - .02 * ileri, o - y + .02 * ileri), (o + y - .02 * ileri, o + y + .02 * ileri)):
+            g = s.geoms[s.ngeom]
+            mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_CAPSULE, np.zeros(3), np.zeros(3), np.eye(3).ravel(),
+                                np.array([.98, .82, .12, 1.], np.float32))
+            mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, .0035, p, q)
+            g.emission = .6
+            s.ngeom += 1
+        self.olcu = self.izdusum(s, o)
         F = k.aktif_F
         if np.linalg.norm(F) > 0:
             p = d.xipos[k.uygulanan_govde]
@@ -140,11 +163,14 @@ class Taraf:
 class Ekran:
     def __init__(self, a):
         self.a = a
-        A, B = sessiz(OrijinalRobot), sessiz(GelismisRobot, a.model) if a.model else sessiz(GelismisRobot)
-        self.durumlar = baslangiclar(A, a.tohum)
-        for s in (A, B):
+        kur = lambda ad, model: sessiz(OrijinalRobot) if ad == "orijinal" else sessiz(GelismisRobot, model or ROBOTLAR[ad][4])
+        sim = kur(a.sol, None), kur(a.sag, a.model)
+        self.durumlar = baslangiclar(sessiz(OrijinalRobot), a.tohum)
+        self.taraf = []
+        for s, ad in zip(sim, (a.sol, a.sag)):
+            s.ad = ad
             govde_carpismasi(s)
-        self.taraf = [Taraf(A, 0), Taraf(B, 1)]
+            self.taraf.append(Taraf(s, ad))
         self.basla()
 
     def basla(self):
@@ -180,23 +206,23 @@ class Ekran:
         a = self.a
         im = Image.new("RGB", (G, Y), ZEMIN)
         c = ImageDraw.Draw(im)
-        for i, (ad, alt) in enumerate((("ORİJİNAL YÜRÜYÜŞ POLİTİKASI", "Hazır ONNX modeli, ek denge kontrolü yok"),
-                                       ("GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Aynı ONNX modeli + öğrenilmiş denge katmanı"))):
+        for i, (tur, T) in enumerate(zip((a.sol, a.sag), self.taraf)):
+            ad, alt = ROBOTLAR[tur][:2]
             x = i * G // 2
-            c.rectangle((x + 24, 18, x + 31, 66), fill=RENK[i])
+            c.rectangle((x + 24, 18, x + 31, 66), fill=T.renk)
             c.text((x + 46, 14), ad, font=yazi(25, True), fill=YAZI)
             c.text((x + 46, 47), alt, font=yazi(17), fill=SOLUK)
             y = BAS + SAHNE
             c.rectangle((x, y, x + G // 2, y + PANEL), fill=KART)
-            for k, (b, ad2) in enumerate(((24, "IMU"), (290, "YÜRÜYÜŞ"), (610, "BACAK MOTORLARI (hedef düzeltmesi)" if i else "BACAK MOTORLARI"))):
-                c.text((x + b, y + 12), ad2, font=yazi(14, True), fill=RENK[i])
+            for k, (b, ad2) in enumerate(((24, "IMU"), (290, "YÜRÜYÜŞ"), (610, "BACAK MOTORLARI (hedef düzeltmesi)" if tur != "orijinal" else "BACAK MOTORLARI"))):
+                c.text((x + b, y + 12), ad2, font=yazi(14, True), fill=T.renk)
         c.line((G // 2, 0, G // 2, BAS + SAHNE + PANEL), fill=CIZGI, width=2)
         self.gy = (BAS + SAHNE + PANEL + 38, Y - 42)
-        self.gx = ((70, 630), (706, 1266), (1342, 1896))
-        self.sinir = ((0, 70), (-.35, .65), (0, max(4., 1.25 * a.kuvvet)))
+        self.gx = ((62, 470), (540, 948), (1018, 1426), (1488, 1896))
+        self.sinir = ((0, 70), (0, 40), (-.35, .65), (0, max(4., 1.25 * a.kuvvet)))
         for (x0, x1), (lo, hi), ad, isaret in zip(self.gx, self.sinir, (
-                "Gövde eğimi (derece)", "İleri hız, 0,54 s ortalama (m/s)", "Dış kuvvet ve gözleyici kestirimi (N)"),
-                ((0, 30, 60), (-.2, 0, .2, .4, .6), None)):
+                "Gövde eğimi (°)", "Ayak açıklığı (cm)", "İleri hız, 0,54 s ort. (m/s)", "Dış kuvvet (N)"),
+                ((0, 30, 60), (0, 10, 16, 26, 35), (-.2, 0, .2, .4, .6), None)):
             c.text((x0, self.gy[0] - 28), ad, font=yazi(16, True), fill=YAZI)
             for v in isaret or np.arange(0, hi, 1 if hi < 6 else 2):
                 yy = self._y(v, lo, hi)
@@ -204,7 +230,7 @@ class Ekran:
                 c.text((x0 - 8, yy), f"{v:g}".replace(".", ","), font=yazi(13), fill=SOLUK, anchor="rm")
             for t in range(0, 8):
                 c.text((self._x(t, x0, x1), self.gy[1] + 6), f"{t}", font=yazi(13), fill=SOLUK, anchor="ma")
-            c.text((x1, self.gy[1] + 22), "itme başlangıcından itibaren süre (s)", font=yazi(12), fill=SOLUK, anchor="ra")
+            c.text((x1, self.gy[1] + 22), "itme başlangıcından itibaren (s)", font=yazi(12), fill=SOLUK, anchor="ra")
             b0, b1 = self._x(0, x0, x1), self._x(ITME, x0, x1)
             if a.kuvvet:
                 ust = Image.new("RGB", (int(b1 - b0), self.gy[1] - self.gy[0]), (60, 32, 42))
@@ -242,6 +268,11 @@ class Ekran:
                 w = c.textlength(s, font=yazi(24, True)) / 2 + 10
                 c.rounded_rectangle((px - w, py - 19, px + w, py + 19), 6, fill=KUVVET)
                 c.text((px, py), s, font=yazi(24, True), fill=(255, 255, 255), anchor="mm")
+            s = f"{r['aciklik_cm']:.1f} cm".replace(".", ",")
+            px, py = np.clip(T.olcu[0], 80, G // 2 - 80) + x, min(T.olcu[1] + 30, SAHNE - 18) + BAS
+            w = c.textlength(s, font=yazi(20, True)) / 2 + 9
+            c.rounded_rectangle((px - w, py - 15, px + w, py + 15), 5, fill=(250, 210, 40))
+            c.text((px, py), s, font=yazi(20, True), fill=(20, 20, 20), anchor="mm")
             self._panel(c, T, x, y)
         c.line((G // 2, 0, G // 2, BAS + SAHNE + PANEL), fill=CIZGI, width=2)
         # orta bilgi
@@ -272,9 +303,9 @@ class Ekran:
         for q, a_ in enumerate("xyz"):
             c.text((x + 156 + 52 * q, y + 38 + 24 * 5), v(f"{r['gyro_' + a_]:.1f}"), font=yazi(14, True), fill=YAZI, anchor="ra")
             c.text((x + 156 + 52 * q, y + 38 + 24 * 6), v(f"{r['ivme_' + a_]:.1f}"), font=yazi(14, True), fill=YAZI, anchor="ra")
-        satir(290, 0, "Hedef hız komutu", f"{T.kosu.vx:.2f} m/s", 280)
-        satir(290, 1, "Ölçülen hız", f"{r['hiz_ort']:.2f} m/s", 280)
-        satir(290, 2, "Yana sapma", f"{100 * r['sapma_yanal']:+.0f} cm", 280)
+        satir(290, 0, "Ayak açıklığı", f"{r['aciklik_cm']:.1f} cm", 280, (250, 210, 40))
+        satir(290, 1, "Hız: komut / ölçülen", f"{T.kosu.vx:.2f} / {r['hiz_ort']:.2f}", 280)
+        satir(290, 2, "Yürüyüş fazı", f"{r['faz'] + 1}/27", 280)
         satir(290, 3, "Dış kuvvet", f"{r['F']:.1f} N", 280, (255, 120, 130) if r["F"] else YAZI)
         yy = y + 38 + 24 * 4
         for j, (ad, k) in enumerate((("Sol ayak", "sol_temas"), ("Sağ ayak", "sag_temas"))):
@@ -284,10 +315,12 @@ class Ekran:
             c.text((x + 524, yy + 24 * j + 10), "destek" if t else "salınım", font=yazi(14, True), fill=YAZI, anchor="mm")
         if hasattr(T.sim, "kestirim"):
             F = np.hypot(r["kestirilen_F_ileri"], r["kestirilen_F_sol"])
-            satir(290, 6, "Kestirilen kuvvet", f"{F:.1f} N", 280, RENK[1] if r["algi"] else YAZI)
-            satir(290, 7, "Denge katmanı", "etkin", 280, RENK[1])
+            satir(290, 6, "Kestirim / düzeltme", f"{F:.1f} N / {r['etkinlik_deg']:.0f}°", 280, T.renk if r["algi"] else YAZI)
         else:
             satir(290, 6, "Denge katmanı", "yok", 280, SOLUK)
+        if T.kosu.kuvvet:
+            sure = f"{T.tel.toparlanma:.2f} s" if T.tel.toparlanma else "düştü" if T.kosu.dustu else "sürüyor" if r["t"] > ITME else "-"
+            satir(290, 7, "Toparlanma süresi", sure, 280, T.renk if T.tel.toparlanma else YAZI)
         # motorlar: ad, hedef, ölçülen, tork, düzeltme çubuğu
         for kx, b in ((790, "hedef°"), (845, "açı°"), (900, "Nm")):
             c.text((x + kx, y + 34), b, font=yazi(12), fill=SOLUK, anchor="ra")
@@ -297,34 +330,37 @@ class Ekran:
             etkin = abs(duz[i]) > .02
             if etkin:
                 g = int(min(1., abs(duz[i]) / .4) * 122)
-                c.rectangle((x + 604, yy, x + 604 + g, yy + 15), fill=(24, 84, 128))
+                c.rectangle((x + 604, yy, x + 604 + g, yy + 15), fill=tuple(int(.5 * q) for q in T.renk))
             c.text((x + 610, yy), MOTOR_AD[ad], font=yazi(13, etkin), fill=YAZI if etkin else SOLUK)
             for kx, val, bicim in ((790, np.degrees(r[ad + "_hedef"]), ".0f"), (845, np.degrees(r[ad + "_aci"]), ".0f"), (900, r[ad + "_tork"], ".1f")):
                 c.text((x + kx, yy), v(format(val, bicim)), font=yazi(13), fill=YAZI, anchor="ra")
             if etkin:
-                c.text((x + 950, yy), f"{np.degrees(duz[i]):+.0f}°", font=yazi(13, True), fill=RENK[1], anchor="ra")
+                c.text((x + 950, yy), f"{np.degrees(duz[i]):+.0f}°", font=yazi(13, True), fill=T.renk, anchor="ra")
 
     def _grafik(self, c):
         for gi, ((x0, x1), (lo, hi)) in enumerate(zip(self.gx, self.sinir)):
             seriler = []
-            for i, T in enumerate(self.taraf):
+            for T in self.taraf:
                 s = T.tel.satirlar
-                if gi < 2:
-                    seriler.append(([(r["t"], r[("egim", "hiz_ort")[gi]]) for r in s], RENK[i]))
-                elif i == 1:
+                if gi < 3:
+                    a = ("egim", "aciklik_cm", "hiz_ort")[gi]
+                    # Düşen robotun ayak açıklığı anlamsızdır; eğri düşme anında biter.
+                    seriler.append(([(r["t"], r[a]) for r in s if gi != 1 or r["durum"] != "DÜŞTÜ"], T.renk))
+                elif T is self.taraf[1]:
                     seriler.append(([(r["t"], r["F"]) for r in s], KUVVET))
                     if hasattr(T.sim, "kestirim"):
-                        seriler.append(([(r["t"], np.hypot(r["kestirilen_F_ileri"], r["kestirilen_F_sol"])) for r in s], RENK[1]))
+                        seriler.append(([(r["t"], np.hypot(r["kestirilen_F_ileri"], r["kestirilen_F_sol"])) for r in s], T.renk))
             for s, renk in seriler:
                 p = [(self._x(t, x0, x1), self._y(v, lo, hi)) for t, v in s]
                 if len(p) > 1:
                     c.line(p, fill=renk, width=3, joint="curve")
-        x0, x1 = self.gx[0]
-        for ad, renk, xx in (("orijinal", RENK[0], 440), ("geliştirilmiş", RENK[1], 560)):
-            c.text((x0 + xx, self.gy[0] - 27), ad, font=yazi(14, True), fill=renk, anchor="ra")
-        x1 = self.gx[2][1]
+        A, B = self.taraf
+        for x0, x1 in self.gx[:2]:
+            c.text((x1, self.gy[0] - 27), B.egri, font=yazi(14, True), fill=B.renk, anchor="ra")
+            c.text((x1 - 14 - c.textlength(B.egri, font=yazi(14, True)), self.gy[0] - 27), A.egri, font=yazi(14, True), fill=A.renk, anchor="ra")
+        x1 = self.gx[3][1]
         c.text((x1 - 90, self.gy[0] - 27), "gerçek", font=yazi(14, True), fill=KUVVET, anchor="ra")
-        c.text((x1, self.gy[0] - 27), "kestirim", font=yazi(14, True), fill=RENK[1], anchor="ra")
+        c.text((x1, self.gy[0] - 27), "kestirim", font=yazi(14, True), fill=B.renk, anchor="ra")
 
     def csv_yaz(self, yol):
         """14 motor dahil bütün ham ölçümler."""
@@ -409,7 +445,9 @@ def pencere(ekran):
             saat[0] += DT
         else:
             saat[0] = time.perf_counter()
-        if dur[0] or ekran.bitti:
+        if ekran.bitti and a.bir_kez and time.perf_counter() > saat[0] + 1.5:
+            break
+        if dur[0] or ekran.bitti and not a.bir_kez:
             saat[0] = time.perf_counter()
         kare = ekran.kare()
         glfw.make_context_current(p)
@@ -433,7 +471,10 @@ def ayarlar(argv=None):
     p.add_argument("--nokta", choices=("govde", "eski"), default="govde")
     p.add_argument("--tohum", type=int, default=990101)
     p.add_argument("--kosu", type=int, default=0, help="0-26: başlangıç durumu (yürüyüş fazı)")
-    p.add_argument("--model", type=Path)
+    p.add_argument("--sol", choices=list(ROBOTLAR), default="orijinal", help="soldaki robot")
+    p.add_argument("--sag", choices=list(ROBOTLAR), default="gelismis", help="sağdaki robot")
+    p.add_argument("--model", type=Path, help="sağdaki robot için başka bir ağırlık dosyası")
+    p.add_argument("--bir-kez", action="store_true", help="koşu bitince pencereyi kapatır")
     p.add_argument("--kaydet", type=Path, help="pencere yerine MP4 üretir")
     p.add_argument("--csv", type=Path, help="ham ölçümleri yazar")
     return p.parse_args(argv)

@@ -1,0 +1,20 @@
+{
+ "ad": "İtme: geniş ve doğal yürüyüş yan yana",
+ "komut": [
+  "denge-kontrolu/karsilastirma.py",
+  "--sol",
+  "gelismis",
+  "--sag",
+  "c2"
+ ],
+ "gerekli": [
+  "denge-kontrolu/model/dogal_c2.npz"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

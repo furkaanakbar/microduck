@@ -1,0 +1,18 @@
+{
+ "ad": "İtme: orijinal ve doğal yürüyüşü koruyan kontrol",
+ "komut": [
+  "denge-kontrolu/karsilastirma.py",
+  "--sag",
+  "c2"
+ ],
+ "gerekli": [
+  "denge-kontrolu/model/dogal_c2.npz"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

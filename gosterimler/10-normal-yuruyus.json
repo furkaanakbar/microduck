@@ -1,0 +1,8 @@
+{
+ "ad": "Normal yürüyüş (hazır ONNX politikası)",
+ "komut": [
+  "sunum.py",
+  "normal"
+ ],
+ "calistirici": "mjpython"
+}
