@@ -82,7 +82,7 @@ def ciz(yol, model=None):
     ok([(14.15, 2.35), (14.15, 1.7), (1.95, 1.7), (1.95, 2.35)], etiket="kapalı çevrim geri besleme", yer=(8, 1.7))
     ax.text(.4, 1.05, "Fark yalnızca denetimdedir: robot modeli, motor kazancı, tork sınırı, hedef hız sınırı, kütle ve zemin iki robotta aynıdır.\n"
             "PPO yalnızca eğitimde kullanıldı; çalışırken ağların ağırlıkları sabittir."
-            + (" Ayak açıklığı, ayak kaldırma ve temas düzeni eğitimde kısıt ve cezayla korundu." if dogal else ""), fontsize=11, color=SOLUK, va="center", linespacing=1.5)
+            + (" Ayak açıklığı, ayak kaldırma, temas düzeni ve eklem açıları eğitimde kısıt ve cezayla korundu." if dogal else ""), fontsize=11, color=SOLUK, va="center", linespacing=1.5)
     yol.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(yol, dpi=150, facecolor="white")
     fig.savefig(yol.with_suffix(".pdf"), facecolor="white")
