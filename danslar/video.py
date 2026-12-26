@@ -132,8 +132,9 @@ def ag(yol):
                 c.text((x + 46, 50), ("Motorlara yalnızca dans planı gidiyor", "Plan + öğrenilmiş düzeltme (PPO)")[i], font=yazi(17), fill=SOLUK)
                 d, renk = ("DÜŞTÜ", KIRMIZI) if k.dustu else ("AYAKTA", YESIL)
                 w = c.textlength(d, font=yazi(24, True))
-                c.rounded_rectangle((x + 20, 108, x + 48 + w, 152), 8, fill=renk)
-                c.text((x + 34, 130), d, font=yazi(24, True), fill=(255, 255, 255), anchor="lm")
+                xd = x + (20 if i == 0 else G // 2 - 48 - w)      # ortadaki dans adının altında kalmasın
+                c.rounded_rectangle((xd, 108, xd + 28 + w, 152), 8, fill=renk)
+                c.text((xd + 14, 130), d, font=yazi(24, True), fill=(255, 255, 255), anchor="lm")
                 y = 90 + 760 + 24
                 for j, (a, b) in enumerate((("Gövde eğimi", f"{r['egim']:.0f}°"), ("Roll / Pitch", f"{r['roll']:+.0f}° / {r['pitch']:+.0f}°"),
                                             ("Gövde yüksekliği", f"{100 * r['z']:.1f} cm"), ("Ayak teması (sol / sağ)", " / ".join("yerde" if r[q] else "havada" for q in ("sol", "sag"))))):
