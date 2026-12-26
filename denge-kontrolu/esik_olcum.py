@@ -20,6 +20,8 @@ def robot(ad):
     from kontrolcu import GelismisRobot, GeriBeslemesiz
     if ad == "geri-beslemesiz":
         return sessiz(GeriBeslemesiz, baslangiclar(robot("orijinal"), 1, 1)[0])
+    if ad in ("c1", "c2"):   # normal yürüyüşü koruyan sürümler
+        ad = str(Path(__file__).resolve().parent / f"model/dogal_{ad}.npz")
     return sessiz(GelismisRobot, *([ad] if ad != "gelismis" else []))
 
 

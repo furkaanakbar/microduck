@@ -1,5 +1,5 @@
 {
- "ad": "İtme: geniş ve doğal yürüyüş yan yana",
+ "ad": "İtme: geniş adımlı ve açıklığı koruyan (C2) yan yana",
  "komut": [
   "denge-kontrolu/karsilastirma.py",
   "--sol",
