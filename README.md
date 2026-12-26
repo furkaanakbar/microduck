@@ -38,6 +38,34 @@ Bu pencere `mjpython` gerektirmez. Ham koşular ve grafikler `sonuclar/denge/` a
 
 [Teknik rapor: itme dayanımı (PDF)](belgeler/Itme_Dayanimi_Raporu.pdf)
 
+## Danslar
+
+Beş özgün dans: salsa, vals, çarliston, hip-hop ve robot dansı. Adımlar elle yazılmıştır. Ağırlık merkezi yolu ve eklem açıları bu adımlardan hesaplanır; PPO ile eğitilen tek bir ağ, 10 bacak motorunun hedefini düzelterek dengeyi sağlar. Hazır ONNX politikası danslarda kullanılmaz.
+
+| Dans | Yalnızca plan | Plan + öğrenilmiş denge | 1,91 N·m tork sınırıyla |
+| --- | --- | --- | --- |
+| Salsa | 0/54 | 53/54 | 26/27 |
+| Vals | 0/54 | 54/54 | 27/27 |
+| Çarliston | 0/54 | 54/54 | 27/27 |
+| Hip-hop | 0/54 | 54/54 | 0/27 |
+| Robot dansı | 0/54 | 54/54 | 27/27 |
+
+Başarı; düşmemeyi, planlanan ayak kaldırmaların en az %90'ını ve sonda kararlı duruşu birlikte ister. Başlangıç duruşları rastgele bozulmuştur ve eğitimde kullanılmamıştır.
+
+![Dans kontrol sistemi](belgeler/diyagram/Dans_Kontrol_Diyagrami.png)
+
+```bash
+./Microduck_Dans.command                  # beş dans art arda, canlı pencere
+./Microduck_Dans.command salsa            # tek dans: salsa, vals, carliston, hiphop, robot
+./Microduck_Dans.command --headless       # pencere açmadan sayısal sonuç
+
+cd danslar
+~/duck-env/bin/python dogrula.py                          # dans başına 54 koşu, ağ açık ve kapalı
+~/duck-env/bin/python dogrula.py --deney dayaniklilik     # sürtünme, motor sertliği, itme, tork sınırı
+```
+
+Ham koşular `sonuclar/danslar/` altındadır. Yeniden eğitim (`dans_egitim.py`) `torch` ve bir C++ derleyicisi ister.
+
 ## Deney sonuçları
 
 | Çalışma | Sonuç |
@@ -104,6 +132,8 @@ macOS üzerinde canlı pencere `mjpython` ile çalışır. Kullanılabilir seçe
 | `duck_sim.py`, `sunum.py` | Simülasyon ve gösterim altyapısı |
 | `deneyler/` | Kontrol, IMU, hareket, çizgi izleme ve doğrulama deneyleri |
 | `denge-kontrolu/` | Öğrenilmiş denge katmanı, eğitimi ve itme karşılaştırması |
+| `danslar/` | Beş dansın koreografisi, denge ağı, eğitimi ve doğrulaması |
+| `gosterimler/` | Ortak gösterim menüsünün dans kayıtları |
 | `egitim/` | CPU PPO eğitim ve değerlendirme kodu |
 | `itme-toparlama/` | Denge denetleyicileri |
 | `microduck-bitirme/`, `subay-yuruyusu/` | Hareket ve parkur çalışmaları |
