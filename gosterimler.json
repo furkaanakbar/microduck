@@ -1,0 +1,21 @@
+[
+  {"ad": "Normal yürüyüş (hazır ONNX politikası)", "kod": "normal-yuruyus", "komut": ["sunum.py", "normal"], "calistirici": "mjpython", "kayit": false},
+  {"ad": "Geniş adımlı denge kontrolü, itmesiz (solda orijinal)", "kod": "genis-yuruyus", "komut": ["denge-kontrolu/karsilastirma.py", "--sag", "gelismis", "--kuvvet", "0"]},
+  {"ad": "Doğal-2 denge kontrolü, itmesiz (solda orijinal)", "kod": "dogal-yuruyus", "komut": ["denge-kontrolu/karsilastirma.py", "--sag", "c2", "--kuvvet", "0"]},
+  {"ad": "İtme: orijinal ve Doğal-2 (yürüyüşü koruyan)", "kod": "itme-orijinal-dogal2", "komut": ["denge-kontrolu/karsilastirma.py", "--sag", "c2"]},
+  {"ad": "İtme: orijinal ve Doğal-1 (itmede geçici geniş adım)", "kod": "itme-orijinal-dogal1", "komut": ["denge-kontrolu/karsilastirma.py", "--sag", "c1"]},
+  {"ad": "İtme: geniş adımlı ve Doğal-2 (açıklığı koruyan) yan yana", "kod": "itme-genis-dogal2", "komut": ["denge-kontrolu/karsilastirma.py", "--sol", "gelismis", "--sag", "c2"]},
+  {"ad": "İtme: orijinal ve geniş adımlı kontrol", "kod": "itme-orijinal-genis", "komut": ["denge-kontrolu/karsilastirma.py", "--sag", "gelismis"]},
+  {"ad": "Manken yürüyüşü (normalle yan yana)", "kod": "manken", "komut": ["yuruyus-stilleri/gosterim.py", "normal", "manken"]},
+  {"ad": "Subay yürüyüşü (normalle yan yana)", "kod": "subay", "komut": ["yuruyus-stilleri/gosterim.py", "normal", "subay"]},
+  {"ad": "Mizahi yürüyüş (normalle yan yana)", "kod": "mizahi", "komut": ["yuruyus-stilleri/gosterim.py", "normal", "mizahi"]},
+  {"ad": "Normal, subay, mizahi ve manken yürüyüşü", "kod": "stiller", "komut": ["yuruyus-stilleri/gosterim.py", "normal", "subay", "mizahi", "manken"]},
+  {"ad": "Eski stil denemeleri (karşılaştırma için)", "kod": "eski-stiller", "komut": ["yuruyus-stilleri/gosterim.py", "normal", "subay-eski", "mizahi-eski"]},
+  {"ad": "Salsa", "kod": "salsa", "komut": ["danslar/dans.py", "salsa"]},
+  {"ad": "Vals", "kod": "vals", "komut": ["danslar/dans.py", "vals"]},
+  {"ad": "Çarliston", "kod": "carliston", "komut": ["danslar/dans.py", "carliston"]},
+  {"ad": "Hip-hop", "kod": "hiphop", "komut": ["danslar/dans.py", "hiphop"]},
+  {"ad": "Robot dansı", "kod": "robot-dansi", "komut": ["danslar/dans.py", "robot"]},
+  {"ad": "Beş yeni dans art arda", "kod": "danslar", "komut": ["danslar/dans.py"]},
+  {"ad": "Koşma (normal yürüyüşle yan yana)", "kod": "kosma", "komut": ["kosma/kosma_gosterim.py"]}
+]

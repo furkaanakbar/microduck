@@ -2,7 +2,8 @@
 import mujoco
 import numpy as np
 
-from deney import DT, ON_YURUYUS, kararli
+from deney import DT, ITME, ON_YURUYUS, kararli
+from yuruyus import eksen
 
 
 ALGI_ESIGI, ALGI_ADIM = .7, 3   # kestirim 0,7 N'yi art arda 3 ölçümde (60 ms) aşarsa itme algılandı sayılır
@@ -51,6 +52,8 @@ class Telemetri:
         self.motorlar = kosu.sim.mj.actuator_names
         m = kosu.sim.mj.model
         self.qa = m.jnt_qposadr[m.actuator_trnid[:, 0]]
+        self.ayak = [m.geom(f"{s}_foot_bottom_tpu").id for s in ("left", "right")]
+        self.toparlanma = None       # itme sonundan kararlı yürüyüşe dönüşe kadar geçen süre (s)
         self.va = m.jnt_dofadr[m.actuator_trnid[:, 0]]
 
     def oku(self):
@@ -67,7 +70,10 @@ class Telemetri:
         duz = getattr(sim, "duzeltme", np.zeros(14))
         kes = getattr(sim, "kestirim", np.full(4, np.nan))
         self.kestirimler.append(kes[:2].copy())
-        r = dict(t=round(k.t, 4), F=float(np.linalg.norm(k.aktif_F)), roll=o["roll"], pitch=o["pitch"],
+        (_, e), (sol, sag) = eksen(d, sim.govde), (d.geom_xpos[g] for g in self.ayak)
+        self.yan, self.orta = np.r_[e, 0.], (sol + sag) / 2     # açıklık çizgisi için
+        r = dict(aciklik_cm=float(100 * (e @ (sol[:2] - sag[:2]))), etkinlik_deg=float(np.degrees(np.abs(duz).max())),
+                 t=round(k.t, 4), F=float(np.linalg.norm(k.aktif_F)), roll=o["roll"], pitch=o["pitch"],
                  yaw=float(np.degrees(sim.yaw_total - k.yaw0)), egim=o["egim"],
                  **{f"gyro_{a}": float(v) for a, v in zip("xyz", d.sensor("gyro").data)},
                  **{f"ivme_{a}": float(v) for a, v in zip("xyz", d.sensor("accelerometer").data)},
@@ -84,6 +90,12 @@ class Telemetri:
                   f"{ad}_duzeltme": float(duz[i])}
         self.satirlar.append(r)
         r["durum"] = self.durum(r)
+        # Son 1 s kararlıysa toparlanma o pencerenin sonunda tamamlanmıştır; bozulursa yeniden ölçülür.
+        w = np.asarray(k.olcum[-50:])
+        if k.dustu or k.kuvvet == 0 or r["t"] < ITME + 1 - 1e-6 or not kararli(w, k.vx):
+            self.toparlanma = None
+        elif self.toparlanma is None:
+            self.toparlanma = r["t"] - ITME
         r["hiz_ort"] = float(np.mean([x["hiz_ileri"] for x in self.satirlar[-27:]]))
         return r
 
@@ -104,4 +116,6 @@ class Telemetri:
             return "DENGE BOZULUYOR" if r["egim"] > 15 else "DIŞ KUVVET ETKİSİNDE"
         if k.i <= k.n0 or k.kuvvet == 0:
             return "NORMAL YÜRÜYÜŞ"
+        if r["F"] > 0:      # itme başladı, gözleyici henüz fark etmedi
+            return "DIŞ KUVVET ETKİSİNDE"
         return "KARARLI YÜRÜYÜŞE DÖNDÜ" if sakin else "TOPARLANIYOR" if r["egim"] <= 15 else "DENGE BOZULUYOR"

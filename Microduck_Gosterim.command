@@ -1,5 +1,5 @@
 #!/bin/bash
-# Orijinal ve geliştirilmiş robotu yan yana, aynı itme altında gösterir.
+# Bütün gösterimler için tek giriş: menü, sıralı gösterim ve kayıt.
 set -euo pipefail
 base="$(cd -- "$(dirname -- "$0")" && pwd)"
 python="${MICRODUCK_ENV:-$HOME/duck-env}/bin/python"
@@ -9,4 +9,4 @@ if [[ ! -x "$python" ]]; then
 fi
 export PYTHONDONTWRITEBYTECODE=1
 export MPLCONFIGDIR="${MPLCONFIGDIR:-${TMPDIR:-/tmp}/microduck-matplotlib}"
-exec "$python" "$base/denge-kontrolu/karsilastirma.py" "$@"
+exec "$python" "$base/gosterim.py" "$@"

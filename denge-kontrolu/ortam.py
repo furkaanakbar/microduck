@@ -68,6 +68,12 @@ class Fizik:
         self.lib.oku(self.o, p_(idx), len(idx), p_(self.qpos), p_(self.qvel), p_(self.sensor),
                      p_(self.tork), p_(self.govde), p_(self.temas))
 
+    def ayak_konumu(self):
+        m = self.m
+        x = np.zeros((self.n, 6))
+        self.lib.geom_konum(self.o, m.geom("left_foot_bottom_tpu").id, m.geom("right_foot_bottom_tpu").id, p_(x))
+        return x.reshape(-1, 2, 3)
+
     def durum_al(self, i):
         s = np.zeros(self.lib.durum_boyu(self.o))
         self.lib.durum_al(self.o, int(i), p_(s))
