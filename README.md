@@ -52,6 +52,8 @@ Sıfırdan PPO ile eğitilen ayrı bir ağ, her adımda iki ayağın da yerden k
 
 Kabul ölçütleri eğitimden önce yazılmıştır: [`kosma/OLCUT.md`](kosma/OLCUT.md). Bilinen sınırlar: koşarken 1 s süren 2 N itmede düşer, tork sınırı 1,91 N·m olunca ölçütü geçemez (düşmeden, adımlarının yaklaşık yarısında uçarak ilerler), ayak açıklığı 2-3 mm'dir ve iniş kuvveti ağırlığın 8-9 katına çıkar (anlık en çok 19).
 
+Uçuş ödülünün etkisi: aynı tohum ve ayarla, bu ödül olmadan eğitilen ağ 16,2 milyon adımda 0/54 geçti (uçuş 23 ms); ödüllü ağ 12,9 milyon adımda bile 54/54 geçti (33 ms). Tek eğitim tohumudur (`sonuclar/kosma/ucus_odulu_karsilastirma.csv`).
+
 ![Koşma kontrol sistemi](belgeler/diyagram/Kosma_Kontrol_Diyagrami.png)
 
 ![Yürüyüş ve koşmada ayak kuvveti](sonuclar/kosma/grafik/temas.png)
