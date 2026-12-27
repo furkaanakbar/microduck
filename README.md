@@ -10,6 +10,34 @@ Open Duck Mini v2 iki ayaklı robotunun MuJoCo ortamında yürütülmesi, motor 
 
 Kontrol çevrimi 50 Hz, fizik simülasyonu 500 Hz çalışır. 101 elemanlı gözlemden 14 aktüatör için hedef açı düzeltmesi üretilir.
 
+## İtme dayanımı
+
+Yürürken gövdenin kütle merkezine 1 s uygulanan kuvvette, 54 koşunun tamamının başarılı olduğu en büyük değer:
+
+| İtme yönü | Hazır ONNX politikası | Geliştirilmiş denge kontrolü |
+| --- | --- | --- |
+| Sağa | 3,75 N | 10,5 N |
+| Sola | 4 N | 9,5 N |
+| Öne | 2,25 N | 7,5 N |
+| Arkaya | 1,75 N | 6,5 N |
+
+Sağa 6 N'de hazır politika 0/54, geliştirilmiş kontrol 54/54 başarılıdır. Robot modeli, motor sınırları ve zemin iki tarafta aynıdır. Hazır ağ değiştirilmez; PPO ile eğitilen bir katman 10 bacak motorunun hedef açısını düzeltir.
+
+![Geliştirilmiş denge kontrol sistemi](belgeler/diyagram/Denge_Kontrol_Diyagrami.png)
+
+```bash
+./Microduck_Itme_Karsilastirma.command --yon sag --kuvvet 6    # yan yana canlı karşılaştırma
+
+cd denge-kontrolu
+~/duck-env/bin/python dogrula.py                                # karşılaştırmanın adilliğini denetler
+~/duck-env/bin/python esik_olcum.py --kontrol orijinal gelismis --nokta govde --kuvvet 4 6 8 --tohum 990101 990102
+~/duck-env/bin/python ek_deneyler.py --kuvvet 6 --on-arka 4     # süre, çapraz yön, sürtünme, düşük tork
+```
+
+Bu pencere `mjpython` gerektirmez. Ham koşular ve grafikler `sonuclar/denge/` altındadır. Yeniden eğitim (`egitim.py`) ayrıca `torch`, `onnx` ve bir C++ derleyicisi ister; hazır model `denge-kontrolu/model/` içindedir.
+
+[Teknik rapor: itme dayanımı (PDF)](belgeler/Itme_Dayanimi_Raporu.pdf)
+
 ## Deney sonuçları
 
 | Çalışma | Sonuç |
@@ -17,7 +45,7 @@ Kontrol çevrimi 50 Hz, fizik simülasyonu 500 Hz çalışır. 101 elemanlı gö
 | Yürü-dön-geri | Başlangıç noktasına 7 cm uzaklıkta tamamlandı. |
 | Çevresel etkiler | Kaygan zemin, rüzgâr ve itme altında motor açıları ve sapma ölçüldü. |
 | Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; subay ve mizahi stil prototiplerinin görsel ayrımı yetersiz. |
-| 4 N itme | Duruşta sağ ve sol ayrı ayrı 54/54; ön ve arka 0/54. Yürürken güvenilir toparlanma sağlanamadı. |
+| 4 N itme (ilk ayarlar) | Duruşta sağ ve sol ayrı ayrı 54/54; ön ve arka 0/54. Yürürken güvenilir toparlanma sağlanamadı; güncel sonuç yukarıdadır. |
 | Koşma | Kararlı, tekrarlanan uçuş doğrulanamadı. |
 | Çizgi izleme | Temel parkurlarda 54/54; dış etkenli 540 ek koşuda dönüş başarısı koşula bağlı. |
 | Düşüşten kalkma | Aktif kalkma adayının kabulü 0/32. |
@@ -75,6 +103,7 @@ macOS üzerinde canlı pencere `mjpython` ile çalışır. Kullanılabilir seçe
 | --- | --- |
 | `duck_sim.py`, `sunum.py` | Simülasyon ve gösterim altyapısı |
 | `deneyler/` | Kontrol, IMU, hareket, çizgi izleme ve doğrulama deneyleri |
+| `denge-kontrolu/` | Öğrenilmiş denge katmanı, eğitimi ve itme karşılaştırması |
 | `egitim/` | CPU PPO eğitim ve değerlendirme kodu |
 | `itme-toparlama/` | Denge denetleyicileri |
 | `microduck-bitirme/`, `subay-yuruyusu/` | Hareket ve parkur çalışmaları |
