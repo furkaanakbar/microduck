@@ -44,6 +44,8 @@ Stil ve dans hareketleri elle tasarlanmış, dengeyi eğitilen ağlar sağlamı�
 | Çizgi izleme | Temel parkurlarda 54/54; dış etkenli 540 ek koşuda başarı koşula bağlı. |
 | Düşüşten kalkma | Sağlanamadı (0/32). |
 
+Projenin ilk aşaması [ilk aşama raporunda](belgeler/Ilk_Asama_Raporu.pdf) anlatılır. O rapordaki koşma ve 4 N itme sonuçları eskidir; güncel sonuçlar yukarıdaki tablolardadır.
+
 ## Kurulum
 
 Doğrulanan ortam: macOS Apple Silicon, Python 3.12, MuJoCo 3.17.0. İlk kurulum için depoyu klonlayın. Dış depolar mevcutsa yeniden klonlamak yerine belirtilen sürümleri kontrol edin.
@@ -93,7 +95,7 @@ Hazır modelin `~/Open_Duck_Mini/BEST_WALK_ONNX_2.onnx`, referans katsayıların
 | `egitim/`, `itme-toparlama/` | İlk eğitim ve denge denemeleri |
 | `microduck-bitirme/`, `subay-yuruyusu/` | İlk hareket ve parkur çalışmaları |
 | `sonuclar/` | Ham deney kayıtları ve grafikler |
-| `belgeler/` | [Teknik raporlar](belgeler) ve kontrol diyagramları |
+| `belgeler/` | İlk aşama raporu, itme dayanımı raporu ve kontrol diyagramları |
 
 ## Doğrulama
 
