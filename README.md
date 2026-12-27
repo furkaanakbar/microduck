@@ -104,10 +104,10 @@ Ham koşular `sonuclar/danslar/` altındadır. Yeniden eğitim (`dans_egitim.py`
 | Çevresel etkiler | Kaygan zemin, rüzgâr ve itme altında motor açıları ve sapma ölçüldü. |
 | Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; ilk subay ve mizahi prototiplerinin görsel ayrımı yetersiz, yeni stiller yukarıdadır. |
 | 4 N itme (ilk ayarlar) | Duruşta sağ ve sol ayrı ayrı 54/54; ön ve arka 0/54. Yürürken güvenilir toparlanma sağlanamadı; güncel sonuç yukarıdadır. |
-| Koşma | Kararlı, tekrarlanan uçuş doğrulanamadı. |
+| Koşma | Hazır ağa dayalı ilk denemeler 0/4. Sıfırdan eğitilen koşma ağı 108/108; ayrıntı aşağıdadır. |
 | Çizgi izleme | Temel parkurlarda 54/54; dış etkenli 540 ek koşuda dönüş başarısı koşula bağlı. |
 | Düşüşten kalkma | Aktif kalkma adayının kabulü 0/32. |
-| CPU PPO | 557.056 kontrol geçişi; yeni politikalar 4 N ve koşma kabulünü geçmedi. |
+| CPU PPO | 557.056 kontrol geçişi; bu ilk politikalar 4 N ve koşma kabulünü geçmedi. |
 
 Tüm sonuçlar simülasyona aittir. Gerçek robot ve fiziksel kamera üzerinde doğrulama yapılmamıştır.
 
