@@ -38,6 +38,36 @@ Bu pencere `mjpython` gerektirmez. Ham koşular ve grafikler `sonuclar/denge/` a
 
 [Teknik rapor: itme dayanımı (PDF)](belgeler/Itme_Dayanimi_Raporu.pdf)
 
+## Koşma
+
+Sıfırdan PPO ile eğitilen ayrı bir ağ, her adımda iki ayağın da yerden kesildiği koşmayı üretir. Hazır yürüyüş ağı yalnızca koşudan önce ve sonra çalışır. Robot modeli, motor sınırları ve zemin değişmez.
+
+| Ölçüm (10 s, 500 Hz temas) | Sonuç |
+| --- | --- |
+| Yürürken başlayan koşular | 54/54 |
+| Dururken başlayan koşular | 54/54 |
+| Ortalama hız | 0,50 m/s |
+| Adım başına uçuş | ortalama 57 ms, adımların tamamında 20 ms ve üstü |
+| Bir ayağın yerde kalma oranı | %32 |
+
+Kabul ölçütleri eğitimden önce yazılmıştır: [`kosma/OLCUT.md`](kosma/OLCUT.md). Bilinen sınırlar: koşarken 1 s süren 2 N itmede düşer, tork sınırı 1,91 N·m olunca ölçütü geçemez (düşmeden, adımlarının yaklaşık yarısında uçarak ilerler), ayak açıklığı 2-3 mm'dir ve iniş kuvveti ağırlığın 8-9 katına çıkar (anlık en çok 19).
+
+![Koşma kontrol sistemi](belgeler/diyagram/Kosma_Kontrol_Diyagrami.png)
+
+![Yürüyüş ve koşmada ayak kuvveti](sonuclar/kosma/grafik/temas.png)
+
+```bash
+./Microduck_Kosma.command                                       # normal yürüyüş ve koşma yan yana, canlı
+
+cd kosma
+~/duck-env/bin/python dogrula.py                                # kabul deneyi, 108 koşu
+~/duck-env/bin/python ucus_denetimi.py                          # uçuşta serbest düşme denetimi
+~/duck-env/bin/python ek_deneyler.py                            # zayıf motor, zemin, gecikme, itme
+~/duck-env/bin/python kosma_gosterim.py --kaydet kosma.mp4      # 1080p video ve yavaş çekim
+```
+
+Yeniden eğitim (`kosma_egitim.py`) ayrıca `torch` ve bir C++ derleyicisi ister; hazır model `kosma/model/` içindedir. Aşama ayarları `sonuclar/kosma/egitim/` altındadır.
+
 ## Deney sonuçları
 
 | Çalışma | Sonuç |
@@ -46,10 +76,10 @@ Bu pencere `mjpython` gerektirmez. Ham koşular ve grafikler `sonuclar/denge/` a
 | Çevresel etkiler | Kaygan zemin, rüzgâr ve itme altında motor açıları ve sapma ölçüldü. |
 | Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; subay ve mizahi stil prototiplerinin görsel ayrımı yetersiz. |
 | 4 N itme (ilk ayarlar) | Duruşta sağ ve sol ayrı ayrı 54/54; ön ve arka 0/54. Yürürken güvenilir toparlanma sağlanamadı; güncel sonuç yukarıdadır. |
-| Koşma | Kararlı, tekrarlanan uçuş doğrulanamadı. |
+| Koşma | Hazır ağa dayalı ilk denemeler 0/4. Sıfırdan eğitilen koşma ağı 108/108; ayrıntı aşağıdadır. |
 | Çizgi izleme | Temel parkurlarda 54/54; dış etkenli 540 ek koşuda dönüş başarısı koşula bağlı. |
 | Düşüşten kalkma | Aktif kalkma adayının kabulü 0/32. |
-| CPU PPO | 557.056 kontrol geçişi; yeni politikalar 4 N ve koşma kabulünü geçmedi. |
+| CPU PPO | 557.056 kontrol geçişi; bu ilk politikalar 4 N ve koşma kabulünü geçmedi. |
 
 Tüm sonuçlar simülasyona aittir. Gerçek robot ve fiziksel kamera üzerinde doğrulama yapılmamıştır.
 
@@ -104,6 +134,7 @@ macOS üzerinde canlı pencere `mjpython` ile çalışır. Kullanılabilir seçe
 | `duck_sim.py`, `sunum.py` | Simülasyon ve gösterim altyapısı |
 | `deneyler/` | Kontrol, IMU, hareket, çizgi izleme ve doğrulama deneyleri |
 | `denge-kontrolu/` | Öğrenilmiş denge katmanı, eğitimi ve itme karşılaştırması |
+| `kosma/` | Koşma ağı, eğitimi, kabul deneyi ve gösterimi |
 | `egitim/` | CPU PPO eğitim ve değerlendirme kodu |
 | `itme-toparlama/` | Denge denetleyicileri |
 | `microduck-bitirme/`, `subay-yuruyusu/` | Hareket ve parkur çalışmaları |

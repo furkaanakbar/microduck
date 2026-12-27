@@ -1,0 +1,47 @@
+{
+ "n": 2560,
+ "ufuk": 24,
+ "tekrar": 2,
+ "parti": 6,
+ "dakika": 40.0,
+ "tohum": 7303,
+ "zorluk": 1.0,
+ "komut": [
+  0.25,
+  0.6
+ ],
+ "periyot": [
+  0.34,
+  0.46
+ ],
+ "salinim": [
+  0.6,
+  0.7
+ ],
+ "entropi": 0.0,
+ "odul": {
+  "hiz": 2.5,
+  "yanal": 0.5,
+  "donus": 1.0,
+  "dik": 0.8,
+  "temas": 1.0,
+  "ucus": 1.5,
+  "aciklik": 2.0,
+  "kuvvet": 0.6,
+  "kayma": 0.6,
+  "kaldirma": 1.0,
+  "acisal": 0.03,
+  "tork": 0.012,
+  "eylem": 0.1,
+  "ivme": 0.12,
+  "darbe": 0.35,
+  "durus": 0.25,
+  "aralik": 8.0,
+  "eklem_hiz": 0.02,
+  "taban": 0.3,
+  "yasam": 0.2,
+  "dusme": 8.0
+ },
+ "devam": "/tmp/kos/a2/son.pt",
+ "cikti": "/tmp/kos/a3"
+}
