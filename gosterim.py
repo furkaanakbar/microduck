@@ -5,11 +5,8 @@
     ./Microduck_Gosterim.command hepsi         bütün gösterimleri sırayla oynatır
     ./Microduck_Gosterim.command kaydet 4      ekranda göstermek yerine MP4 kaydeder
 
-Her gösterim `gosterimler/` içinde bir JSON dosyasıdır; yeni hareket eklemek için dosya koymak yeterlidir:
-    {"ad": "Subay yürüyüşü", "komut": ["sunum.py", "subay"], "calistirici": "mjpython",
-     "tek": ["--bir-kez"], "kaydet": ["--kaydet", "{cikti}"]}
-"tek" arka arkaya gösterimde, "kaydet" kayıtta komuta eklenir. "kaydet" yoksa o gösterim kaydedilmez.
-Sıra numarası dosya adından gelir (10-..., 20-...).
+Gösterimler `gosterimler.json` içindedir. "calistirici" yoksa python kullanılır; "kayit": false olan
+gösterim penceresini kendisi yönetir ve MP4 olarak kaydedilmez.
 """
 import json
 import os
@@ -22,13 +19,7 @@ KAYIT = Path.home() / "Movies" if (Path.home() / "Movies").is_dir() else KOK
 
 
 def gosterimler():
-    g = []
-    for y in sorted((KOK / "gosterimler").glob("*.json")):
-        d = json.loads(y.read_text(encoding="utf-8"))
-        # Ağırlığı ya da betiği henüz eklenmemiş gösterim menüde görünmez.
-        if all((KOK / x).exists() for x in [d["komut"][0], *d.get("gerekli", [])]):
-            g.append(d | {"dosya": y.stem})
-    return g
+    return json.loads((KOK / "gosterimler.json").read_text(encoding="utf-8"))
 
 
 def calistir(g, ek=()):
@@ -42,11 +33,11 @@ def calistir(g, ek=()):
 
 
 def kaydet(g):
-    if "kaydet" not in g:
+    if not g.get("kayit", True):
         print(f"'{g['ad']}' için kayıt desteklenmiyor.")
         return 1
-    cikti = KAYIT / f"Microduck_{g['dosya']}.mp4"
-    kod = calistir(g, [x.format(cikti=cikti) for x in g["kaydet"]])
+    cikti = KAYIT / f"Microduck_{g['kod']}.mp4"
+    kod = calistir(g, ["--kaydet", str(cikti)])
     if not kod:
         print(f"Kaydedildi: {cikti}")
     return kod
@@ -54,7 +45,7 @@ def kaydet(g):
 
 def hepsi(g):
     for i, x in enumerate(g):
-        if calistir(x, x.get("tek", [])):
+        if calistir(x, ["--bir-kez"] if x.get("kayit", True) else []):
             print(f"'{x['ad']}' hatayla kapandı, sıradakine geçiliyor.")
 
 
@@ -71,7 +62,7 @@ def main():
     elif a and a[0] == "hepsi":
         hepsi(g)
     elif a and a[0] == "kaydet":
-        kod = [kaydet(x) if (x := sec(g, n)) else 1 for n in a[1:] or [str(i + 1) for i, x in enumerate(g) if "kaydet" in x]]
+        kod = [kaydet(x) if (x := sec(g, n)) else 1 for n in a[1:] or [str(i + 1) for i, x in enumerate(g) if x.get("kayit", True)]]
         sys.exit(max(kod))
     elif a:
         sys.exit(calistir(x) if (x := sec(g, a[0])) else 1)
