@@ -36,7 +36,7 @@ _M = Path(__file__).resolve().parent / "model"
 # ad: başlık, alt başlık, grafik adı, renk, model dosyası
 ROBOTLAR = {
     "orijinal": ("ORİJİNAL YÜRÜYÜŞ POLİTİKASI", "Hazır ONNX modeli, ek denge kontrolü yok", "orijinal", (240, 146, 74), None),
-    "gelismis": ("GELİŞTİRİLMİŞ DENGE KONTROLÜ", "B: aynı ONNX modeli + denge katmanı, önceki geniş adımlı sürüm", "geniş adımlı", (72, 178, 232), _M / "denge_politikasi.npz"),
+    "gelismis": ("GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Aynı ONNX modeli + denge katmanı, geniş adımlı sürüm", "geniş adımlı", (72, 178, 232), _M / "denge_politikasi.npz"),
     "c1": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Doğal-1: aynı ONNX modeli + denge katmanı, itmede geçici geniş adım atabilir", "Doğal-1", (95, 196, 138), _M / "dogal_c1.npz"),
     "c2": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Doğal-2: aynı ONNX modeli + denge katmanı, ayak açıklığını itmede de korur", "Doğal-2", (95, 196, 138), _M / "dogal_c2.npz"),
 }
