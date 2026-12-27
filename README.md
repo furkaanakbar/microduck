@@ -102,7 +102,7 @@ Ham koşular `sonuclar/danslar/` altındadır. Yeniden eğitim (`dans_egitim.py`
 | --- | --- |
 | Yürü-dön-geri | Başlangıç noktasına 7 cm uzaklıkta tamamlandı. |
 | Çevresel etkiler | Kaygan zemin, rüzgâr ve itme altında motor açıları ve sapma ölçüldü. |
-| Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; subay ve mizahi stil prototiplerinin görsel ayrımı yetersiz. |
+| Yürüyüş stilleri | Normal, yavaş ve hızlı kipler çalışıyor; ilk subay ve mizahi prototiplerinin görsel ayrımı yetersiz, yeni stiller yukarıdadır. |
 | 4 N itme (ilk ayarlar) | Duruşta sağ ve sol ayrı ayrı 54/54; ön ve arka 0/54. Yürürken güvenilir toparlanma sağlanamadı; güncel sonuç yukarıdadır. |
 | Koşma | Kararlı, tekrarlanan uçuş doğrulanamadı. |
 | Çizgi izleme | Temel parkurlarda 54/54; dış etkenli 540 ek koşuda dönüş başarısı koşula bağlı. |

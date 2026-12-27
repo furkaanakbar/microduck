@@ -1,0 +1,15 @@
+{
+ "ad": "Subay yürüyüşü (normalle yan yana)",
+ "komut": [
+  "yuruyus-stilleri/gosterim.py",
+  "normal",
+  "subay"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}

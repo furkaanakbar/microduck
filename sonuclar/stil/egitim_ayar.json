@@ -1,0 +1,18 @@
+{
+  "ortak": {"algoritma": "PPO", "ortam": 768, "ufuk": 24, "tohum": 7101, "islemci": "4 çekirdek CPU", "python": "3.13", "torch": "2.16", "mujoco": "3.17.0", "yurutme": "egitim.py"},
+  "manken": [
+    {"asama": 0, "not": "ayak açıklığı hedefi 7,5 cm olan ilk aday; ağırlıkları sonraki aşamanın başlangıcı"},
+    {"asama": 1, "agirlik": {}},
+    {"asama": 2, "dakika": 14, "entropi": 0.0005, "agirlik": {"yon": 1.5, "ayak": 1.8}}
+  ],
+  "subay": [
+    {"asama": 1, "agirlik": {}},
+    {"asama": 2, "dakika": 14, "entropi": 0.0005, "agirlik": {"yon": 2.0, "ayak": 1.8}},
+    {"asama": 3, "dakika": 9, "entropi": 0.0003, "agirlik": {"yon": 2.0, "ayak": 1.8, "temas": 3.5, "degisim": 0.12}, "not": "kullanılmadı: basıştan sonraki ikinci teması azaltmadı"}
+  ],
+  "mizahi": [
+    {"asama": 1, "agirlik": {}},
+    {"asama": 2, "entropi": 0.0005, "agirlik": {"yon": 2.0, "ayak": 1.8}, "not": "yarıda kesildi"},
+    {"asama": 3, "dakika": 7, "entropi": 0.0005, "agirlik": {"yon": 2.0, "ayak": 1.8}}
+  ]
+}

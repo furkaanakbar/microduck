@@ -1,0 +1,15 @@
+{
+ "ad": "Mizahi yürüyüş (normalle yan yana)",
+ "komut": [
+  "yuruyus-stilleri/gosterim.py",
+  "normal",
+  "mizahi"
+ ],
+ "tek": [
+  "--bir-kez"
+ ],
+ "kaydet": [
+  "--kaydet",
+  "{cikti}"
+ ]
+}
