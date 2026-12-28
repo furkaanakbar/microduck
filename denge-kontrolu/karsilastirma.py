@@ -37,8 +37,8 @@ _M = Path(__file__).resolve().parent / "model"
 ROBOTLAR = {
     "orijinal": ("ORİJİNAL YÜRÜYÜŞ POLİTİKASI", "Hazır ONNX modeli, ek denge kontrolü yok", "orijinal", (240, 146, 74), None),
     "gelismis": ("GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Aynı ONNX modeli + denge katmanı, geniş adımlı sürüm", "geniş adımlı", (72, 178, 232), _M / "denge_politikasi.npz"),
-    "c1": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Doğal-1: aynı ONNX modeli + denge katmanı, itmede geçici geniş adım atabilir", "Doğal-1", (95, 196, 138), _M / "dogal_c1.npz"),
-    "c2": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Doğal-2: aynı ONNX modeli + denge katmanı, ayak açıklığını itmede de korur", "Doğal-2", (95, 196, 138), _M / "dogal_c2.npz"),
+    "c1": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Geçici adım açan sürüm: aynı ONNX modeli + denge katmanı, itilince ayaklarını açabilir", "geçici adım", (95, 196, 138), _M / "dogal_c1.npz"),
+    "c2": ("NORMAL YÜRÜYÜŞÜ KORUYAN GELİŞTİRİLMİŞ DENGE KONTROLÜ", "Açıklığı koruyan sürüm: aynı ONNX modeli + denge katmanı, itmede de ayaklarını açmaz", "açıklığı koruyan", (95, 196, 138), _M / "dogal_c2.npz"),
 }
 RENK = tuple(ROBOTLAR[k][3] for k in ("orijinal", "gelismis"))
 KUVVET = (236, 72, 84)
