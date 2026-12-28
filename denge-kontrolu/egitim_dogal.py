@@ -1,10 +1,10 @@
-"""Hazır yürüyüşün biçimini koruyan denge politikalarının eğitimi (C1 ve C2).
+"""Hazır yürüyüşün biçimini koruyan denge politikalarının eğitimi.
 
 Kısıtlar ödülün içinde tartılmaz, koşuyu sonlandırır: ayak açıklığı bandın dışına çıktıkça
 koşunun ihlalle bitme olasılığı artar (Chane-Sane vd. 2024, "Constraints as Terminations").
 
-    C1: bant yalnızca itme yokken geçerlidir; itmede ve toparlanmada geniş adım serbesttir.
-    C2: bant her an geçerlidir.
+    c1, geçici adım açan sürüm: bant yalnızca itme yokken geçerlidir; itmede ve toparlanmada geniş adım serbesttir.
+    c2, açıklığı koruyan sürüm: bant her an geçerlidir.
 """
 import csv
 

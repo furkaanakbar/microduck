@@ -14,16 +14,16 @@ Kontrol çevrimi 50 Hz, fizik simülasyonu 500 Hz çalışır. Bütün sonuçlar
 
 Hazır yürüyüş ağı değiştirilmeden üzerine, 10 bacak motorunun hedef açısını düzelten bir denge katmanı eklenmiştir. Tablo, yürürken gövdenin kütle merkezine 1 s uygulanan ve o değere kadar denenen bütün kuvvetlerde 54 denemenin 54'ünde dayanılan en büyük kuvveti gösterir.
 
-| | Hazır ağ | Doğal-1 | Doğal-2 | Geniş adımlı |
+| | Hazır ağ | Geçici adım açan | Açıklığı koruyan | Geniş adımlı |
 | --- | --- | --- | --- | --- |
 | Sağa / sola | 3,75 / 4 N | 5,75 / 6,5 N | 6 / 5,25 N | 10,5 / 9,5 N |
 | Öne / arkaya | 2,25 / 1,75 N | 5,5 / 4,75 N | 4,75 / 4,25 N | 7,5 / 6,5 N |
 | Sağa 6 N'de başarı | 0/54 | 53/54 | 54/54 | 54/54 |
 | Ayak açıklığı, itme yokken | 16,0 cm | 16,3 cm | 16,0 cm | 26,3 cm |
 
-Doğal-1 (`c1`) ve Doğal-2 (`c2`) hazır yürüyüşün biçimini korur: Doğal-1 itmede geçici geniş adım atabilir, Doğal-2 ayak açıklığını itmede de korur. Baş hizasından itmede dayanım daha düşüktür. Ayrıntılar: [teknik rapor](belgeler/Itme_Dayanimi_Raporu.pdf), [grafikler](sonuclar/dogal/grafik), [ham veriler](sonuclar/dogal).
+İki sürüm hazır yürüyüşün biçimini korur. Geçici adım açan sürüm (komutlarda `c1`) itilince ayaklarını geçici olarak açabilir, sonra normal yürüyüşüne döner. Açıklığı koruyan sürüm (`c2`) ayak açıklığını itme sırasında da korur. Geniş adımlı sürüm (`gelismis`) en büyük kuvvetlere dayanır, ama her zaman geniş adımla yürür. Baş hizasından itmede dayanım daha düşüktür. Ayrıntılar: [teknik rapor](belgeler/Itme_Dayanimi_Raporu.pdf), [grafikler](sonuclar/dogal/grafik), [ham veriler](sonuclar/dogal).
 
-![Doğal yürüyüşü koruyan denge kontrolü](belgeler/diyagram/Dogal_Yuruyus_Kontrol_Diyagrami.png)
+![Normal yürüyüşü koruyan denge kontrolü](belgeler/diyagram/Dogal_Yuruyus_Kontrol_Diyagrami.png)
 
 ### Stiller, danslar ve koşma
 

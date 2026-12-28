@@ -16,7 +16,7 @@ EKLEM_RMS = 3.0                 # derece; aynı fazdaki hazır eklem açısında
 FREKANS = (3.33, 4.08)          # Hz, 3,71 ± %10
 HIZ = (.082, .110)              # m/s, 0,096 ± %15
 KALDIRMA = .8 * 1.095           # cm, hazır ayak kaldırmanın %80'i
-C2_USTU = 17.6                  # cm; C2'de itme ve toparlanma dahil hiçbir an aşılmaz
+C2_USTU = 17.6                  # cm; açıklığı koruyan sürümde (c2) itme ve toparlanma dahil hiçbir an aşılmaz
 C2_ALTI = 12.8
 
 # İtme başına göre zaman pencereleri (s). Sakin pencereler üç yürüyüş çevrimidir.
@@ -70,7 +70,7 @@ def degerlendir(y, sonuc):
             o[f"{ad}_{k}"] = round(float(f(a)), 3) if len(a) else None
     a = d["aciklik"][d["t"] > 0]
     o["aciklik_hep"] = int(o["once_dogal"] and len(a) and a.max() <= C2_USTU and a.min() >= C2_ALTI)
-    # Kabul: C1 düşmez, 3 s içinde toparlanır, yürür ve biçimine döner. C2 ayrıca açıklığı hiç bozmaz.
+    # Kabul: geçici adım açan sürüm (c1) düşmez, 3 s içinde toparlanır, yürür ve biçimine döner. Açıklığı koruyan sürüm (c2) ayrıca açıklığı hiç bozmaz.
     o["kabul_c1"] = int(sonuc["basari"] and o["once_dogal"] and o["sonra_dogal"])
     o["kabul_c2"] = int(o["kabul_c1"] and o["aciklik_hep"])
     return o
