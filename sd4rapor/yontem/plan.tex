@@ -1,0 +1,78 @@
+\pdfbookmark[1]{Proje Planı}{plan}
+\chapter[Proje Planı]{PROJE PLANI}\label{chap:plan}
+Proje iki döneme ayrılmıştır. Birinci dönemde denetim yazılımı simülasyonda geliştirilmiş ve denenmiştir. İkinci dönemin ana hedefi robotu üretmek ve denge denetimini gerçek robotta denemektir.
+
+\section{Birinci Dönemde Yapılanlar}\label{sec:yapilan}
+Birinci dönemde yapılan çalışmalar Çizelge \ref{tab:yapilan} ile verilmiştir. Kod ve deney çalışmalarının tarihleri GitHub deposundaki kayıtlardan, 24 Ekim tarihi malzeme listesinden alınmıştır. Araştırma, makale inceleme ve rapor çalışmaları depoya işlenmediği için bunların yaklaşık dönemleri yazılmıştır.
+
+\begin{table}[!htb]
+\centering
+\caption{Birinci dönem çalışmaları (2026)}
+\begin{tabular}{lp{9.6cm}}
+\hline
+Tarih & Çalışma \\ \hline
+Ekim & Proje konusunun belirlenmesi, ilk araştırma ve BAP11 başvuru taslağının hazırlanması \\
+24 Ekim & Malzeme listesinin ve fiyatların çıkarılması \\
+31 Ekim -- 1 Kasım & Simülasyonun kurulması, hazır ağla yürüme, dönme ve klavyeyle sürme \\
+Kasım & Ön araştırma \\
+17 -- 22 Aralık & Çevre koşulları, çizgi izleme, ilk stil ve dans denemeleri, ilk ağ eğitimleri, kalkma denemeleri \\
+19 -- 20 Aralık & Yürüyüş sisteminin ve denetim yapısının çözümlenmesi, moonwalk ve robot shuffle dansları \\
+22 -- 26 Aralık & Makalelerin ayrıntılı incelenmesi \\
+24 Aralık & İtmeye dayanım katmanının eğitilmesi ve ölçülmesi \\
+26 Aralık & Normal yürüyüşü koruyan sürümler, yeni yürüyüş stilleri ve beş dans \\
+26 -- 27 Aralık & Koşma ağının eğitilmesi ve ölçülmesi \\
+27 Aralık & Bütün çalışmaların depoda ana dala alınması \\
+27 -- 31 Aralık & Raporun yazılması ve düzeltilmesi \\ \hline
+\end{tabular}
+\label{tab:yapilan}
+\end{table}
+
+\section{İkinci Dönem Takvimi}\label{sec:takvim}
+İkinci dönem için öngörülen takvim Şekil \ref{fig:takvim} ile verilmiştir. Gerçek robotta önce hazır yürüyüş ağı, sonra denge katmanı denenecektir. İlk denemelerde robot düşmeye karşı askıya alınacak ve küçük kuvvetler kullanılacaktır. Yerdeki lazer noktasının kamerayla izlenmesi, zaman kalırsa yapılacak ek hedeftir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/takvim.pdf}
+\caption{İkinci dönem için öngörülen takvim (2027)}
+\label{fig:takvim}
+\end{figure}
+
+\section{A, B ve C Planları}\label{sec:abc}
+İkinci dönemde üç önemli risk vardır. Motorlar ya da denetleyici kart geç gelebilir, robot simülasyondaki gibi yürümeyebilir ya da robotun üretimi tamamlanamayabilir. Bu riskler için hazırlanan planlar Çizelge \ref{tab:abc} ile verilmiştir. Planlar arasında ne zaman geçileceği çizelgenin ardından açıklanmıştır.
+
+\begin{table}[!htb]
+\centering
+\caption{A, B ve C planları}
+\begin{tabular}{lp{4.3cm}p{8.8cm}}
+\hline
+Plan & Durum & Yapılacak iş \\ \hline
+A & Malzemeler zamanında gelir ve robot yürür & Robot üretilir. Açıklığı koruyan sürüm gerçek robotta itme deneyleriyle sınanır ve sonuçlar simülasyonla karşılaştırılır. \\
+B & Motor ya da kart gecikir & Yurt içinden eşdeğer parça alınır ve üretim bu parçayla sürdürülür. Eşdeğer motorun torku ve hızı farklıysa simülasyon modeli buna göre güncellenir. \\
+ & Robot üretilir, ancak simülasyondaki gibi yürümez & Motorların torku, hızı ve gecikmesi ölçülür. Simülasyon modeli düzeltilir ve denge katmanı, gecikme ve ek yük de eklenerek yeniden eğitilir. \\
+C & Robot üretilemez & Hazır, küçük bir iki ayaklı robot alınır. Denge denetimi bu robotun modeliyle yeniden eğitilir ve gerçek robotta sınanır. \\
+ & Hazır robot da alınamaz & Çalışma simülasyonda sürdürülür. Denge katmanı, gerçek motor değerleriyle sınırlanan modelde sınanır, çizgi izlemeyle birleştirilir ve lazer noktası izleme simülasyonda geliştirilir. \\ \hline
+\end{tabular}
+\label{tab:abc}
+\end{table}
+
+Motorların ya da denetleyici kartın mart ayı başına kadar gelmemesi veya üretilen robotun hazır ağla düz zeminde düşmeden yürüyememesi durumunda B planına geçilecektir. Üretimin nisan ayı başına kadar tamamlanamayacağı anlaşılırsa C planı uygulanacaktır. Bütün planlarda aynı eğitim yöntemi ve ölçüm düzeni kullanılacaktır.
+
+A planının başarılı sayılması için robotun hazır ağla düz zeminde 10 saniye düşmeden yürümesi ve açıklığı koruyan sürümün dört yöndeki dayanımının ölçülmesi gerekir. B planında aynı ölçüt, yeni parçayla ya da yeniden eğitilen katmanla aranacaktır. C planında ölçüt, hazır robotta ya da simülasyonda denge katmanının hazır yürüyüşten daha büyük itmelere dayanmasıdır. A ve B planlarının sonunda gerçek robot ile simülasyonun karşılaştırması sunulacaktır. C planının sonunda aynı yöntemin başka bir robottaki ya da gerçek motor değerleriyle sınırlanan modeldeki sonuçları sunulacaktır. Denge katmanının eğitimleri birkaç saat sürmüştür. Bu yüzden B ve C planlarında takvimi en çok parçaların ya da robotun gelmesi etkileyecektir. Gerekirse lazer noktası izleme hedefi bırakılarak zaman kazanılacaktır.
+
+Planların dışında kalan daha küçük riskler ve alınacak önlemler Çizelge \ref{tab:risk} ile verilmiştir.
+
+\begin{table}[!htb]
+\centering
+\caption{Diğer riskler ve önlemler}
+\begin{tabular}{lp{8.6cm}}
+\hline
+Risk & Önlem \\ \hline
+Bütçenin yetmemesi & Önce motorlar ve kartlar alınır, kamera ertelenir. \\
+Baskı ve montaj hatası & Önce tek bacak basılıp denenir. \\
+Motor torkunun yetmemesi & Denge katmanı düşük tork sınırıyla yeniden eğitilir. \\
+Algılayıcı, haberleşme sorunu & Parçalar montajdan önce tek tek denenir. \\
+Eğitimin uzun sürmesi & Eğitim eldeki ağlardan sürdürülür. \\
+Kameranın çalışmaması & Lazer noktası izleme hedefi bırakılır. \\ \hline
+\end{tabular}
+\label{tab:risk}
+\end{table}

@@ -1,0 +1,175 @@
+\pdfbookmark[1]{Deneyler ve Bulgular}{bulgular}
+\chapter[Deneyler ve Bulgular]{DENEYLER VE BULGULAR}\label{chap:bulgular}
+Bu bölümde simülasyon deneylerinin sonuçları verilmiştir. Sonuçların hiçbiri gerçek robota ait değildir.
+
+\section{İtmeye Dayanım}\label{sec:bulgu-itme}
+Hazır ağın ve geliştirilen üç sürümün dört yöndeki dayanımı Çizelge \ref{tab:itme} ile verilmiştir. Geliştirilen sürümlerin hepsi, her yönde hazır ağdan daha büyük kuvvetlere dayanmıştır. En yüksek değerler geniş adımlı sürümdedir. En düşük dayanım bütün sürümlerde arkaya itmededir. Bu değerler kütle merkezinden yapılan itmelere aittir. Robot baş hizasından itildiğinde dayanım bütün sürümlerde azalmıştır. Bu durumda dayanım yöne göre hazır ağda 0,75--2,25 N, geçici adım açan sürümde 2--3,5 N, açıklığı koruyan sürümde 2--3 N ve geniş adımlı sürümde 2,5--5 N olmuştur.
+
+\begin{table}[!htb]
+\centering
+\caption{54 denemenin tamamında dayanılan en büyük kuvvet (N)}
+\begin{tabular}{lrrrr}
+\hline
+ & Hazır & Geçici adım & Açıklığı & Geniş \\
+İtme yönü & ağ & açan & koruyan & adımlı \\ \hline
+Sağa & 3,75 & 5,75 & 6,00 & 10,50 \\
+Sola & 4,00 & 6,50 & 5,25 & 9,50 \\
+Öne & 2,25 & 5,50 & 4,75 & 7,50 \\
+Arkaya & 1,75 & 4,75 & 4,25 & 6,50 \\ \hline
+\end{tabular}
+\label{tab:itme}
+\end{table}
+
+Sağa itmede kuvvet büyüdükçe başarının nasıl değiştiği Şekil \ref{fig:basari} ile gösterilmiştir. Hazır ağın başarısı 4 N'den sonra hızla düşmüş ve 5,5 N'de sıfıra inmiştir. Sağa 6 N'lik itme, robot ağırlığının yaklaşık \%29'u kadardır. Bu itmede hazır ağ 54 denemenin tamamında düşmüştür. Geniş adımlı sürüm ile açıklığı koruyan sürüm 54, geçici adım açan sürüm 53 denemede ayakta kalmıştır. Bu itmenin ilk anları Şekil \ref{fig:itme} ile verilmiştir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/basari.pdf}
+\caption{Sağa itmede kuvvete göre başarı oranı (nokta başına en az 54 deneme)}
+\label{fig:basari}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/itme.jpg}
+\caption{Sağa 6 N itmede hazır ağ ve açıklığı koruyan sürüm. Robot önden görülmektedir, ok itme yönünü gösterir}
+\label{fig:itme}
+\end{figure}
+
+\subsection{Yürüyüş Biçimi}
+Sürümlerin yürüyüş biçimi Çizelge \ref{tab:bicim} ile karşılaştırılmıştır. Geniş adımlı sürüm ayaklarını 26 cm açmış ve hazır ağın iki katından sık adım atmıştır. Diğer iki sürüm hazır yürüyüşe yakın kalmıştır. Açıklığı koruyan sürüm yaklaşık \%10 daha yavaş yürümüştür. Sağa 6 N'lik itme deneyinde normal yürüyüş ölçütüne hem itmeden önce hem de sonra bakılmıştır. Bu ölçütü geçici adım açan sürüm 54 denemenin 49'unda, açıklığı koruyan sürüm 53'ünde sağlamıştır. Geniş adımlı sürüm hiçbir denemede sağlamamıştır. Hazır ağın kendisi, itilmediği denemelerde bu ölçütü 54'te 51 kez sağlamıştır.
+
+Açıklığı koruyan sürüm için daha sıkı bir koşula da bakılmıştır. Bu koşulda ayak açıklığının, itme başladıktan sonra da hep 12,8--17,6 cm arasında kalması istenir. Açıklığı koruyan sürüm sağa 6 N'lik itmede 54 denemenin 54'ünde ayakta kalmış, 53'ünde itmeden önce ve sonra normal yürümüş, 49'unda bunlara ek olarak açıklık sınırını da hiç aşmamıştır.
+
+\begin{table}[!htb]
+\centering
+\caption{İtme yokken yürüyüş ölçümleri (54 denemenin ortalaması)}
+\begin{tabular}{lrrrr}
+\hline
+ & Hazır & Geçici adım & Açıklığı & Geniş \\
+Ölçüm & ağ & açan & koruyan & adımlı \\ \hline
+Ayak açıklığı (cm) & 16,0 & 16,3 & 16,0 & 26,3 \\
+Adım sıklığı (adım/s) & 3,7 & 3,7 & 3,7 & 8,0 \\
+Hız (cm/s) & 9,6 & 9,1 & 8,6 & 9,5 \\
+Ayak kaldırma (cm) & 1,10 & 1,05 & 0,95 & 0,79 \\ \hline
+\end{tabular}
+\label{tab:bicim}
+\end{table}
+
+\subsection{Farklı Koşullar}
+Sürümler farklı itme sürelerinde, zeminlerde ve yönlerde de denenmiştir. İtme süresi 0,25, 0,5 ve 2 s, zemin sürtünmesi 0,4, 0,5, 0,8 ve 1,0 alınmış, ayrıca robot çapraz yönlerden itilmiştir. Her koşulda 27 deneme yapılmıştır. Geniş adımlı sürüm yana 6 N ve çapraz 4 N ile, diğer iki sürüm yana 5 N ve çapraz 4 N ile denenmiştir. Geniş adımlı sürüm yalnızca bir koşulda 26/27, diğerlerinde 27/27 başarılı olmuştur. Geçici adım açan sürüm bu koşulların tamamında 27/27 başarılı olmuştur. Açıklığı koruyan sürüm yalnızca 1,0 sürtünmede sağa itmede zayıf kalmıştır (23/27).
+
+Motor torku, ST3215 servosunun durma torku olan 1,91 N$\cdot$m ile sınırlandığında hazır ağ, itme olmadan bile 27 denemenin 6'sında başarısız olmuştur. Aynı sınırla yana 5 N, öne ve arkaya 4 N itmede açıklığı koruyan sürüm bütün yönlerde 27/27 başarılı olmuştur. Geçici adım açan sürüm sağa, sola ve öne itmede 27/27, arkaya itmede 25/27 başarılı olmuştur. Buna göre denge katmanı daha düşük bir tork sınırıyla da çalışmaktadır. Bu, gerçek servoyla da çalışacağını göstermez. Servonun hıza bağlı tork kaybı ve gecikmesi bu denemelerde yoktur.
+
+\subsection{Katmanın Parçalarının Etkisi}
+Dayanımın nereden geldiğini anlamak için açıklığı koruyan sürümün parçaları tek tek kapatılmıştır. Gözleyici ağın tahminleri sıfırlandığında, sağa 6 N'de başarı 54/54'ten 6/54'e düşmüştür. Katman ölçümlere tepki vermeyip yalnızca ortalama düzeltmesini yinelediğinde başarı 0/54 olmuştur. Demek ki yürüyüşteki küçük değişiklikler tek başına yetmemektedir. Robot, katman itmeyi algılayıp o anda tepki verdiği için ayakta kalmaktadır.
+
+\section{Çevre Koşulları}\label{sec:bulgu-cevre}
+Kaygan zemin ve rüzgâr deneyleri yalnızca hazır yürüyüş ağıyla yapılmıştır. Denge katmanı bu iki koşulda denenmemiştir. Robot her koşulda beş kez 10 saniye yürütülmüş ve yana kayması ölçülmüştür. Sonuçlar Çizelge \ref{tab:cevre} ile verilmiştir. Robot bu denemelerin hiçbirinde düşmemiştir. Sürtünme 0,60'tan 0,15'e indiğinde yana kayma artmamış, ancak robot daha kısa yol almıştır. Yandan esen 8 m/s'lik sürekli rüzgâr robotu yolundan yarım metreden fazla uzaklaştırmıştır.
+
+\begin{table}[!htb]
+\centering
+\caption{Hazır ağın çevre koşullarındaki yürüyüşü (5'er deneme, 10 s)}
+\begin{tabular}{lrrr}
+\hline
+Koşul & Düşme & Yana kayma (cm) & İlerleme (cm) \\ \hline
+Normal zemin (0,60) & 0/5 & 9--15 & 90--92 \\
+Kaygan zemin (0,15) & 0/5 & 3--12 & 65--88 \\
+Yandan 8 m/s rüzgâr & 0/5 & 54--61 & 74--79 \\ \hline
+\end{tabular}
+\label{tab:cevre}
+\end{table}
+
+\section{Yürüyüş Stilleri}\label{sec:bulgu-stil}
+Her stil 54 kez denenmiş ve robot bütün denemelerde ayakta kalmıştır. Stillerden birer an Şekil \ref{fig:stil}, ölçümler Çizelge \ref{tab:stil} ile verilmiştir. Subay yürüyüşünde bacak öne uzatılır ve ayak normal yürüyüşün yaklaşık dört buçuk katı kaldırılır. Manken yürüyüşünde ayaklar birbirine yaklaşır, mizahi yürüyüşte gövde belirgin biçimde sağa sola yatar. Bu çizelgede ayak açıklığı ayağın yere bastığı anlarda, ayak kaldırma tabanın en alçak noktasından ölçülmüştür. Normal yürüyüşün değerleri bu yüzden Çizelge \ref{tab:bicim}'dekinden farklıdır.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/stil.jpg}
+\caption{Normal yürüyüş ve üç yürüyüş stili}
+\label{fig:stil}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{Yürüyüş stillerinin ölçümleri (54 denemenin ortalaması)}
+\begin{tabular}{lrrrr}
+\hline
+Ölçüm & Normal & Subay & Mizahi & Manken \\ \hline
+Ayakta kalan deneme & 54/54 & 54/54 & 54/54 & 54/54 \\
+Ayak açıklığı (cm) & 15,6 & 14,4 & 16,6 & 9,3 \\
+Ayak kaldırma (mm) & 7,6 & 34,5 & 19,5 & 13,4 \\
+Dizin en düz açısı & 73$^\circ$ & 33$^\circ$ & 74$^\circ$ & 44$^\circ$ \\
+Gövde yatma aralığı & 6,9$^\circ$ & 7,3$^\circ$ & 17,8$^\circ$ & 15,6$^\circ$ \\
+Hız (cm/s) & 10 & 11 & 12 & 19 \\
+Sağa 2 N itmede ayakta & 54/54 & 23/54 & 54/54 & 1/54 \\ \hline
+\end{tabular}
+\label{tab:stil}
+\end{table}
+
+Ağ kapatılıp yalnızca elle tasarlanan hareket oynatıldığında manken ve subay yürüyüşlerinde robot 54 denemenin hepsinde düşmüştür. Mizahi yürüyüşte ağ olmadan da düşmemiştir. Subay ve manken yürüyüşü itmeye normal yürüyüşten daha az dayanıklıdır. Bu stillerde denge katmanı kullanılmamıştır.
+
+\section{Danslar}\label{sec:bulgu-dans}
+Dansların sonuçları Çizelge \ref{tab:dans} ile verilmiştir. Yalnızca elle yazılan hareket oynatıldığında robot bütün danslarda düşmüştür. Öğrenilmiş denge ağıyla 270 denemenin 269'u başarılı olmuştur. Motor torku 1,91 N$\cdot$m ile sınırlandığında dört dans yine yapılabilmiş, hip-hop hiçbir denemede tamamlanamamıştır. Hip-hop dansı gerçek robotta denenmeden önce daha az güç isteyecek biçimde değiştirilmelidir.
+
+\begin{table}[!htb]
+\centering
+\caption{Danslarda başarılı deneme sayısı}
+\begin{tabular}{lrrr}
+\hline
+Dans & Ağ kapalı & Ağ açık & Ağ açık, 1,91 N$\cdot$m \\ \hline
+Salsa & 0/54 & 53/54 & 26/27 \\
+Vals & 0/54 & 54/54 & 27/27 \\
+Çarliston & 0/54 & 54/54 & 27/27 \\
+Hip-hop & 0/54 & 54/54 & 0/27 \\
+Robot dansı & 0/54 & 54/54 & 27/27 \\ \hline
+\end{tabular}
+\label{tab:dans}
+\end{table}
+
+\section{Koşma}\label{sec:bulgu-kosma}
+Koşma ağı, yürürken başlayan 54 ve dururken başlayan 54 denemenin tamamında ölçütleri sağlamıştır. Ortalama hız 0,50 m/s'dir ve hazır yürüyüşün yaklaşık beş katıdır. Robot her adımda ortalama 57 ms kesintisiz havada kalmış, bir ayağın yerde kalma oranı \%32 olmuştur. Ayakların yere uyguladığı kuvvet Şekil \ref{fig:kosma} ile verilmiştir. Kuvvetin iki ayakta da sıfır olduğu yerlerde robot havadadır.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/kosma.pdf}
+\caption{Koşma sırasında ayaklara etki eden zemin kuvveti (robot ağırlığının katı)}
+\label{fig:kosma}
+\end{figure}
+
+Koşma, 27'şer denemelik ek deneylerde 20 ms'lik komut gecikmesinde ve gövde kütlesi \%10 artırıldığında 27/27, 0,4 sürtünmeli zeminde 26/27 başarılı olmuştur. Koşmada üç sorun görülmüştür:
+
+\begin{itemize}
+\item Koşarken 1 saniye süreyle uygulanan 2 N'lik itmede ölçüt hiçbir denemede sağlanamamıştır.
+\item Motor torku 1,91 N$\cdot$m ile sınırlandığında robot düşmemiştir. Ancak adımların yaklaşık yarısında uçuş oluştuğu için koşma ölçütü sağlanamamıştır.
+\item İnişte ayağa gelen kuvvet çoğunlukla robot ağırlığının 8--9 katına, anlık olarak en çok yaklaşık 19 katına çıkmıştır. Bu yük gerçek robotun parçalarını zorlayabilir.
+\end{itemize}
+
+\section{Çizgi İzleme}\label{sec:bulgu-cizgi}
+Çizgi izleme düz, eğik ve virajlı üç parkurda denenmiştir. Robot, çizginin 5 cm sağından ya da solundan ve 16$^\circ$'ye kadar yanlış yönle de başlatılmıştır. Görüntüyle çalışan denetleyici 27 denemenin 27'sinde, konumla çalışan denetleyici de 27 denemenin 27'sinde ölçütü sağlamıştır. Görüntüyle izlemede çizgiden ortalama sapma parkura göre 2,5--3,3 cm olmuştur. Virajlı parkurdaki yollar Şekil \ref{fig:cizgi} ile verilmiştir. Şekilde, virajın sonunda robotun çizginin dışında kaldığı ve sapmanın 6,4 cm'ye çıktığı görülmektedir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/cizgi.pdf}
+\caption{Virajlı parkurda görüntüyle çizgi izleme}
+\label{fig:cizgi}
+\end{figure}
+
+Denetleyiciler ayrıca itme, rüzgâr, kaygan zemin ve görüntü kaybı içeren 15 koşulda toplam 540 kez denenmiştir. Çizgiyi arayabilen denetleyici, 2,2 saniyelik görüntü kaybından sonra 9 denemenin 9'unda çizgiye dönmüştür. Çizgi izleyen robot, sola 3 N ve 4 N, öne ve arkaya 2 N itmelerde bütün denemelerde düşmüştür. Bu deneyler hazır yürüyüş ağıyla yapılmıştır. Çizgi izleme denge katmanıyla birlikte henüz denenmemiştir.
+
+\section{Başarıya Ulaşmayan Denemeler}\label{sec:bulgu-basarisiz}
+Düştükten sonra kalkma için, robotun yattığı yönü algılayıp motorları sırayla hareket ettiren bir denetleyici yazılmıştır. Dört düşme yönünde ve iki temas modeliyle 32 deneme yapılmış, robot hiçbirinde kalkamamıştır.
+
+Denge katmanının ilk sürümü yaklaşık 557 bin eğitim adımıyla eğitilmiş ve 4 N'lik itmede başarılı olamamıştır. Daha sonra fizik hesabı C++ ile hızlandırılmış, eğitim 100 milyon adımın üzerine çıkarılmış, gözleyici ağ ve kademeli zorluk eklenmiştir. Bugünkü sonuçlar bunların birlikte kullanılmasıyla alınmıştır. Subay ve mizahi yürüyüşün ilk sürümlerinde hazır ağın üzerine elle açı eklenmiştir. Robot düşmemiş, ancak hareketler normal yürüyüşten yeterince ayırt edilememiştir. Stiller bu yüzden Bölüm \ref{sec:stil}'te anlatılan yöntemle yeniden yapılmıştır.
+
+\section{Sonuçların Sınırları}\label{sec:sinir}
+\begin{itemize}
+\item Bütün deneyler simülasyonda yapılmıştır. Gerçek motorun dişli boşluğu ve ısınması modelde yoktur. Komut gecikmesi yalnızca koşmada denenmiştir.
+\item Gövde eğimi simülasyondan alınmıştır. Gerçek robotta bu değer yönelim sensöründen hesaplanacak ve hata içerecektir.
+\item Denge katmanı düz zeminde ve en çok 0,15 m/s hız komutuyla sınanmıştır. Merdiven ve engebeli zemin denenmemiştir.
+\item Modeldeki motorların tork sınırı (3,23 N$\cdot$m), planlanan servo için aranan en az durma torkundan (1,86 N$\cdot$m) yüksektir. Tork 1,91 N$\cdot$m ile sınırlandığında hip-hop dansı tamamlanamamış, koşma ölçütünü sağlayamamıştır.
+\item Robot düştükten sonra kalkamamaktadır. Denenen kalkma hareketleri 32 denemenin hiçbirinde başarılı olmamıştır.
+\item Çizelge \ref{tab:itme} ile verilen dayanım değerleri kütle merkezinden yapılan itmeler içindir. Baş hizasından itmede dayanım daha düşüktür. Açıklığı koruyan sürüm bu durumda sağa ve sola 3 N'ye, öne 2,5 N'ye, arkaya 2 N'ye kadar dayanmıştır.
+\item Çizgi izleme deneyleri ile Çizelge \ref{tab:cevre}'teki rüzgâr ve kaygan zemin deneyleri hazır yürüyüş ağıyla yapılmış, denge katmanıyla birleştirilmemiştir.
+\item Yürüyüş, stil, dans ve koşma için ayrı ağlar kullanılmaktadır. Bütün hareketleri itmeye dayanımla birleştiren tek bir ağ henüz yoktur.
+\end{itemize}

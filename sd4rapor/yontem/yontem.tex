@@ -1,0 +1,126 @@
+\pdfbookmark[1]{Yöntem}{yontem}
+\chapter[Yöntem]{YÖNTEM}\label{chap:data1}
+Bu bölümde, hazır yürüyüş ağının üzerine eklenen denge katmanı, robota öğretilen yeni hareketler, çizgi izleme ve bunların nasıl sınandığı anlatılmıştır. Her çalışmada önce hedef ve başarı ölçütü belirlenmiş, sonra denetleyici simülasyonda geliştirilmiş, en son da eğitimde kullanılmayan başlangıç durumlarında tekrarlanan denemelerle ölçülmüştür.
+
+\section{Pekiştirmeli Öğrenme Yaklaşımı}\label{sec:ppo}
+Pekiştirmeli öğrenmede denetleyici, her adımda robotun durumunu gözlemler, bir eylem seçer ve bu eylemin sonucuna göre ödül alır. Eğitimde, zaman içinde toplanan ödülü en büyük yapan davranış aranır. Bu çalışmada gözlem robotun algılayıcı ölçümlerinden, eylem on bacak motorunun hedef açısından oluşur. Yeni eğitilen ağlar boyun ve baş motorlarını yönetmez.
+
+Eğitimde PPO kullanılmıştır \cite{schulman2017ppo}. PPO, davranışı her güncellemede küçük adımlarla değiştirir. Bu sayede öğrenilmiş bir hareketin tek bir güncellemede bozulması zorlaşır. Eğitimde, Schulman ve ark. \cite{schulman2017ppo} tarafından önerilen ve Eşitlik (\ref{eq:ppo}) ile verilen amaç fonksiyonu en büyük yapılır.
+
+\begin{equation}\label{eq:ppo}
+L(\theta) = \mathrm{E}_t\!\left[\min\!\left(\rho_t A_t,\; \mathrm{clip}(\rho_t,\, 1-\varepsilon,\, 1+\varepsilon)\, A_t\right)\right], \qquad \rho_t = \frac{\pi_\theta(a_t \mid o_t)}{\pi_{eski}(a_t \mid o_t)}
+\end{equation}
+
+Burada $o_t$ gözlemi, $a_t$ eylemi, $\pi_\theta$ eğitilen ağı, $\pi_{eski}$ güncellemeden önceki ağı ve $\varepsilon$ izin verilen değişim payını gösterir. $A_t$, seçilen eylemin beklenenden ne kadar iyi olduğunu belirtir ve genelleştirilmiş avantaj kestirimiyle hesaplanır \cite{schulman2015gae}.
+
+Eylemi seçen aktör ağı yalnızca gerçek robotta da ölçülebilecek bilgileri görür. Değerlendirici ağ ise eğitim sırasında gerçek hız, zemin sürtünmesi ve uygulanan kuvvet gibi yalnızca simülasyonda bilinen değerleri de kullanır. Bu ağ eğitim bittikten sonra kullanılmaz. Ercolanese ve ark. \cite{ercolanese2026} da aynı ayrımı kullanmıştır. Eğitim ayarları Çizelge \ref{tab:ppo} ile verilmiştir.
+
+\begin{table}[!htb]
+\centering
+\caption{Eğitim ayarları}
+\begin{tabular}{lrrrr}
+\hline
+Ayar & Denge & Stil & Dans & Koşma \\ \hline
+Aynı anda çalışan robot & 768 & 768 & 1.024 & 2.560 \\
+Güncelleme başına adım & 24 & 24 & 24 & 24 \\
+Güncellemede veri geçişi & 4 & 4 & 4 & 2 \\
+İndirim katsayısı ($\gamma$) & 0,99 & 0,99 & 0,99 & 0,985 \\
+Avantaj katsayısı ($\lambda$) & 0,95 & 0,95 & 0,95 & 0,95 \\
+Değişim payı ($\varepsilon$) & 0,2 & 0,2 & 0,2 & 0,2 \\
+Eğitim adımı (milyon) & 105--162 & 12--24 & 30 & 54 \\ \hline
+\end{tabular}
+\label{tab:ppo}
+\end{table}
+
+Aktör ağlarının tamamı 256, 128 ve 128 nöronlu üç gizli katmandan oluşur. Eğitim adımı, bütün robotların attığı 20 ms'lik denetim adımlarının toplamıdır. Öğrenme hızı, ağın her güncellemede ne kadar değiştiğine göre $10^{-5}$ ile $10^{-3}$ arasında ayarlanmıştır.
+
+\section{İtmeye Dayanım Katmanı}\label{sec:denge}
+Hazır yürüyüş ağı düz zeminde yürür, ancak itildiğinde kolayca düşer. Bu ağın eğitim kaydı paylaşılmadığı için eğitimine kaldığı yerden devam edilememiştir. Ağ olduğu gibi bırakılmış ve üzerine, eylemini düzelten yeni bir katman eklenmiştir. Kasaei ve ark. \cite{kasaei2023} da var olan bir yürüyüşe benzer biçimde öğrenilmiş düzeltmeler eklemiştir. Katmanın yapısı Şekil \ref{fig:denge} ile verilmiştir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/denge.pdf}
+\caption{İtmeye dayanım katmanının yapısı}
+\label{fig:denge}
+\end{figure}
+
+\subsection{Katmanın Çalışması}
+Katman iki küçük ağdan oluşur. Gözleyici ağ, jiroskop, ivmeölçer, gövde eğimi, ayak teması ve eklem açılarının son 160 ms'deki değerlerine bakarak robota etki eden dış kuvvetin ve gövde hızının ileri ve yana bileşenlerini tahmin eder. Gerçek robotta kuvvet ölçen bir algılayıcı olmayacağı için bu tahmin gereklidir. Denge ağı, 141 sayılık gözlemi ve bu dört tahmini alır, on bacak motoru için düzeltme üretir. Motorların hedef açısı Eşitlik (\ref{eq:artik}) ile bulunur.
+
+\begin{equation}\label{eq:artik}
+q^{*} = q_0 + 0{,}25\,\left(a_{haz\imath r} + \Delta a\right), \qquad |\Delta a| \leq 3
+\end{equation}
+
+Burada $a_{haz\imath r}$ hazır ağın eylemini, $\Delta a$ denge ağının düzeltmesini gösterir. Düzeltme en çok 0,75 rad ile sınırlıdır. Hedef açının değişim hızı ve motor torku, hazır ağdaki sınırlarla aynıdır. Yani dayanımdaki artış motorların güçlendirilmesinden gelmez, denetimden gelir.
+
+\subsection{Ödül}
+Denge ağının ödülü Eşitlik (\ref{eq:odul}) ile hesaplanır.
+
+\begin{equation}\label{eq:odul}
+r = 0{,}1\left(0{,}5 + e^{-\|\Delta v\|^2/\sigma} + e^{-(\varphi/11^\circ)^2} + 0{,}5\, e^{-(\psi/0{,}35)^2} - c\right) - 2\,d
+\end{equation}
+
+Burada $\Delta v$ istenen hız ile gövde hızı arasındaki farkı, $\varphi$ gövde eğimini, $\psi$ yön sapmasını ve $d$ düşme durumunu gösterir. Hız toleransı $\sigma$, itme sürerken 0,008, diğer zamanlarda 0,003 alınmıştır. Böylece itilen robotun geçici olarak yer değiştirmesine izin verilmiştir. $c$, yana kaymayı, büyük ve ani düzeltmeleri ve yüksek motor torkunu cezalandıran terimlerin toplamıdır.
+
+\subsection{Eğitimin Zorluğu}
+Robotlar eğitimde dört yönden, yürüyüşün farklı anlarında ve çoğunlukla 1 saniye süreyle itilmiştir. İtme kuvvetinin üst sınırı başta düşük tutulmuş, robotun başarısına göre her yön için ayrı ayarlanmıştır. Zor denemelerin \%80'inden fazlası başarılı olduğunda sınır \%3 artırılmış, başarı \%30'un altına indiğinde 0,1 N düşürülmüştür. İtmeyi başarıya göre zorlaştırma fikri Ercolanese ve ark. \cite{ercolanese2026} çalışmasında da vardır.
+
+Ağ tek bir simülasyon ayarına bağlı kalmasın diye robotların yarısında zemin sürtünmesi 0,45 ile 0,90 arasında, motor kazançları $\pm$\%8 aralığında rastgele seçilmiştir. Algılayıcı ölçümlerine de rastgele gürültü eklenmiştir. Bu yöntem, öğrenilen ağları gerçek robota aktaran çalışmalarda da kullanılmaktadır \cite{zakka2025,haarnoja2024}.
+
+Eğitim kayıtlarına göre geniş adımlı sürümün eğitimi yaklaşık 2,7 saat sürmüştür. Diğer iki sürüm bu ağdan devam edilerek eğitilmiş, her birinde toplam süre yaklaşık 5,5 saate ulaşmıştır.
+
+\subsection{Normal Yürüyüşün Korunması}\label{sec:dogal}
+İtmelere en iyi dayanan sürüm ilk eğitilen katmandır, ancak bu katman robotun yürüyüşünü değiştirmiştir. Robot ayaklarını yaklaşık 26 cm açarak kısa ve sık adımlar atmaya başlamıştır. Bu sürüme raporda ``geniş adımlı sürüm'' denmiştir. Hazır yürüyüşün 16 cm'lik ayak açıklığını korumak için iki sürüm daha eğitilmiştir:
+
+\begin{itemize}
+\item Geçici adım açan sürüm: İtilmediği sürece normal yürür. İtildiğinde ayaklarını geçici olarak açabilir, sonra normal yürüyüşüne döner.
+\item Açıklığı koruyan sürüm: Ayak açıklığını itme sırasında da koruyacak biçimde eğitilmiştir, ayaklarını fazla açmadan toparlanır.
+\end{itemize}
+
+Bu iki sürümün eğitiminde ayak açıklığı izin verilen aralığın dışına çıktıkça denemenin sona erme olasılığı artırılmıştır. Bu yöntem Chane-Sane ve ark. \cite{chanesane2024cat} tarafından önerilmiştir. Ayrıca ayak kaldırma yüksekliği, ayakların yere basma sırası ve eklem açıları hazır yürüyüşle karşılaştırılmış ve aradaki fark cezalandırılmıştır.
+
+\section{Yürüyüş Stilleri}\label{sec:stil}
+Manken, subay ve mizahi yürüyüş için önce her stilin örnek hareketi elle tasarlanmıştır. Ayakların ve gövdenin izleyeceği yol, adım süresi, ayak açıklığı ve baş hareketi belirlenmiştir. Bu yol, ters kinematik hesabıyla eklem açılarına çevrilmiştir. Sonra her stil için ayrı bir ağ sıfırdan eğitilmiştir. Ağ, on bacak motorunun örnek açılarını düzelterek robotun bu hareketi düşmeden yapmasını sağlar. Stil sırasında hazır yürüyüş ağı çalışmaz.
+
+Ödül, Peng ve ark. \cite{peng2018} çalışmasındaki gibi örnek harekete benzerliğe dayanır. Eklem açıları, gövde eğimi ve yüksekliği, ayak konumları, ayak teması, hız ve yön örnek hareketle karşılaştırılır. Ayağın yerde kayması, bacakların birbirine çarpması, ani eylemler ve yüksek tork cezalandırılır. Eğitimde robota rastgele itmeler de uygulanmıştır.
+
+\section{Danslar}\label{sec:dans}
+Salsa, vals, çarliston, hip-hop ve robot dansı olmak üzere beş dans hazırlanmıştır. Her dansın adımları, vuruş zamanları, gövde ve baş hareketleri elle yazılmıştır. Ayakların yere bastığı noktalardan robotun ağırlık merkezinin izlemesi gereken yol hesaplanmıştır. Bu hesapta Kajita ve ark. \cite{kajita2003} yaklaşımından yararlanılmıştır. Sıfır moment noktasının (Zero-Moment Point, ZMP) yere basan ayakların sınırları içinde kalması istenmiş, ağırlık merkezinin bunu sağlayan yolu doğrusal ters sarkaç modeliyle bulunmuştur. Bu yol da ters kinematikle eklem açılarına çevrilmiştir.
+
+Beş dans için tek bir denge ağı eğitilmiştir. Ağ hangi dansın yapıldığını bilmez, planlanan hareketin 20 ile 240 ms sonraki durumlarını görür. Robotun daha çok düştüğü danslar ve dans bölümleri eğitimde daha sık çalıştırılmıştır.
+
+Bu beş danstan önce moonwalk ve robot shuffle dansları hazırlanmıştır. Bu iki dansta yeni bir ağ eğitilmemiş, hazır yürüyüş ağına küçük adım komutları verilmiş, üzerine bacak ve baş için elle yazılmış açı değişimleri eklenmiştir. Bu danslar gösterim amaçlıdır ve Bölüm \ref{sec:bulgu-dans}'teki deneylere dâhil değildir.
+
+\section{Koşma}\label{sec:kosma}
+Koşmada, yürüyüşten farklı olarak, her adımda iki ayak da kısa bir süre yerden kesilir. Hazır ağa dayanan ilk denemelerde bu uçuş anı düzenli olarak tekrarlanmamıştır. Bu yüzden koşma için ayrı bir ağ sıfırdan eğitilmiştir. Hazır ağ yalnızca koşudan önce ve sonra çalışır.
+
+Ağ, her ayağın ne zaman havada ve ne zaman yerde olması gerektiğini belirleyen bir adım saatine göre çalışır. Havada olması gereken ayağın yere basması ve yerde olması gereken ayağın kayması cezalandırılır. Bu ödül düzeni Siekmann ve ark. \cite{siekmann2021} ile Liang ve ark. \cite{liang2026running} çalışmalarından uyarlanmıştır. İki ayağın birlikte havada kalması ayrıca ödüllendirilir. İstenen hızı tutturmak, gövdeyi dik tutmak ve yere sert basmamak da ödüle eklenmiştir.
+
+Eğitim üç aşamada yapılmıştır. İlk aşamada koşma hareketi öğretilmiştir. İkinci aşamada zayıf motor, farklı gövde kütlesi, 20 ms'lik komut gecikmesi ve rastgele itmeler eklenmiştir. Son aşamada hareket daha düzgün hâle getirilmiştir. Koşma sayılmanın ölçütleri eğitimden önce yazılmış ve sonradan değiştirilmemiştir.
+
+\section{Çizgi İzleme}\label{sec:cizgi}
+Çizgi izlemede öğrenilmiş bir ağ yoktur, elle yazılmış bir denetim kuralı kullanılmıştır. Simülasyonda, robotun gövdesinin ön üst kısmındaki sanal bir kameradan 96$\times$64 piksellik gri bir görüntü alınır. Görüntüdeki koyu çizginin yeri satır satır bulunur ve bu noktalardan bir doğru geçirilir. Doğrunun görüntü ortasına uzaklığı ve eğimi, robotun dönme hızını belirler. Dönüş büyüdükçe ileri hız azaltılır. Hesaplanan hız komutu hazır yürüyüş ağına saniyede 10 kez verilir.
+
+Karşılaştırma için, çizginin yerini doğrudan simülasyondan alan ikinci bir denetleyici de denenmiştir. Görüntüyle çalışan denetleyicinin bir sürümü, çizgi görüntüden çıktığında son dönüş yönünü hatırlayıp sağa sola dönerek çizgiyi arar.
+
+\section{Deney Düzeni ve Başarı Ölçütleri}\label{sec:olcut}
+Ağlar, eğitimde kullanılmayan rastgele başlangıç durumlarında sınanmıştır. İtme deneylerinde bir yürüyüş çevriminin 27 farklı anından başlanmış ve her an iki farklı rastgele sayı tohumuyla yinelenmiştir. Böylece her koşulda 54 deneme yapılmıştır. Karşılaştırılan denetleyicilere aynı başlangıç durumları ve aynı kuvvetler uygulanmıştır.
+
+İtme deneyinde robot önce 2 saniye yürür, sonra gövdesinin kütle merkezinden 1 saniye itilir. Ardından 6 saniye daha izlenir. Gövde yüksekliği 10 cm'nin altına inerse ya da eğim 60$^\circ$'yi bulursa robot düşmüş sayılır. Bir denemenin başarılı olması için robotun düşmemesi, itmeden sonraki 3 saniye içinde kararlı yürüyüşe dönmesi ve deneme sonuna kadar yürümesi gerekir. Her yönde, denenen kuvvetler küçükten büyüğe sıralanmıştır. Dayanım değeri, kendisi ve ondan küçük denenen bütün kuvvetlerde 54 denemenin 54'ünün başarılı olduğu en büyük kuvvettir.
+
+Diğer hareketlerin başarı ölçütleri Çizelge \ref{tab:olcut} ile verilmiştir.
+
+\begin{table}[!htb]
+\centering
+\caption{Hareketlere göre başarı ölçütleri}
+\begin{tabular}{lp{11.4cm}}
+\hline
+Hareket & Ölçüt \\ \hline
+Normal yürüyüş & Ayak açıklığı, eklem açıları, adım sıklığı, hız ve ayak kaldırma yüksekliğinin hazır yürüyüşten ölçülen sınırlarda kalması \\
+Yürüyüş stili & Robotun yürüyüş boyunca ayakta kalması \\
+Dans & Düşmemek, planlanan ayak kaldırmaların en az \%90'ını yapmak ve sonunda dengede durmak \\
+Koşma & 10 s düşmemek, geçişten sonraki adımların en az \%90'ında 20 ms ya da daha uzun uçuş, her ayağın yerde kalma oranının \%50'nin altında olması, en az 0,20 m/s hız, en çok 25$^\circ$ gövde eğimi ve en çok 30$^\circ$ yön sapması \\
+Çizgi izleme & 15 s düşmemek, çizgiden ortalama (karekök) sapmanın 5 cm'yi aşmaması ve en az 65 cm ilerlemek \\ \hline
+\end{tabular}
+\label{tab:olcut}
+\end{table}

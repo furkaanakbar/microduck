@@ -1,0 +1,10 @@
+\pdfbookmark[1]{Özet}{ozet}
+\chapter*{ÖZET}
+
+İki ayaklı robotlar küçük bir itmeyle bile dengesini kaybedebilir. Bu çalışmada açık kaynaklı Open Duck Mini v2 robotunun 14 motorlu ve 2,11 kg kütleli simülasyon modeli kullanılmıştır. Robotun itmelere dayanması ve farklı hareketler yapabilmesi için pekiştirmeli öğrenmeye dayanan bir denetim sistemi geliştirilmiştir. Çalışmanın tamamı MuJoCo simülasyon ortamında yapılmıştır. Robotun üretimi ve montajı ikinci döneme bırakılmıştır.
+
+Yürüyüş için hazır bir yapay sinir ağı kullanılmış ve bu ağ değiştirilmemiştir. Ağın üzerine, Yakınsal Politika Optimizasyonu (PPO) ile eğitilen bir denge katmanı eklenmiştir. Bu katman on bacak motorunun hedef açısını düzeltir. Robota ayrıca üç yürüyüş stili, beş dans ve koşma öğretilmiş, çizgi izleyen bir denetleyici yazılmıştır. Öğrenilen hareketler, eğitimde kullanılmayan başlangıç durumlarında denenmiştir.
+
+Robot yürürken kütle merkezinden sağa doğru bir saniye boyunca 6 N ile itildiğinde hazır ağ 54 denemenin hepsinde düşmüştür. Geliştirilen üç sürümün ikisi 54, biri 53 denemede ayakta kalmıştır. Denemelerin tamamında dayanılan en büyük kuvvet, yöne göre hazır ağda 1,75--4 N, en dayanıklı sürümde 6,5--10,5 N'dir. Hazır ağın yürüyüş biçimini koruyan sürümlerde bu değer 4,25--6,5 N olmuştur. Üç yürüyüş stilinde robot hiç düşmemiştir. Danslarda 270 denemenin 269'u, koşmada 108 denemenin tamamı başarılı olmuştur. Koşma hızı ortalama 0,50 m/s'dir.
+
+Bu sonuçların hepsi simülasyonda alınmıştır. Gerçek robotta deneme yapılmamıştır. Sonuçlara göre hazır bir yürüyüş ağı, yeniden eğitilmeden, üzerine eklenen bir katmanla itmelere daha dayanıklı yapılabilir.

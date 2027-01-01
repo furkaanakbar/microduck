@@ -1,0 +1,148 @@
+% !TEX program = pdflatex
+% Gökhan KAYHAN tarafından  hazırlanmıştır.
+\documentclass[oneside,12pt, a4paper, footinclude=true, headinclude=true, cleardoublepage=empty]{scrbook}
+% classicthesis kaldırıldı (Türkçe/Unicode başlıklarda sorun çıkarabiliyordu)
+\usepackage{titlesec}
+\usepackage{textcase} % \MakeTextLowercase
+\usepackage{eso-pic} % \AddToShipoutPicture
+\usepackage{graphics}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{acronym}
+\usepackage[a4paper, hmargin={2.8cm, 2.8cm}, vmargin={2.5cm, 2.5cm}]{geometry}
+\usepackage{bookmark}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+% pdfLaTeX için Türkçe ve font ayarları
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[turkish]{babel}
+\usepackage{lmodern}
+\usepackage{lingmacros}
+\usepackage{color, colortbl}
+\usepackage{tabularx}
+\usepackage{pdfpages}
+\usepackage{footnote}
+\definecolor{mygray}{rgb}{0.86,0.86,0.86}
+\makesavenoteenv{tabular}
+\makesavenoteenv{table}
+\hyphenpenalty=10000
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage{url} % URL'lerde satır kırılmasına izin ver
+\usepackage{microtype} % daha iyi satır sonu/kerning (XeLaTeX'te kısmi destek)
+\emergencystretch=2em % taşmaları azaltmak için ek esneklik
+\usepackage{graphicx}
+\bibliographystyle{unsrt}
+\renewcommand{\baselinestretch}{2.0}
+\def\signed #1{{\leavevmode\unskip\nobreak\hfil\penalty50\hskip2em
+  \hbox{}\nobreak\hfil(#1)%
+    \parfillskip=0pt \finalhyphendemerits=0 \endgraf}}
+    \newsavebox\mybox
+    \newenvironment{aquote}[1]
+      {\savebox\mybox{#1}\begin{quote}}
+          {\signed{\usebox\mybox}\end{quote}}
+
+
+\subject{}
+
+% Kapak bilgileri (dilerseniz burayı değiştirin)
+\newcommand{\KapakBaslik}{PEKİŞTİRMELİ ÖĞRENME TABANLI OTONOM ROBOT GELİŞTİRİLMESİ}
+\newcommand{\KapakAltBaslik}{PROJE TASARIMI RAPORU}
+\newcommand{\KapakYazarlar}{MERVE SILA AKYOL \\ FURKAN AKBAR}
+\newcommand{\KapakDanisman}{Danışman\\ DOÇ. DR. SERCAN DEMİRCİ}
+\newcommand{\KapakTarih}{OCAK, 2027}
+
+\newcommand\BackgroundPic{%
+\put(0,0){%
+\parbox[b][\paperheight]{\paperwidth}{%
+\vfill
+\centering
+\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{resim/omu-kapak}%
+\vfill
+}}}%
+
+\newcommand{\MakeCover}{%
+  \begin{titlepage}
+    \AddToShipoutPicture*{\BackgroundPic}% sadece bu sayfaya uygula
+    \thispagestyle{empty}
+    \centering
+    \vspace*{4cm}
+    {\Huge\bfseries \KapakBaslik\par}
+    \vspace{1cm}
+    {\Large \KapakAltBaslik\par}
+    \vfill
+    {\Large \KapakYazarlar\par}
+    \vspace{1cm}
+    {\large \KapakDanisman\par}
+    \vfill
+    {\KapakTarih\par}
+  \end{titlepage}
+}
+%section yazım biçimi
+% Part başlık fontu: kapaktaki "PROJE/SEMİNER BAŞLIĞI" ile aynı boyutta ve ortalı + bold
+\titleformat{\part}[display]
+    {\centering\normalfont\bfseries\Huge}
+    {\partname\ \thepart}
+    {1ex}
+    {}
+
+% KOMA-Script (scrbook) için \chapter boşluklarını azalt
+% Not: titlesec'in \titlespacing ayarı KOMA \chapter üzerinde her zaman etkili olmayabilir.
+\RedeclareSectionCommand[beforeskip=0pt,afterskip=1.0\baselineskip]{chapter}
+
+% Alt başlıklarda numaralandırma açık (subsection ve subsubsection dahil)
+\setcounter{secnumdepth}{3}
+% İçindekiler'de de alt başlıkları göster
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}
+    {\relax}{\textsc{\MakeTextLowercase{\thesection}}}{1em}{\normalsize\itshape}
+
+% Metin içinde alt başlık numaralarını açıkça göster
+\titleformat{\subsection}
+    {\normalfont\normalsize\itshape}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\itshape}{\thesubsubsection}{1em}{}
+
+%Resimlerin standart boyutu
+\setkeys{Gin}{width=8cm,keepaspectratio=true}
+\renewcommand{\tablename}{Çizelge}
+\usepackage{indentfirst}
+\begin{document} 
+\renewcommand{\tablename}{Çizelge} % babel başlığı "Tablo" yaptığı için şablondaki ad burada yinelendi
+\MakeCover
+\pagenumbering{roman}
+\newpage
+\include{Bilesenler/tesekkur}
+\include{Bilesenler/ozet}
+\include{Bilesenler/icindekiler}
+\pagenumbering{arabic}
+\renewcommand{\partname}{BÖLÜM:}
+\part{GİRİŞ}\label{part:I}
+\include{giris/amac}
+\include{giris/literatur}
+\part{MATERYAL}\label{part:II}
+\include{materyal/baslik1}
+%Materyal bölümünde 2. anabaşlık oluşturur. baslik2.tex dosyasını kullanır. 
+\include{materyal/baslik2}
+\part{YÖNTEM}\label{part:III}
+\include{yontem/yontem}\label{chap:results}
+%Yöntem bölümünün 2. ve 3. anabaşlıkları
+\include{yontem/bulgular}
+\include{yontem/plan}
+\part{SONUÇ}\label{part:IV}
+\include{sonuc/sonuc}
+% Kaynakça alanı başlangıç
+\cleardoublepage
+\addcontentsline{toc}{chapter}{KAYNAKÇA}
+\bibliography{kaynak/referans}
+%Kaynakça alanı bitiş
+% Çalışmada ekler kullanılmayacaksa aşağıdaki Ekler alanını % işareti ile kapatınız.
+%Ekler alanı başlangıç
+%\cleardoublepage
+%\addcontentsline{toc}{chapter}{EKLER}
+%\include{ekler/ekler}
+%Ekler alanı bitiş
+\end{document} %silmeyiniz

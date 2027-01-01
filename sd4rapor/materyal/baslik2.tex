@@ -1,0 +1,145 @@
+\pdfbookmark[1]{Simülasyon ve Eğitim Altyapısı}{baslik2}
+\chapter[Simülasyon ve Eğitim Altyapısı]{SİMÜLASYON VE EĞİTİM ALTYAPISI}\label{chap:baslik2}
+Bu bölümde simülasyon ortamı, hazır yürüyüş ağı, kullanılan yazılımlar ve programlama dilleri, veriler ve kaynak kodun tutulduğu depo anlatılmıştır.
+
+\section{Simülasyon Ortamı}\label{sec:sim}
+Deneyler MuJoCo fizik motorunun 3.17.0 sürümüyle yapılmıştır \cite{todorov2012mujoco}. MuJoCo, eklemli cisimlerin hareketini ve zeminle temasını hesaplayan açık kaynaklı bir yazılımdır. Robotun simülasyon modeli ve yürüyüş ortamı, MuJoCo Playground \cite{zakka2025} üzerine kurulu Open Duck Playground deposundan alınmıştır \cite{openduckplayground}.
+
+Fizik hesabı saniyede 500 kez, denetleyici saniyede 50 kez çalışır. Yani her denetim kararı on fizik adımı boyunca uygulanır. Modelin temel değerleri Çizelge \ref{tab:model} ile verilmiştir \cite{openduckplayground}.
+
+\begin{table}[!htb]
+\centering
+\caption{Simülasyon modelinin temel değerleri}
+\begin{tabular}{lr}
+\hline
+Özellik & Değer \\ \hline
+Toplam kütle & 2,11 kg \\
+Motor sayısı & 14 \\
+Fizik adımı & 2 ms (500 Hz) \\
+Denetim adımı & 20 ms (50 Hz) \\
+Zemin sürtünme katsayısı & 0,6 \\
+Motor konum kazancı & 13,37 N$\cdot$m/rad \\
+Motor tork sınırı & $\pm$3,23 N$\cdot$m \\
+Hedef açı değişim sınırı & 5,24 rad/s \\ \hline
+\end{tabular}
+\label{tab:model}
+\end{table}
+
+\subsection{Motor Modeli}\label{sec:motor}
+Motorlar oransal-türevsel (PD) konum denetimiyle çalışır. Motorun uyguladığı tork, hedef açı ile ölçülen açı arasındaki farktan Eşitlik (\ref{eq:motor}) ile hesaplanır.
+
+\begin{equation}\label{eq:motor}
+\tau = k_p\,(q^{*}-q) - d\,\dot{q}, \qquad |\tau| \leq \tau_{max}
+\end{equation}
+
+Burada $q^{*}$ hedef açıyı, $q$ ölçülen açıyı, $\dot{q}$ eklem hızını, $k_p$ konum kazancını, $d$ sönümü ve $\tau_{max}$ tork sınırını gösterir. Modelde ayrıca eklem sürtünmesi ve motorun dönme ataleti de tanımlıdır.
+
+Modeldeki 3,23 N$\cdot$m'lik tork sınırı, planlanan servo için aranan en az 1,86 N$\cdot$m'lik durma torkundan yüksektir. Bu yüzden geliştirilen beceriler daha düşük bir tork sınırıyla da denenmiştir. Bu sınır, aranan koşulu sağlayan ST3215 servosunun 7,4 V'deki durma torku olan 1,91 N$\cdot$m'dir (19,5 kg$\cdot$cm) \cite{st3215}. Gerçek servonun hız ve tork ilişkisi ile algılayıcı gecikmesi modele eklenmemiştir. Bunlar gerçek robota geçerken ölçülmelidir.
+
+\section{Hazır Yürüyüş Ağı}\label{sec:onnx}
+Robotun temel yürüyüşü, Open Duck Mini projesinin paylaştığı eğitilmiş bir yapay sinir ağıyla sağlanmıştır \cite{openduckmini}. Bu ağ bu çalışmada eğitilmemiş ve değiştirilmemiştir. Ağ, farklı yazılımlar arasında model taşımak için kullanılan ONNX biçimindedir. Simülasyondaki çalışma döngüsü ve 14 motorun modeldeki adları Şekil \ref{fig:dongu} ile verilmiştir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/dongu.pdf}
+\caption{Hazır yürüyüş ağının simülasyondaki çalışma döngüsü}
+\label{fig:dongu}
+\end{figure}
+
+Ağ her adımda 101 sayıdan oluşan bir gözlem alır ve 14 motor için birer eylem üretir. Gözlemin içeriği Çizelge \ref{tab:gozlem} ile verilmiştir. Motorların hedef açısı, eylemden Eşitlik (\ref{eq:hedef}) ile bulunur \cite{openduckplayground}.
+
+\begin{equation}\label{eq:hedef}
+q^{*} = q_0 + 0{,}25\,a
+\end{equation}
+
+Burada $q_0$ robotun başlangıç duruşundaki eklem açılarını, $a$ ağın ürettiği eylemi gösterir.
+
+\begin{table}[!htb]
+\centering
+\caption{Hazır yürüyüş ağının gözlemi}
+\begin{tabular}{lr}
+\hline
+Bilgi & Sayı \\ \hline
+Açısal hız (jiroskop) & 3 \\
+Doğrusal ivme (ivmeölçer) & 3 \\
+Hız ve baş komutu & 7 \\
+Eklem açıları & 14 \\
+Eklem hızları & 14 \\
+Önceki üç eylem & 42 \\
+Önceki motor hedefleri & 14 \\
+Ayak teması & 2 \\
+Yürüyüş evresi & 2 \\ \hline
+Toplam & 101 \\ \hline
+\end{tabular}
+\label{tab:gozlem}
+\end{table}
+
+\section{Yazılım Araçları ve Programlama Dilleri}\label{sec:yazilim}
+Çalışmanın ana programlama dili Python'dur. Simülasyon, eğitim, ölçüm ve grafik kodları Python ile yazılmıştır. Eğitimde çok sayıda robot aynı anda hesaplandığı için fizik döngüsü, hız kazanmak amacıyla C++ ile yazılmıştır. Gösterimleri başlatan komut dosyalarında Bash kullanılmıştır. Rapor LaTeX ile hazırlanmıştır. Kullanılan başlıca araçlar Çizelge \ref{tab:arac} ile verilmiştir.
+
+\begin{table}[!htb]
+\centering
+\caption{Kullanılan başlıca yazılımlar}
+\begin{tabular}{llp{7.2cm}}
+\hline
+Yazılım & Sürüm & Kullanım amacı \\ \hline
+MuJoCo & 3.17.0 & Fizik simülasyonu ve görüntüleme \\
+ONNX Runtime & 1.31.1 & Hazır yürüyüş ağının çalıştırılması \\
+PyTorch & 2.16 & Yeni ağların eğitimi \\
+JAX ve Optax & 0.12 / 0.2 & İlk eğitim denemeleri \\
+NumPy, SciPy & 2.5 / 1.18 & Sayısal hesaplama \\
+Matplotlib & 3.11 & Sonuç grafikleri \\
+Git ve GitHub & -- & Sürüm takibi ve ortak çalışma \\ \hline
+\end{tabular}
+\label{tab:arac}
+\end{table}
+
+\section{Eğitim Altyapısı}\label{sec:egitim}
+Yeni ağlar, bir pekiştirmeli öğrenme yöntemi olan PPO \cite{schulman2017ppo} ile ve PyTorch \cite{paszke2019pytorch} kullanılarak eğitilmiştir. Eğitim kodu bu çalışmada yazılmış, MuJoCo Playground'un hazır eğitim araçları kullanılmamıştır. Eğitim ekran kartı olmadan, 4 çekirdekli bir işlemcide yapılmıştır. Fizik hesabı işlemci çekirdeklerine paylaştırılmış ve yapılan işe göre 768 ile 2.560 arasında robot aynı anda simüle edilmiştir. Geliştirme ve gösterimler Apple Silicon işlemcili, 16 GB bellekli bir macOS bilgisayarda yapılmıştır.
+
+\section{Veriler}\label{sec:veri}
+Çalışmada hazır bir veri kümesi kullanılmamıştır. Pekiştirmeli öğrenmede ağ, etiketli örnekler yerine simülasyondaki denemelerinden öğrenir. Eğitim verisi de eğitim sırasında simülasyonda oluşur.
+
+Deneylerde ölçülen değerler, virgülle ayrılmış değerler (CSV) biçiminde saklanmıştır. Her satır bir denemeye aittir. Satırda denemenin koşulları, robotun ayakta kalıp kalmadığı, gövde eğimi ve hız gibi ölçümler bulunur. Öğrenilen becerilerin deneme başlangıçları, eğitimde kullanılmayan rastgele sayı tohumlarıyla belirlenmiştir. Böylece ağlar eğitimde görmedikleri durumlarda denenmiştir. Başlıca kayıtlar Çizelge \ref{tab:veri} ile verilmiştir.
+
+\begin{table}[!htb]
+\centering
+\caption{Başlıca deney kayıtları}
+\begin{tabular}{lr}
+\hline
+Deney & Deneme sayısı \\ \hline
+İtmeye dayanım, geniş adımlı denetim & 20.358 \\
+İtmeye dayanım, normal yürüyüşü koruyan denetim & 15.228 \\
+Yürüyüş stilleri & 324 \\
+Danslar (denge ağı açık ve kapalı) & 540 \\
+Koşma & 108 \\
+Çizgi izleme, temel parkurlar & 54 \\
+Çizgi izleme, dış etkenli parkurlar & 540 \\ \hline
+\end{tabular}
+\label{tab:veri}
+\end{table}
+
+\section{Kaynak Kod ve Ortak Çalışma}\label{sec:github}
+Kaynak kodlar, eğitilmiş ağlar, ham deney kayıtları ve grafikler GitHub üzerindeki tek bir depoda tutulmaktadır \cite{projedepo}. Depoda 31 Ekim 2026'dan itibaren iki öğrencinin yaptığı değişiklikler tarih ve açıklamalarıyla kayıtlıdır. Denge, yürüyüş stili, dans ve koşma çalışmaları ayrı dallarda geliştirilmiş, 27 Aralık 2026'da çekme isteği (pull request) ile ana dala alınmıştır. Ayrı dallar kullanıldığı için bir çalışma diğerini bozmamıştır. Bu raporda anlatılan kodların, eğitilmiş ağların ve deney kayıtlarının tamamı ana daldadır. Rapor, deponun 28 Aralık 2026 tarihli \texttt{01e006d} numaralı sürümüne dayanır. Kodların depodaki yeri Çizelge \ref{tab:depo} ile verilmiştir.
+
+\begin{table}[!htb]
+\centering
+\caption{Kaynak kodun depodaki yeri}
+\begin{tabular}{p{4.6cm}p{8.6cm}}
+\hline
+Konum & İçerik \\ \hline
+\texttt{denge-kontrolu} & İtmeye dayanım ağları, eğitimi ve ölçümü \\
+\texttt{yuruyus-stilleri} & Manken, subay ve mizahi yürüyüş \\
+\texttt{danslar} & Beş dansın adımları, eğitimi ve ölçümü \\
+\texttt{kosma} & Koşma ağı, eğitimi ve ölçümü \\
+\texttt{deneyler} & Çizgi izleme, kalkma ve çevre deneyleri \\
+\texttt{moonwalk.py}, \texttt{robot\_shuffle.py} & Moonwalk ve robot shuffle dansları \\
+\texttt{egitim}, \texttt{itme-toparlama} & İlk eğitim ve denge denemeleri \\
+\texttt{microduck-bitirme}, \texttt{subay-yuruyusu} & İlk hareket ve parkur çalışmaları \\
+\texttt{sonuclar} & Ham deney kayıtları ve grafikler \\
+\texttt{belgeler} & İlk aşama raporu, itme dayanımı raporu ve denetim diyagramları \\ \hline
+\end{tabular}
+\label{tab:depo}
+\end{table}
+
+Hazır robot modeli ve yürüyüş ağı depoya kopyalanmamıştır. Bu dosyaların hangi depolardan ve hangi sürümden alınacağı kurulum bilgilerinde yazılıdır. PyTorch dışındaki Python kütüphanelerinin sürümleri de depoda yazılıdır. Deneyler bu bilgilerle başka bir bilgisayarda yinelenebilir.

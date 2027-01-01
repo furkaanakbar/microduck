@@ -1,0 +1,21 @@
+\pdfbookmark[1]{Amaç}{amac}
+\chapter[Amaç]{Amaç}
+Bu çalışmanın amacı, iki ayaklı küçük bir robotun itildiğinde dengesini koruyarak yürümesini ve farklı hareketler yapabilmesini sağlayan bir denetim sistemi geliştirmektir. Bunun için pekiştirmeli öğrenme kullanılmıştır.
+
+İki ayaklı robotlar, insanlar için yapılmış ortamlarda hareket etmeye uygundur. Ancak yürürken sık sık tek ayak üzerinde durdukları için dengeleri kolay bozulur. Motorlar, zemin ve gövde birbirini sürekli etkiler. Bu yüzden her durum için denetim kuralını elle yazmak zordur. Pekiştirmeli öğrenmede robot simülasyonda çok sayıda deneme yapar ve hangi hareketin dengesini koruduğunu ödül ve ceza ile öğrenir. Öğrenme simülasyonda yapıldığı için gerçek robot zarar görmez.
+
+Hazır yürüyüş denetleyicileri düz zeminde yürüyebilir, ancak robot itildiğinde düşebilir. Bu çalışmanın ilk hedefi, robotun yürürken itildiğinde ayakta kalması ve yürümeye devam etmesidir. Bunun için şu alt amaçlar belirlenmiştir:
+
+\begin{itemize}
+\item Hazır yürüyüş ağını değiştirmeden, üzerine eklenen bir katmanla robotun itmeye dayanımını artırmak,
+\item Bunu robotun normal yürüyüşünü bozmadan yapmak,
+\item Robota birbirinden ayırt edilebilen yürüyüş stilleri, danslar ve iki ayağın da yerden kesildiği gerçek bir koşma öğretmek,
+\item Robotun yerdeki bir çizgiyi kendi başına izlemesini sağlamak,
+\item Her beceriyi, eğitimde kullanılmayan başlangıç durumlarında, önceden belirlenmiş ölçütlerle ve tekrarlanan denemelerle sınamak.
+\end{itemize}
+
+Projenin temel katkısı, hazır bir yürüyüş ağının baştan eğitilmeden, üzerine eklenen küçük bir katmanla itmelere daha dayanıklı yapılabildiğini ölçerek göstermektir. Dayanım dört itme yönünde ölçülmüş ve hazır ağla aynı robot modeli ve aynı başlangıç koşulları altında karşılaştırılmıştır. Robotun normal yürüyüşünü koruyan sürümlerin geliştirilmesi ve ölçülmesi de katkının bir parçasıdır. Robotun tasarımı, simülasyon modeli ve hazır yürüyüş ağı bu çalışmaya ait değildir, açık kaynaklı Open Duck Mini projesinden alınmıştır. Pekiştirmeli öğrenme algoritması da var olan bir yöntemdir. Bu çalışmada geliştirilenler denge katmanı ve onun itmeyi tahmin eden ağı, yürüyüş stili, dans ve koşma ağları, çizgi izleme denetleyicisi ve bunların hepsini ölçen deney düzenidir. Sonuçların yeniden üretilebilmesi için kaynak kodlar, eğitilmiş ağlar ve ham deney verileri GitHub'da tutulmuştur.
+
+İkinci dönemdeki ilk hedef, robotu üretmek ve geliştirilen denge denetimini gerçek robotta denemektir. Uzun vadede robotun çevresini görerek kendi başına bir görev yapması istenmektedir. Bunun için robotun, yere düşürülen bir lazer noktasını başındaki kamerayla bulup yürüyerek izlemesi ek hedef olarak planlanmıştır. Lazer noktası izleme bu rapor hazırlandığında ne simülasyonda ne de gerçek robotta denenmiştir. Bu raporda anlatılan denge, yürüyüş ve çizgi izleme çalışmaları bu görevin temelidir.
+
+Bu rapor yalnızca simülasyon çalışmalarını kapsar. Öğrenilen denetleyiciler ileride gerçek robota aktarılabilsin diye yalnızca robotun kendi algılayıcılarıyla ölçülebilecek bilgileri kullanacak biçimde tasarlanmıştır. Amaç, düşük maliyetli ve üç boyutlu yazıcıyla üretilebilen bir robot için denenmiş bir denetim yazılımı hazırlamaktır.

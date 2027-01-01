@@ -1,0 +1,101 @@
+\pdfbookmark[1]{Robot ve Donanım}{baslik1}
+\chapter[Robot ve Donanım]{ROBOT VE DONANIM}\label{chap:baslik1}
+Bu bölümde kullanılan robot tasarımı, gerçek robot için planlanan donanım ve malzeme listesi verilmiştir. Bu rapordaki deneylerin tamamı robotun simülasyon modeliyle yapılmıştır. Donanım henüz satın alınmamış, robot henüz üretilmemiştir. Donanım bilgileri plan aşamasındadır.
+
+\section{Robot Tasarımı}\label{sec:robot}
+Çalışmada açık kaynaklı Open Duck Mini v2 tasarımı kullanılmıştır \cite{openduckmini}. Tasarımın 3B çizimleri, baskı dosyaları ve elektronik bağlantı şeması Apache 2.0 lisansıyla paylaşılmaktadır. Robot, bacakları açıkken yaklaşık 42 cm boyundadır. İki bacak, gövde, boyun ve baştan oluşur. Open Duck Playground deposundan alınan simülasyon modelinin \cite{openduckplayground} görünümü Şekil \ref{fig:robot} ile verilmiştir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/robot.jpg}
+\caption{Open Duck Mini v2 robotunun simülasyon modeli}
+\label{fig:robot}
+\end{figure}
+
+Bu tasarım üç nedenle seçilmiştir. Parçaları bir 3B yazıcıyla basılabilir, elektroniği piyasada bulunan bileşenlerden oluşur ve MuJoCo simülasyon modeli hazırdır. Bu sayede denetim yazılımı robot üretilmeden önce geliştirilip denenebilmiştir.
+
+\subsection{Eklemler ve Motorlar}\label{sec:eklem}
+Robotta 14 motor bulunur. Her bacakta beş, boyun ve başta toplam dört motor vardır. Motorların bu modeldeki adları ve hareket sınırları Çizelge \ref{tab:eklem} ile verilmiştir \cite{openduckplayground}. Bacaklarda ortak yazılan adların başına sol bacakta \texttt{left}, sağ bacakta \texttt{right} gelir. Bu çalışmada eğitilen ağlar yalnızca on bacak motorunun hedef açısını değiştirir.
+
+\begin{table}[!htb]
+\centering
+\caption{Robotun eklemleri ve hareket sınırları}
+\begin{tabular}{lllr}
+\hline
+Bölge & Eklem & Modeldeki adı & Hareket sınırı \\ \hline
+Bacak (2 adet) & Kalça dönme & \texttt{hip\_yaw} & $\pm 30^\circ$ \\
+ & Kalça yana açılma & \texttt{hip\_roll} & $\pm 25^\circ$ \\
+ & Kalça öne-arkaya, sol & \texttt{left\_hip\_pitch} & $-70^\circ$ / $+30^\circ$ \\
+ & Kalça öne-arkaya, sağ & \texttt{right\_hip\_pitch} & $-30^\circ$ / $+70^\circ$ \\
+ & Diz & \texttt{knee} & $\pm 90^\circ$ \\
+ & Ayak bileği & \texttt{ankle} & $\pm 90^\circ$ \\ \hline
+Boyun ve baş & Boyun öne-arkaya & \texttt{neck\_pitch} & $-20^\circ$ / $+65^\circ$ \\
+ & Baş öne-arkaya & \texttt{head\_pitch} & $\pm 45^\circ$ \\
+ & Baş dönme & \texttt{head\_yaw} & $\pm 160^\circ$ \\
+ & Baş yana yatma & \texttt{head\_roll} & $\pm 30^\circ$ \\ \hline
+\end{tabular}
+\label{tab:eklem}
+\end{table}
+
+\section{Planlanan Donanım}\label{sec:donanim}
+Gerçek robotun donanımı, Lisans Öğrencisi Katılımlı Araştırma Projesi (BAP11) başvurusu için hazırlanan malzeme listesine göre planlanmıştır. Bileşenlerin birbirine nasıl bağlanacağı Şekil \ref{fig:donanim} ile gösterilmiştir.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{resim/donanim.pdf}
+\caption{Gerçek robot için planlanan donanım yapısı}
+\label{fig:donanim}
+\end{figure}
+
+\subsection{Denetleyici ve Motorlar}
+Denetleyici olarak en az 1 GHz hızında, 4 çekirdekli, 64 bit işlemcisi ve en az 512 MB belleği olan küçük bir tek kartlı bilgisayar planlanmıştır. Eğitilen ağlar bu kartta çalışacaktır. Kart, motor hedeflerini USB üzerinden seri servo sürücü kartına gönderecektir.
+
+Motor olarak 7,4 V ile çalışan, en az 19 kg$\cdot$cm (yaklaşık 1,86 N$\cdot$m) durma torku olan seri haberleşmeli akıllı servolar seçilmiştir. Bütün servolar aynı hatta bağlanır ve her birinin ayrı bir kimlik numarası vardır. Servolar konum, hız, yük, gerilim ve sıcaklık bilgisini geri bildirir. Konum, 12 bitlik manyetik kodlayıcıyla ölçülür. Listede robotta kullanılacak 14 servoya ek olarak bir yedek servo vardır.
+
+\subsection{Algılayıcılar}
+Gövdenin eğimi ve açısal hızı, üç eksenli ivmeölçer, jiroskop ve manyetometre içeren bir ataletsel ölçüm birimi (IMU) ile ölçülecektir. Ayak tabanlarına yerleştirilecek mikro anahtarlar ayağın yere basıp basmadığını bildirecektir. Eklem açıları servoların kendi kodlayıcılarından okunacaktır. Eğitilen denge ağları da bu tür ölçümleri kullanacak biçimde tasarlanmıştır.
+
+Listede ayrıca 5 megapiksel çözünürlüklü bir kamera ve lazer işaretçili bir kumanda vardır. Bunlar, robotun ileride yerdeki bir noktayı görerek izlemesi için alınacaktır. Lazer noktasını izleme henüz denenmemiştir ve ikinci dönem için ek hedef olarak planlanmaktadır.
+
+\subsection{Güç Sistemi}
+Robot, iki hücreli (2S), 7,4 V ve 1500 mAh kapasiteli bir lityum polimer (LiPo) bataryayla beslenecektir. Servolar gücü sürücü kartı üzerinden doğrudan bataryadan alacaktır. Tek kartlı bilgisayar ve algılayıcılar için gerilim, 5 V ve 3 A çıkışlı bir regülatörle düşürülecektir. Batarya, hücreleri dengeleyen bir şarj cihazıyla doldurulacaktır.
+
+\section{Üretim ve Malzeme Listesi}\label{sec:malzeme}
+Robotun gövde, bacak ve baş parçaları bölümdeki 3B yazıcıda polilaktik asit (PLA) malzemeyle basılacaktır. Ayak tabanları esnek termoplastik poliüretan (TPU) malzemeyle basılacaktır. Bu malzeme zemini daha iyi tutar ve darbeyi azaltır. Tasarımın baskı kılavuzu PLA parçalar için \%15, TPU taban için \%40 doluluk oranı önermektedir \cite{openduckmini}. Parçalar, içlerine ısıyla yerleştirilen pirinç somunlar ve M3 vidalarla birleştirilecektir.
+
+Malzemeler ve katma değer vergisi (KDV) dâhil tutarları Çizelge \ref{tab:malzeme} ile verilmiştir. Listede 22 kalem vardır ve toplam 39.765,62 TL'dir. Bunun 22.503,00 TL'si, yani yaklaşık \%57'si servo motorlara aittir. Fiyatlar 24 Ekim 2026 tarihlidir.
+
+\begin{longtable}{rp{8.4cm}rr}
+\caption{Planlanan malzeme listesi (KDV dâhil)}\label{tab:malzeme}\\
+\hline
+No & Malzeme & Miktar & Tutar (TL) \\ \hline
+\endfirsthead
+\hline
+No & Malzeme & Miktar & Tutar (TL) \\ \hline
+\endhead
+\hline
+\endfoot
+1 & LiPo batarya şarj cihazı (2S--3S) & 1 & 907,18 \\
+2 & Lazer işaretçili sunum kumandası & 1 & 1.559,00 \\
+3 & Seri haberleşmeli servo motor & 15 & 22.503,00 \\
+4 & Seri servo sürücü kartı & 1 & 334,49 \\
+5 & Tek kartlı bilgisayar & 1 & 1.646,65 \\
+6 & Hafıza kartı (microSD, 32 GB) & 1 & 966,00 \\
+7 & Yönelim sensörü (9 eksen IMU) & 1 & 1.700,05 \\
+8 & Kamera modülü & 1 & 918,67 \\
+9 & Mikro anahtar (ayak teması) & 6 & 66,24 \\
+10 & Micro USB -- USB-C veri kablosu & 1 & 232,47 \\
+11 & LiPo batarya (2S, 1500 mAh) & 1 & 1.786,92 \\
+12 & Voltaj regülatörü (5 V, 3 A) & 1 & 214,50 \\
+13 & Açma/kapama anahtarı & 1 & 62,77 \\
+14 & XT30 batarya kablo seti & 1 & 190,28 \\
+15 & Silikon kablo (22 AWG, 1 m) & 2 & 440,00 \\
+16 & PLA filament (1 kg) & 2 & 1.191,00 \\
+17 & TPU esnek filament (1 kg) & 1 & 1.072,50 \\
+18 & Pirinç ısıl somun seti & 1 & 1.959,00 \\
+19 & M3 vida, somun ve pul seti & 1 & 460,50 \\
+20 & Bilyalı rulman (5'li paket) & 1 & 615,00 \\
+21 & Vida sabitleyici (10 ml) & 1 & 890,00 \\
+22 & Jumper kablo (40'lı paket) & 1 & 49,40 \\ \hline
+ & Toplam & & 39.765,62 \\
+\end{longtable}
